@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-29 08:36 HKT",
+  "last_updated": "2026-11-30 08:41 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -206,7 +206,7 @@
       "title": "動漫領域 AniTerritory",
       "start_date": "近期公布",
       "end_date": "2026-11-28",
-      "venue": "未知",
+      "venue": "(無明確場館名稱與詳細地址)",
       "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附有攤位編號的報到電郵。",
       "tags": [
         "動漫領域 AniTerritory",
@@ -357,6 +357,68 @@
       ],
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403657&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11"
+    },
+    {
+      "id": "auto-1795999171-0",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "Hong Kong COMIC CON 2027",
+      "start_date": "近期公布",
+      "end_date": "2027-05-28",
+      "venue": "香港會議展覽中心",
+      "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
+      "tags": [
+        "香港漫展",
+        "同人誌",
+        "周邊"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/464"
+    },
+    {
+      "id": "auto-1795999184-1",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "2026 秋季番表",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "香港",
+      "deadline_note": "",
+      "tags": [
+        "今季動畫",
+        "番表",
+        "動畫",
+        "秋季"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "",
+      "url": "https://anihk.com/all-anime/seasonal"
+    },
+    {
+      "id": "auto-1795999200-2",
+      "region": "香港",
+      "category": "遊戲與快閃",
+      "title": "Uki-Uki 同人盛會",
+      "start_date": "近期公布",
+      "end_date": "2026-12-06",
+      "venue": "啟德雙子匯 The Twins 10/F TT hall",
+      "deadline_note": "時間、票價及攤位報名截止仍待主辦公佈。",
+      "tags": [
+        "Uki-Uki",
+        "同人展",
+        "勝利女神：NIKKE",
+        "Cosplay Only"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "",
+      "url": "https://anihk.com/events/uki-uki-2026"
     }
   ]
 }
