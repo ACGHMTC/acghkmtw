@@ -60,99 +60,198 @@
   <script>
     let allEvents = [];
     let selectedRegion = "ALL";
+    let currentView = "card"; // "card" | "schedule"
 
-    const regionColors = {
-      "香港": "bg-rose-500/20 text-rose-300 border-rose-500/40",
-      "澳門": "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-      "台灣": "bg-sky-500/20 text-sky-300 border-sky-500/40",
-      "深圳": "bg-amber-500/20 text-amber-300 border-amber-500/40"
-    };
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
-    async function loadEvents() {
-      try {
-        const res = await fetch("./data/events.json?t=" + Date.now());
-        const data = await res.json();
-        document.getElementById("last-updated").textContent = "最後更新：" + (data.last_updated || "剛剛");
-        allEvents = (data.events || []).sort((a, b) => a.start_date.localeCompare(b.start_date));
-        renderEvents();
-      } catch (e) {
-        document.getElementById("events-grid").innerHTML = `<p class="text-slate-400">暫時無法載入活動資料，請稍後再試。</p>`;
-      }
-    }
+function formatDateRange(ev) {
+  const s = ev.start_date || "近期公布";
+  const e = ev.end_date || s;
+  return s === e ? s : `${s} ～ ${e}`;
+}
 
-    function renderEvents() {
-      const category = document.getElementById("category-filter").value;
-      const keyword = document.getElementById("search-input").value.trim().toLowerCase();
-      const grid = document.getElementById("events-grid");
+function renderButtons(ev) {
+  if (ev.official_url) {
+    return `
+      <div class="flex gap-2 mt-auto pt-2">
+        <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer"
+           class="flex-1 text-center py-2 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
+          官方網站 ↗
+        </a>
+        <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer"
+           class="flex-1 text-center py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">
+          查看詳情 ↗
+        </a>
+      </div>
+    `;
+  }
+  return `
+    <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer"
+       class="inline-block text-center w-full py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 text-sm font-medium transition mt-auto">
+      查看詳情 ↗
+    </a>
+  `;
+}
 
-      const filtered = allEvents.filter(ev => {
-        const matchRegion = selectedRegion === "ALL" || ev.region === selectedRegion;
-        const matchCat = category === "ALL" || ev.category === category;
-        const text = `${ev.title} ${ev.venue} ${(ev.tags || []).join(" ")} ${ev.deadline_note || ""}`.toLowerCase();
-        const matchKey = !keyword || text.includes(keyword);
-        return matchRegion && matchCat && matchKey;
-      });
+function renderMetaTimestamps(ev) {
+  const created = escapeHtml(ev.created_at || "—");
+  const updated = escapeHtml(ev.updated_at || ev.created_at || "—");
+  return `
+    <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2 mt-3 mb-2 space-y-0.5">
+      <div>加入時間：${created}</div>
+      <div>更新時間：${updated}</div>
+    </div>
+  `;
+}
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400">找不到符合條件的活動，試試切換地區或關鍵字。</div>`;
-        return;
-      }
+function renderCardItem(ev) {
+  const dateStr = formatDateRange(ev);
+  const badgeStyle = regionColors[ev.region] || "bg-slate-800 text-slate-300 border-slate-700";
+  const tagsHtml = (ev.tags || [])
+    .map(t => `<span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 text-xs">#${escapeHtml(t)}</span>`)
+    .join("");
 
-      grid.innerHTML = filtered.map(ev => {
-        const badgeStyle = regionColors[ev.region] || "bg-slate-700 text-slate-200";
-        const dateStr = ev.start_date === ev.end_date ? ev.start_date : `${ev.start_date} ～ ${ev.end_date}`;
-        const tagsHtml = (ev.tags || []).map(t => `<span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded">#${t}</span>`).join(" ");
-        return `
-          <article class="bg-slate-900 border border-slate-800 hover:border-indigo-500/60 transition rounded-xl p-5 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold px-2.5 py-0.5 rounded border ${badgeStyle}">${ev.region}</span>
-                <span class="text-xs text-slate-400">${ev.category}</span>
+  return `
+    <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow">
+      <div class="flex items-center justify-between text-xs mb-2">
+        <span class="px-2 py-0.5 rounded border font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
+        <span class="text-slate-400">${escapeHtml(ev.category)}</span>
+      </div>
+      <h2 class="text-lg font-bold text-slate-100 mb-2 leading-snug">${escapeHtml(ev.title)}</h2>
+      <div class="space-y-1 text-sm text-slate-300 mb-3">
+        <p>📅 <span class="font-medium text-indigo-300">${escapeHtml(dateStr)}</span></p>
+        <p>📍 ${escapeHtml(ev.venue || ev.region)}</p>
+        ${ev.deadline_note ? `<p class="text-amber-300 text-xs mt-1">⏰ ${escapeHtml(ev.deadline_note)}</p>` : ""}
+      </div>
+      <div class="flex flex-wrap gap-1.5 mb-auto">${tagsHtml}</div>
+      ${renderMetaTimestamps(ev)}
+      ${renderButtons(ev)}
+    </article>
+  `;
+}
+
+function renderScheduleView(filteredEvents) {
+  const sorted = [...filteredEvents].sort((a, b) => {
+    const da = /^\d{4}-\d{2}-\d{2}$/.test(a.start_date || "") ? a.start_date : "9999-12-31";
+    const db = /^\d{4}-\d{2}-\d{2}$/.test(b.start_date || "") ? b.start_date : "9999-12-31";
+    return da.localeCompare(db);
+  });
+
+  const groups = new Map();
+  for (const ev of sorted) {
+    const key = ev.start_date || "近期公布";
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(ev);
+  }
+
+  let html = `<div class="space-y-6">`;
+  for (const [dateKey, list] of groups.entries()) {
+    const monthLabel = /^\d{4}-\d{2}-\d{2}$/.test(dateKey) ? dateKey.slice(0, 7) : "待定檔期";
+    html += `
+      <section class="rounded-xl bg-slate-900/70 border border-slate-800 p-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="text-base font-bold text-indigo-300">${escapeHtml(dateKey)}</span>
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">${escapeHtml(monthLabel)}</span>
+          </div>
+          <span class="text-xs text-slate-400">${list.length} 場活動</span>
+        </div>
+        <div class="divide-y divide-slate-800/80">
+          ${list.map(ev => {
+            const badgeStyle = regionColors[ev.region] || "bg-slate-800 text-slate-300 border-slate-700";
+            return `
+              <div class="py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded border text-xs font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
+                    <span class="text-xs text-slate-400">${escapeHtml(ev.category)}</span>
+                    <span class="text-xs text-indigo-200 font-medium">${escapeHtml(formatDateRange(ev))}</span>
+                  </div>
+                  <div class="text-base font-bold text-slate-100">${escapeHtml(ev.title)}</div>
+                  <div class="text-xs text-slate-300">📍 ${escapeHtml(ev.venue || ev.region)}</div>
+                  ${ev.deadline_note ? `<div class="text-xs text-amber-300">⏰ ${escapeHtml(ev.deadline_note)}</div>` : ""}
+                  <div class="text-[11px] text-slate-400">
+                    加入時間：${escapeHtml(ev.created_at || "—")} ｜ 更新時間：${escapeHtml(ev.updated_at || ev.created_at || "—")}
+                  </div>
+                </div>
+                <div class="w-full md:w-56 shrink-0">
+                  ${renderButtons(ev)}
+                </div>
               </div>
-              <h2 class="text-lg font-bold text-slate-100 mb-2 leading-snug">${ev.title}</h2>
-              <div class="space-y-1 text-sm text-slate-300 mb-3">
-                <p>📅 <span class="font-medium text-indigo-300">${dateStr}</span></p>
-                <p>📍 ${ev.venue}</p>
-                ${ev.deadline_note ? `<p class="text-amber-300 text-xs mt-1">⏰ ${ev.deadline_note}</p>` : ""}
-              </div>
-              <div class="flex flex-wrap gap-1.5 mb-4">${tagsHtml}</div>
-            </div>
-      ${ev.official_url ? `
-              <div class="flex gap-2 mt-auto">
-                <a href="${ev.official_url}" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 text-center py-2 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
-                  官方網站 ↗
-                </a>
-                <a href="${ev.url}" target="_blank" rel="noopener noreferrer"
-                   class="flex-1 text-center py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">
-                  查看詳情 ↗
-                </a>
-              </div>
-            ` : `
-              <a href="${ev.url}" target="_blank" rel="noopener noreferrer"
-                 class="inline-block text-center w-full py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 text-sm font-medium transition mt-auto">
-                查看詳情 ↗
-              </a>
-            `}
-          </article>
-        `;
-      }).join("");
-    }
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `;
+  }
+  html += `</div>`;
+  return html;
+}
 
-    document.querySelectorAll(".region-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        selectedRegion = btn.dataset.region;
-        document.querySelectorAll(".region-btn").forEach(b => {
-          b.className = "region-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700";
-        });
-        btn.className = "region-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white";
-        renderEvents();
-      });
+function renderEvents() {
+  const category = document.getElementById("category-filter")?.value || "ALL";
+  const keyword = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+  const grid = document.getElementById("events-grid");
+  if (!grid) return;
+
+  const filtered = allEvents.filter(ev => {
+    const matchRegion = selectedRegion === "ALL" || ev.region === selectedRegion;
+    const matchCat = category === "ALL" || ev.category === category;
+    const matchKw = !keyword || [ev.title, ev.venue, ev.deadline_note, ...(ev.tags || [])]
+      .join(" ")
+      .toLowerCase()
+      .includes(keyword);
+    return matchRegion && matchCat && matchKw;
+  });
+
+  if (!filtered.length) {
+    grid.className = "mt-6 text-center text-slate-400 py-12";
+    grid.innerHTML = "目前沒有符合條件的活動。";
+    return;
+  }
+
+  if (currentView === "schedule") {
+    grid.className = "mt-6";
+    grid.innerHTML = renderScheduleView(filtered);
+  } else {
+    grid.className = "mt-6 grid grid-cols-1 md:grid-cols-2 gap-4";
+    grid.innerHTML = filtered.map(renderCardItem).join("");
+  }
+}
+
+document.querySelectorAll(".region-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedRegion = btn.dataset.region;
+    document.querySelectorAll(".region-btn").forEach(b => {
+      b.className = "region-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700";
     });
+    btn.className = "region-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white";
+    renderEvents();
+  });
+});
 
-    document.getElementById("category-filter").addEventListener("change", renderEvents);
-    document.getElementById("search-input").addEventListener("input", renderEvents);
-    loadEvents();
+document.querySelectorAll(".view-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentView = btn.dataset.view;
+    document.querySelectorAll(".view-btn").forEach(b => {
+      const active = b.dataset.view === currentView;
+      b.className = active
+        ? "view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition"
+        : "view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition";
+    });
+    renderEvents();
+  });
+});
+
+document.getElementById("category-filter")?.addEventListener("change", renderEvents);
+document.getElementById("search-input")?.addEventListener("input", renderEvents);
+loadEvents();
   </script>
 </body>
 </html>
