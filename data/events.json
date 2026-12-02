@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-01 09:01 HKT",
+  "last_updated": "2026-12-02 09:29 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -320,7 +320,7 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "香港會議展覽中心",
-      "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧 / ACGHK 2026 入場資訊",
+      "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧 / ACGHK 2026 入場資訊 / 傳媒採訪證預先登記, 參展商專區, 歷屆 ACG 回顧, 聯絡我們",
       "tags": [
         "香港動漫電玩節",
         "ACGHK",
@@ -419,6 +419,27 @@
       ],
       "official_url": "",
       "url": "https://anihk.com/events/uki-uki-2026"
+    },
+    {
+      "id": "auto-1796174773-0",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "Ani-Territory 動漫祭 AT04",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "未知",
+      "deadline_note": "未知",
+      "tags": [
+        "Ani-Territory",
+        "動漫祭",
+        "AT04",
+        "香港"
+      ],
+      "verified_sources": [
+        "動漫領域 AniTerritory官網"
+      ],
+      "official_url": "https://aniterritory.weebly.com/at04-21443236373206832340.html",
+      "url": "https://aniterritory.weebly.com/at04-21443236373206832340.html"
     }
   ]
 }
