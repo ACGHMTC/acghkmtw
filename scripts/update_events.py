@@ -16,7 +16,7 @@ CF_API_TOKEN = os.environ.get("CF_API_TOKEN", "").strip()
 DATA_PATH = "data/events.json"
 HKT = timezone(timedelta(hours=8))
 
-# 1. Google News 關鍵字搜尋（已整合你擴充的關鍵字）
+# 1. Google News 關鍵字搜尋
 RSS_QUERIES = [
     ("香港", "香港 (同人 OR Rainbow Gala OR RG OR CON-CON OR COMIC CON OR 動漫節 OR ONLY OR Pure Love) -股價 -財報"),
     ("香港", "香港 (快閃店 OR 期間限定店 OR 展覽) (動漫 OR 遊戲) -股價 -財報"),
@@ -45,8 +45,16 @@ OFFICIAL_SITES = [
 ]
 
 
+def now_hkt_str() -> str:
+    return datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
+
+
+def today_hkt_str() -> str:
+    return datetime.now(HKT).strftime("%Y-%m-%d")
+
+
 def to_clean_str(val) -> str:
-    """安全轉換任何型別（包含 dict / list / None）為乾淨字串，徹底避免 AttributeError"""
+    """安全轉換任何型別（包含 dict / list / None）為乾淨字串"""
     if val is None:
         return ""
     if isinstance(val, dict):
@@ -68,7 +76,6 @@ def get_web_sources():
         ("香港", "DoujinArk", "https://doujinark.hk/event"),
         ("香港", "AniHK", "https://anihk.com/events/region/hk"),
         ("台灣", "AniHK", "https://anihk.com/events/region/tw"),
-        ("深圳", "bilibili", "https://show.bilibili.com/platform/home.html"),
         ("澳門", "HappyMacao", "https://event.happymacao.com/cms62/e/action/ListInfo/?classid=76"),
         ("澳門", "澳門旅遊局", f"https://www.macaotourism.gov.mo/zh-hant/events/whatson?month={ym_curr}"),
     ]
@@ -128,8 +135,6 @@ class EventLinkParser(HTMLParser):
 
 
 class PageTextExtractor(HTMLParser):
-    """擷取詳情頁面的純文字與外部連結，讓 AI 讀到精準日期、完整地址與主辦官網"""
-
     def __init__(self, base_url: str):
         super().__init__()
         self.base_url = base_url
@@ -184,7 +189,10 @@ def decode_html_bytes(raw: bytes) -> str:
 
 
 def fetch_detail_snippet(detail_url: str) -> str:
-    """針對活動情報子頁面抓出完整內文與主辦官網連結"""
+    if not detail_url or not detail_url.startswith("http"):
+        return ""
+    if "news.google.com" in detail_url or "facebook.com" in detail_url:
+        return ""
     try:
         html_text = decode_html_bytes(fetch_url_bytes(detail_url, timeout=14))
         ext = PageTextExtractor(detail_url)
@@ -198,7 +206,6 @@ def fetch_detail_snippet(detail_url: str) -> str:
 
 
 def parse_official_site(region_hint: str, org_name: str, site_url: str, default_cat: str, fetch_html: bool = True):
-    """直接解析年度固定官方網站的首頁與近期場次子頁面"""
     if not fetch_html:
         return []
 
@@ -233,7 +240,7 @@ def parse_official_site(region_hint: str, org_name: str, site_url: str, default_
                 "source": f"{org_name}官網",
                 "title": f"{org_name} 官方最新場次公告",
                 "link": site_url,
-                "pub_date": datetime.now(HKT).strftime("%Y-%m-%d"),
+                "pub_date": today_hkt_str(),
                 "desc": f"此為【{org_name}】官方網站直接抓取內容（請依此官網公告為最高準則）：{home_text}",
                 "fetch_detail": False,
                 "force_official_url": site_url,
@@ -249,7 +256,7 @@ def parse_official_site(region_hint: str, org_name: str, site_url: str, default_
                     "source": f"{org_name}官網",
                     "title": f"{org_name} 場次詳情頁",
                     "link": sub_url,
-                    "pub_date": datetime.now(HKT).strftime("%Y-%m-%d"),
+                    "pub_date": today_hkt_str(),
                     "desc": f"此為【{org_name}】官方網站場次子頁面",
                     "fetch_detail": True,
                     "force_official_url": sub_url,
@@ -292,7 +299,7 @@ def parse_web_events(region_hint: str, source_name: str, url: str, limit: int = 
                     "source": source_name,
                     "title": text[:100],
                     "link": link,
-                    "pub_date": datetime.now(HKT).strftime("%Y-%m-%d"),
+                    "pub_date": today_hkt_str(),
                     "desc": f"來源網站：{source_name}｜連結文字：{text}｜周邊資訊：{context[:200]}",
                     "fetch_detail": True,
                     "is_official": False,
@@ -466,7 +473,6 @@ def is_valid_official_url(url: str, source_link: str) -> bool:
 
 
 def infer_official_from_known_sites(region: str, title: str) -> str:
-    """若新聞或第三方網站提到已知年度活動，自動補上對應官方網站"""
     t = to_clean_str(title).lower()
     mapping = [
         ("澳門", ("mcf", "澳門同人節"), "https://www.facebook.com/inMCF/"),
@@ -490,6 +496,7 @@ def merge_event_details(
     parsed: dict,
     source_name: str,
     link: str,
+    timestamp_str: str,
     is_official: bool = False,
     forced_official: str = "",
 ):
@@ -497,7 +504,6 @@ def merge_event_details(
 
     new_start = to_clean_str(parsed.get("start_date"))
     new_end = to_clean_str(parsed.get("end_date")) or new_start
-    # 若為官方網站來源，直接信任官網最新日期並覆蓋；若為一般來源，僅在原本無日期時補上
     if new_start and (is_official or existing_ev.get("start_date") in ("", "近期公布")):
         if existing_ev.get("start_date") != new_start or existing_ev.get("end_date") != new_end:
             existing_ev["start_date"] = new_start
@@ -538,10 +544,80 @@ def merge_event_details(
         existing_ev["verified_sources"] = sources
         updated = True
 
+    if updated:
+        existing_ev["updated_at"] = timestamp_str
+
     return updated
 
 
+def refresh_existing_events(existing_events: list, timestamp_str: str, max_refresh: int = 12):
+    """每日更新時，針對尚未結束或資訊待補齊的已加入活動，主動回查來源頁與最新新聞"""
+    today_str = today_hkt_str()
+    refreshed_count = 0
+    checked = 0
+
+    for ev in existing_events:
+        if checked >= max_refresh:
+            break
+
+        end_d = to_clean_str(ev.get("end_date") or ev.get("start_date"))
+        # 已明確過期的活動跳過
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", end_d) and end_d < today_str:
+            continue
+
+        checked += 1
+        title = to_clean_str(ev.get("title"))
+        region = to_clean_str(ev.get("region")) or "香港"
+        src_url = to_clean_str(ev.get("official_url") or ev.get("url"))
+
+        detail_text = fetch_detail_snippet(src_url)
+        rss_hits = []
+        if not detail_text and title:
+            q = f"{region} {title[:24]}"
+            rss_hits = fetch_rss_items(region, q, limit=2)
+
+        if not detail_text and not rss_hits:
+            continue
+
+        rss_summary = "\n".join(f"- {h['title']} ({h['pub_date']}): {h['desc']}" for h in rss_hits)
+        prompt = (
+            f"請比對並更新以下『已收錄活動』的最新日期、場地、官方網址或售票/截止提醒。\n"
+            f"現有活動名稱：{title}\n"
+            f"現有地區：{region}\n"
+            f"現有日期：{ev.get('start_date')} ~ {ev.get('end_date')}\n"
+            f"現有場地：{ev.get('venue')}\n"
+            f"現有提醒：{ev.get('deadline_note')}\n"
+            f"來源頁面最新內文：\n{detail_text}\n"
+            f"最新相關報導：\n{rss_summary}"
+        )
+
+        try:
+            raw_ai = call_cloudflare_ai(prompt)
+            parsed = extract_json_object(raw_ai)
+        except Exception as e:
+            print(f"[Refresh Warn] {title[:25]}: {e}")
+            time.sleep(1.0)
+            continue
+
+        if parsed and merge_event_details(
+            ev,
+            parsed,
+            source_name="每日回查",
+            link=src_url,
+            timestamp_str=timestamp_str,
+            is_official=bool(ev.get("official_url")),
+        ):
+            refreshed_count += 1
+            print(f"[Refreshed] [{region}] {ev.get('title')} ← 偵測到最新資訊更新")
+
+        time.sleep(1.0)
+
+    return refreshed_count
+
+
 def main():
+    run_ts = now_hkt_str()
+
     if os.path.exists(DATA_PATH):
         with open(DATA_PATH, "r", encoding="utf-8") as f:
             data = json.load(f)
@@ -549,10 +625,16 @@ def main():
         data = {"last_updated": "", "events": []}
 
     existing_events = data.get("events", [])
+    # 確保既有資料也有 created_at 與 updated_at 欄位
+    for ev in existing_events:
+        if not ev.get("created_at"):
+            ev["created_at"] = data.get("last_updated") or run_ts
+        if not ev.get("updated_at"):
+            ev["updated_at"] = ev.get("created_at") or run_ts
+
     seen_urls = {e.get("url", "") for e in existing_events}
 
     raw_items = []
-    # 最優先抓取你指定的年度固定官方網站
     for region_hint, org_name, site_url, default_cat, fetch_html in OFFICIAL_SITES:
         raw_items.extend(parse_official_site(region_hint, org_name, site_url, default_cat, fetch_html))
 
@@ -570,7 +652,6 @@ def main():
 
     for item in raw_items:
         is_official = bool(item.get("is_official"))
-        # 官網每次都重新檢查最新場次公告；非官網若已抓過則跳過
         if not is_official and item["link"] in seen_urls:
             continue
 
@@ -626,6 +707,7 @@ def main():
                 parsed,
                 item.get("source", ""),
                 item["link"],
+                timestamp_str=run_ts,
                 is_official=is_official,
                 forced_official=official_url,
             ):
@@ -648,6 +730,8 @@ def main():
             "verified_sources": [item.get("source", "Web")],
             "official_url": official_url,
             "url": item["link"],
+            "created_at": run_ts,
+            "updated_at": run_ts,
         }
 
         existing_events.append(new_event)
@@ -657,13 +741,19 @@ def main():
 
         time.sleep(1.2)
 
-    data["last_updated"] = datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
+    # 每日更新時，主動替現有未結束活動回查更新
+    refreshed_count = refresh_existing_events(existing_events, timestamp_str=run_ts, max_refresh=12)
+
+    data["last_updated"] = run_ts
     data["events"] = existing_events
 
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
-    print(f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料。")
+    print(
+        f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
+        f"回查更新 {refreshed_count} 筆既有活動。"
+    )
 
 
 if __name__ == "__main__":
