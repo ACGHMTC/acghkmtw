@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-02 09:29 HKT",
+  "last_updated": "2026-12-02 23:58 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -9,7 +9,7 @@
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
       "venue": "亞洲國際博覽館 HALL3-8 Cosplay攝影場HALL2",
-      "deadline_note": "預售門票熱賣中 / 請參考官網公告",
+      "deadline_note": "預售門票熱賣中 / 請參考官網公告 / 香港01無提供相關資訊",
       "tags": [
         "同人誌",
         "Cosplay",
@@ -21,8 +21,11 @@
       "url": "",
       "official_url": "https://www.rainbow-gala.com/",
       "verified_sources": [
-        "Rainbow Gala官網"
-      ]
+        "Rainbow Gala官網",
+        "GoogleNews"
+      ],
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT"
     },
     {
       "id": "sz-comic-2026",
@@ -38,7 +41,12 @@
         "福田口岸直達",
         "大型漫展"
       ],
-      "url": "https://show.bilibili.com/platform/detail.html?id=1008008&from=pc_ticketlist"
+      "url": "https://show.bilibili.com/platform/detail.html?id=1008008&from=pc_ticketlist",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT",
+      "verified_sources": [
+        "每日回查"
+      ]
     },
     {
       "id": "tw-cwt-2026",
@@ -48,13 +56,21 @@
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
       "venue": "國立臺灣大學綜合體育館",
-      "deadline_note": "社團入場證已寄發",
+      "deadline_note": "社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。",
       "tags": [
         "同人場",
         "台北",
-        "兩日場"
+        "兩日場",
+        "CWT",
+        "同人誌販售會",
+        "社團場前布置"
       ],
-      "official_url": "https://www.comicworld.com.tw/"
+      "official_url": "https://www.comicworld.com.tw/HotNews/1028",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT",
+      "verified_sources": [
+        "CWT 台灣同人誌販售會官網"
+      ]
     },
     {
       "id": "mo-acg-2026",
@@ -70,7 +86,9 @@
         "遊戲試玩",
         "週末好去處"
       ],
-      "url": "https://lvup-acg.com/"
+      "url": "https://lvup-acg.com/",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795779402-0",
@@ -91,7 +109,9 @@
       "verified_sources": [
         "GoogleNews"
       ],
-      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOVmdKYXJ6akJ1MFN3V2lfR0ZTUDFLSDJaTGt4eHFIVDZOVFdFSmw1ZjlZWEVMUlJnNWJTX3l5M3Q3RDJjYmlyYkZtZWg5MzZUUldvMGFFanNqWEtGZ1pSc1UwNkNRdnJaRGdKX0xwWjMyZ0tfQnp6LXJDUWdLS3RhVjRZWW43U1J4dlNLTFpoSDhDUWpGYWV3YWROZGVRQ1R4UEVFVDVjeGYyQkJBTV8wZGQ4Q182YXNhY3dmaE43dXhicFl2dk9XSVhOb1U3NU8xeW9jUEZSNktHTFo0azVHTHA0VG1lcW9DbVhIMS1PMm1UNzhEdVdwTHFqNmlCVk5aOExJYXNn?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOVmdKYXJ6akJ1MFN3V2lfR0ZTUDFLSDJaTGt4eHFIVDZOVFdFSmw1ZjlZWEVMUlJnNWJTX3l5M3Q3RDJjYmlyYkZtZWg5MzZUUldvMGFFanNqWEtGZ1pSc1UwNkNRdnJaRGdKX0xwWjMyZ0tfQnp6LXJDUWdLS3RhVjRZWW43U1J4dlNLTFpoSDhDUWpGYWV3YWROZGVRQ1R4UEVFVDVjeGYyQkJBTV8wZGQ4Q182YXNhY3dmaE43dXhicFl2dk9XSVhOb1U3NU8xeW9jUEZSNktHTFo0azVHTHA0VG1lcW9DbVhIMS1PMm1UNzhEdVdwTHFqNmlCVk5aOExJYXNn?oc=5",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795788652-0",
@@ -109,9 +129,12 @@
         "同人展"
       ],
       "verified_sources": [
-        "AniHK"
+        "AniHK",
+        "每日回查"
       ],
-      "official_url": "[https://www.comicworld.com.tw/](https://www.comicworld.com.tw/)"
+      "official_url": "[https://www.comicworld.com.tw/](https://www.comicworld.com.tw/)",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT"
     },
     {
       "id": "auto-1795791563-0",
@@ -132,7 +155,9 @@
         "DoujinArk"
       ],
       "official_url": "",
-      "url": "https://doujinark.hk/event/info/459"
+      "url": "https://doujinark.hk/event/info/459",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795791574-1",
@@ -142,18 +167,23 @@
       "start_date": "近期公布",
       "end_date": "2027-03-06",
       "venue": "啟德雙子匯一期 TT SITE",
-      "deadline_note": "",
+      "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
       "tags": [
         "Palette Ring",
         "啟德雙子匯",
         "同人誌",
-        "周邊"
+        "周邊",
+        "綜合漫展",
+        "同人誌即賣會"
       ],
       "verified_sources": [
-        "DoujinArk"
+        "DoujinArk",
+        "每日回查"
       ],
       "official_url": "",
-      "url": "https://doujinark.hk/event/info/462"
+      "url": "https://doujinark.hk/event/info/462",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT"
     },
     {
       "id": "auto-1795791600-2",
@@ -174,7 +204,9 @@
         "AniHK"
       ],
       "official_url": "",
-      "url": "https://anihk.com/events/sub-culture-xpo-04"
+      "url": "https://anihk.com/events/sub-culture-xpo-04",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795791707-3",
@@ -197,7 +229,9 @@
         "GoogleNews"
       ],
       "official_url": "",
-      "url": "https://news.google.com/rss/articles/CBMiigNBVV95cUxNRVA4bV9RdmF4azRSZFFBM0xIZF91TUZwOXFJbzVBbHNaWkZES0pRcEZTcDk4U1VfTGdQTWhOemhrTDJUaUpZNGh1ZHBMZUtObjhUSDZzc3VibGhZZG9VQkhFWVJRenJzTFJvVWgzUUxiaV9qS2plbmNqTUQxQTdPNG1UbU9zcWh0V1o4dU9iTmtOTkU3OHM3M1pSR1lQVVFEMjV6SEMtZThxWFNkTlQwQnVFNUluaUVydjRpRGtPV091X0t1SHYtM2tXb2RaSzM2SDJnOHc5c0RhVTMxbE1Xb3YwbER2eWppZ3c2SDY4OXVfWDlTdWFwV3V4VnJ5eEhjb2ZHMUEyTWx2TXNxLTNRWEh0ODh0ZF9JRDk0T1NkalE5R0w1VENTVjdTTncyUHVIYWhBT1hpcWNkT0NHcms0RDdQQThyd1NBM1hiS1Fubl9wWnB6UXVLeUt3YXV6Qy05MFN2TE92Vmt6ZXZvb0liT3FndmRXQzZkSUlWNnExMWFjMEJrSUcxV3R3?oc=5"
+      "url": "https://news.google.com/rss/articles/CBMiigNBVV95cUxNRVA4bV9RdmF4azRSZFFBM0xIZF91TUZwOXFJbzVBbHNaWkZES0pRcEZTcDk4U1VfTGdQTWhOemhrTDJUaUpZNGh1ZHBMZUtObjhUSDZzc3VibGhZZG9VQkhFWVJRenJzTFJvVWgzUUxiaV9qS2plbmNqTUQxQTdPNG1UbU9zcWh0V1o4dU9iTmtOTkU3OHM3M1pSR1lQVVFEMjV6SEMtZThxWFNkTlQwQnVFNUluaUVydjRpRGtPV091X0t1SHYtM2tXb2RaSzM2SDJnOHc5c0RhVTMxbE1Xb3YwbER2eWppZ3c2SDY4OXVfWDlTdWFwV3V4VnJ5eEhjb2ZHMUEyTWx2TXNxLTNRWEh0ODh0ZF9JRDk0T1NkalE5R0w1VENTVjdTTncyUHVIYWhBT1hpcWNkT0NHcms0RDdQQThyd1NBM1hiS1Fubl9wWnB6UXVLeUt3YXV6Qy05MFN2TE92Vmt6ZXZvb0liT3FndmRXQzZkSUlWNnExMWFjMEJrSUcxV3R3?oc=5",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795802406-0",
@@ -219,7 +253,9 @@
         "動漫領域 AniTerritory官網"
       ],
       "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
-      "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html"
+      "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -239,10 +275,13 @@
         "漫畫界"
       ],
       "verified_sources": [
-        "開拓動漫祭 Fancy Frontier官網"
+        "開拓動漫祭 Fancy Frontier官網",
+        "每日回查"
       ],
       "official_url": "https://www.f-2.com.tw/sample-page-2/",
-      "url": "https://www.f-2.com.tw/sample-page-2/"
+      "url": "https://www.f-2.com.tw/sample-page-2/",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 23:58 HKT"
     },
     {
       "id": "auto-1795802511-2",
@@ -264,7 +303,9 @@
         "AniHK"
       ],
       "official_url": "",
-      "url": "https://anihk.com/events/dreamer-fiesta-sp-02"
+      "url": "https://anihk.com/events/dreamer-fiesta-sp-02",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795826608-0",
@@ -287,7 +328,9 @@
         "動漫領域 AniTerritory官網"
       ],
       "official_url": "https://aniterritory.weebly.com/",
-      "url": "https://aniterritory.weebly.com/"
+      "url": "https://aniterritory.weebly.com/",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795826657-1",
@@ -310,7 +353,9 @@
         "台北國際動漫節 TICA官網"
       ],
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
-      "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11"
+      "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -333,7 +378,9 @@
         "香港動漫電玩節 ACGHK官網"
       ],
       "official_url": "https://ani-com.hk/2022ver/activities/#S1",
-      "url": "https://ani-com.hk/activities/"
+      "url": "https://ani-com.hk/activities/",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -356,7 +403,9 @@
         "台北國際動漫節 TICA官網"
       ],
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403657&tpl=11",
-      "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11"
+      "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795999171-0",
@@ -376,7 +425,9 @@
         "DoujinArk"
       ],
       "official_url": "",
-      "url": "https://doujinark.hk/event/info/464"
+      "url": "https://doujinark.hk/event/info/464",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795999184-1",
@@ -397,7 +448,9 @@
         "AniHK"
       ],
       "official_url": "",
-      "url": "https://anihk.com/all-anime/seasonal"
+      "url": "https://anihk.com/all-anime/seasonal",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1795999200-2",
@@ -418,7 +471,9 @@
         "AniHK"
       ],
       "official_url": "",
-      "url": "https://anihk.com/events/uki-uki-2026"
+      "url": "https://anihk.com/events/uki-uki-2026",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
     },
     {
       "id": "auto-1796174773-0",
@@ -439,7 +494,32 @@
         "動漫領域 AniTerritory官網"
       ],
       "official_url": "https://aniterritory.weebly.com/at04-21443236373206832340.html",
-      "url": "https://aniterritory.weebly.com/at04-21443236373206832340.html"
+      "url": "https://aniterritory.weebly.com/at04-21443236373206832340.html",
+      "created_at": "2026-12-02 09:29 HKT",
+      "updated_at": "2026-12-02 09:29 HKT"
+    },
+    {
+      "id": "auto-1796227215-0",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "原神cosplay百人團",
+      "start_date": "近期公布",
+      "end_date": "2026-12-28",
+      "venue": "香港迪士尼迪欣湖活動中心",
+      "deadline_note": "費用全免, 報名傳送門：https://genshin.acghk.org/",
+      "tags": [
+        "原神",
+        "cosplay",
+        "百人團",
+        "香港迪士尼迪欣湖"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/321",
+      "created_at": "2026-12-02 23:58 HKT",
+      "updated_at": "2026-12-02 23:58 HKT"
     }
   ]
 }
