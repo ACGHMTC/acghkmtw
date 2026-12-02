@@ -62,6 +62,41 @@
     let selectedRegion = "ALL";
     let currentView = "card"; // "card" | "schedule"
 
+const regionColors = {
+      "香港": "bg-rose-500/20 text-rose-300 border-rose-500/40",
+      "澳門": "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+      "台灣": "bg-sky-500/20 text-sky-300 border-sky-500/40",
+      "深圳": "bg-amber-500/20 text-amber-300 border-amber-500/40"
+    };
+
+    async function loadEvents() {
+      const lastUpdatedEl = document.getElementById("last-updated");
+      const gridEl = document.getElementById("events-grid");
+      try {
+        const res = await fetch("./data/events.json?t=" + Date.now());
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status);
+        }
+        const data = await res.json();
+        if (lastUpdatedEl) {
+          lastUpdatedEl.textContent = "最後更新：" + (data.last_updated || "剛剛");
+        }
+        allEvents = (Array.isArray(data.events) ? data.events : []).sort((a, b) =>
+          String(a.start_date || "").localeCompare(String(b.start_date || ""))
+        );
+        renderEvents();
+      } catch (e) {
+        console.error("loadEvents 失敗：", e);
+        if (lastUpdatedEl) {
+          lastUpdatedEl.textContent = "載入失敗";
+        }
+        if (gridEl) {
+          gridEl.className = "mt-6 text-center text-rose-400 py-12";
+          gridEl.innerHTML = `<p class="text-sm">活動資料載入失敗：${escapeHtml(e.message)}</p>`;
+        }
+      }
+    }
+    
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
