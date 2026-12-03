@@ -24,6 +24,8 @@ OFFICIAL_SITES = [
     ("香港", "Rainbow Gala", "https://www.rainbow-gala.com/", "同人即賣會", True),
     ("香港", "動漫領域 AniTerritory", "https://aniterritory.weebly.com/", "同人即賣會", True),
     ("香港", "香港動漫電玩節 ACGHK", "https://ani-com.hk/", "綜合漫展", True),
+    ("香港", "香港國際動漫展 Hong Kong Comic Con", "https://www.hkcomiccon.com/", "綜合漫展", True),
+    ("香港", "CON-CON Hong Kong", "https://www.con-con.asia/tc/index.aspx", "綜合漫展", True),
     ("香港", "Palette Ring 創繪祭", "https://palette-ring.com/", "同人即賣會", True),
     ("台灣", "台北國際動漫節 TICA", "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11", "綜合漫展", True),
     ("台灣", "開拓動漫祭 Fancy Frontier", "https://www.f-2.com.tw/", "同人即賣會", True),
