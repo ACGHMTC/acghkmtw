@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03 00:47 HKT",
+  "last_updated": "2026-12-03 09:46 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -44,10 +44,11 @@
       ],
       "url": "https://show.bilibili.com/platform/detail.html?id=1008008&from=pc_ticketlist",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 23:58 HKT",
+      "updated_at": "2026-12-03 09:46 HKT",
       "verified_sources": [
         "每日回查"
-      ]
+      ],
+      "official_url": "https://bilibili.com/"
     },
     {
       "id": "tw-cwt-2026",
@@ -57,7 +58,7 @@
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
       "venue": "國立臺灣大學綜合體育館",
-      "deadline_note": "社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 場前布置注意事項： ◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。",
+      "deadline_note": "社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 場前布置注意事項： ◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 活動日如遇颱風、地震、惡劣天氣等天災事故，或因重大傳染病、戰爭、禁運、暴動、訴訟或政府法規等不可抗力因素，以致主辦/籌辦單位不能繼續舉行展覽，主辦/籌辦單位保留隨時對活動予以取消、更改性質、規模、展覽日期之權利。 / 社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 活動日如遇颱風、地震、惡劣天氣等天災事故，或因重大傳染病、戰爭、禁運、暴動、訴訟或政府法規等不可抗力因素，以致主辦/籌辦單位不能繼續舉行展覽，主辦/籌辦單位保留隨時對活動予以取消、更改性質、規模、展覽日期之權利。",
       "tags": [
         "同人場",
         "台北",
@@ -66,11 +67,12 @@
         "同人誌販售會",
         "社團場前布置"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1028",
+      "official_url": "https://www.cwtaiwan.com/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 00:30 HKT",
+      "updated_at": "2026-12-03 09:46 HKT",
       "verified_sources": [
-        "CWT 台灣同人誌販售會官網"
+        "CWT 台灣同人誌販售會官網",
+        "每日回查"
       ]
     },
     {
@@ -279,10 +281,10 @@
         "開拓動漫祭 Fancy Frontier官網",
         "每日回查"
       ],
-      "official_url": "https://www.f-2.com.tw/sample-page-2/",
+      "official_url": "https://circle.f-2.com.tw/login",
       "url": "https://www.f-2.com.tw/sample-page-2/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 23:58 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795802511-2",
@@ -326,12 +328,13 @@
         "香港灣仔"
       ],
       "verified_sources": [
-        "動漫領域 AniTerritory官網"
+        "動漫領域 AniTerritory官網",
+        "每日回查"
       ],
       "official_url": "https://aniterritory.weebly.com/",
       "url": "https://aniterritory.weebly.com/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795826657-1",
@@ -341,7 +344,7 @@
       "start_date": "近期公布",
       "end_date": "2027-02-01",
       "venue": "台北世貿一館",
-      "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊商品、首發書、套書、福袋、玩具、模型、滿額贈…等，琳瑯滿目的吸睛商品都是粉絲們的期待！",
+      "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊商品、首發書、套書、福袋、玩具、模型、滿額贈…等，琳瑯滿目的吸睛商品都是粉絲們的期待！ / 售票資訊：電話：(02)2517-6963 傳真：(02)2502-3270 E-mail：ccpa@ccpa.org.tw",
       "tags": [
         "台北國際動漫節",
         "TICA",
@@ -357,7 +360,7 @@
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 00:47 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -377,12 +380,13 @@
         "Cosplay"
       ],
       "verified_sources": [
-        "香港動漫電玩節 ACGHK官網"
+        "香港動漫電玩節 ACGHK官網",
+        "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -392,7 +396,7 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "104074台北市松江路131號5樓502A室",
-      "deadline_note": "活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 11/30中午12:00 簽名資格登記開放至 / TICA27-長鴻《美味佳餚Ω吱吱叫》、《糖果色的戀愛反論》 簽名會參加資格登記開放至11/30中午12:00 / 售票資訊、活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 門票 11月21日啟售",
+      "deadline_note": "活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 11/30中午12:00 簽名資格登記開放至 / TICA27-長鴻《美味佳餚Ω吱吱叫》、《糖果色的戀愛反論》 簽名會參加資格登記開放至11/30中午12:00 / 售票資訊、活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 門票 11月21日啟售 / 門票 11月28日啟售 / 活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 1/30(六) 10：30 ~ 12：00 青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名會 / 1/30(六) 16：30 ~ 18：00 ATC Speical Stage 聲優 岬奈子 見面會 / 1/31(日) 12：30 ~ 14：00 長鴻 漫畫家 《糖果色的戀愛反論》 夏目イサク 老師 簽名會 / 1/31(日) 16：30 ~ 18：00 ATC Speical Stage 聲優 和久井優、土屋李央 見面會 / 門票 11月21日啟售 / 門票 11月28日啟售 / 11/30中午12:00 簽名資格登記開放至 / TICA27-長鴻《美味佳餚Ω吱吱叫》、《糖果色的戀愛反論》 簽名會參加資格登記開放至11/30中午12:00",
       "tags": [
         "台北國際動漫節",
         "TICA",
@@ -402,12 +406,13 @@
         "聲優"
       ],
       "verified_sources": [
-        "台北國際動漫節 TICA官網"
+        "台北國際動漫節 TICA官網",
+        "每日回查"
       ],
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403657&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 00:47 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795999171-0",
@@ -417,19 +422,20 @@
       "start_date": "近期公布",
       "end_date": "2027-05-28",
       "venue": "香港會議展覽中心",
-      "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
+      "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。 / 尚餘 176 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
       "tags": [
         "香港漫展",
         "同人誌",
         "周邊"
       ],
       "verified_sources": [
-        "DoujinArk"
+        "DoujinArk",
+        "每日回查"
       ],
       "official_url": "",
       "url": "https://doujinark.hk/event/info/464",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-03 09:46 HKT"
     },
     {
       "id": "auto-1795999184-1",
@@ -522,6 +528,95 @@
       "url": "https://doujinark.hk/event/info/321",
       "created_at": "2026-12-02 23:58 HKT",
       "updated_at": "2026-12-02 23:58 HKT"
+    },
+    {
+      "id": "auto-1796262547-0",
+      "region": "香港",
+      "category": "同人即賣會",
+      "title": "NIKKE COSPLAY ONLY 香港",
+      "start_date": "近期公布",
+      "end_date": "2026-12-05",
+      "venue": "THE WAVE 8/F",
+      "deadline_note": "入場費 沒有提供",
+      "tags": [
+        "NIKKE",
+        "COSPLAY",
+        "同人誌",
+        "周邊"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/457",
+      "created_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-03 09:46 HKT"
+    },
+    {
+      "id": "auto-1796262604-1",
+      "region": "香港",
+      "category": "同人即賣會",
+      "title": "Palette Ring 11",
+      "start_date": "近期公布",
+      "end_date": "2026-09-20",
+      "venue": "啟德雙子匯1期9樓",
+      "deadline_note": "入場費 沒有提供",
+      "tags": [
+        "Palette Ring",
+        "同人誌",
+        "周邊"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "https://palette-ring.com/",
+      "url": "https://doujinark.hk/event/info/440",
+      "created_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-03 09:46 HKT"
+    },
+    {
+      "id": "auto-1796262656-2",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "CWT 75 台北場",
+      "start_date": "近期公布",
+      "end_date": "2027-02-13",
+      "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
+      "deadline_note": "票價未公佈, 入場時間未公佈, 主辦首頁確認日期與場地。",
+      "tags": [
+        "CWT",
+        "同人展",
+        "台北"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "https://www.comicworld.com.tw/",
+      "url": "https://anihk.com/events/cwt-75",
+      "created_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-03 09:46 HKT"
+    },
+    {
+      "id": "auto-1796262663-3",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "CWT 76 台北場",
+      "start_date": "近期公布",
+      "end_date": "2027-08-14",
+      "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
+      "deadline_note": "票價未公佈, 主辦首頁確認日期與場地; 本屆票價待公佈。 未沿用其他場次的入場時間。",
+      "tags": [
+        "CWT",
+        "同人展",
+        "台灣"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "https://www.comicworld.com.tw/",
+      "url": "https://anihk.com/events/cwt-76",
+      "created_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-03 09:46 HKT"
     }
   ]
 }
