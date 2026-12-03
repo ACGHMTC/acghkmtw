@@ -32,7 +32,7 @@ OFFICIAL_SITES = [
     ("台灣", "CWT 台灣同人誌販售會", "https://www.comicworld.com.tw/", "同人即賣會", True),
 ]
 
-# 2. 專業 ACG 媒體與活動平台 RSS（替代零散的 Google News 關鍵字搜尋）
+# 2. 專業 ACG 媒體與活動平台 RSS
 DIRECT_RSS_FEEDS = [
     ("台灣", "巴哈姆特GNN", "https://gnn.gamer.com.tw/rss.xml?k=16"),
     ("台灣", "4Gamers", "https://www.4gamers.com.tw/rss/latest-news"),
@@ -40,7 +40,7 @@ DIRECT_RSS_FEEDS = [
     ("香港", "Unwire.hk", "https://unwire.hk/feed/"),
 ]
 
-# 3. 保留少量高精準備援關鍵字（預設不啟用，需要時再開啟）
+# 3. 保留少量高精準備援關鍵字（預設不啟用）
 ENABLE_GOOGLE_NEWS_FALLBACK = False
 RSS_QUERIES = [
     ("香港", "香港 (同人 OR Rainbow Gala OR CON-CON OR 動漫節 OR 快閃店) (動漫 OR 遊戲) -股價 -財報"),
@@ -67,11 +67,6 @@ def is_valid_iso_date(d: str) -> bool:
 
 
 def is_eligible_future_event(start_date: str, end_date: str) -> bool:
-    """
-    保留條件：
-    1. 未定檔期（空字串或「近期公布」）-> 保留以利後續每日回查
-    2. 活動結束日（無 end_date 則用 start_date）必須 >= 今天，且開始日 <= 今天起計 365 天內
-    """
     s = (start_date or "").strip()
     e = (end_date or s).strip()
     if not s or s == "近期公布" or not is_valid_iso_date(s):
@@ -89,7 +84,6 @@ def is_eligible_future_event(start_date: str, end_date: str) -> bool:
 
 
 def to_clean_str(val) -> str:
-    """安全轉換任何型別（包含 dict / list / None）為乾淨字串"""
     if val is None:
         return ""
     if isinstance(val, dict):
@@ -101,8 +95,42 @@ def to_clean_str(val) -> str:
     return str(val).strip()
 
 
+def clean_deadline_note(note: str, max_len: int = 55) -> str:
+    """清理制式免責聲明、移除冗長時段與重複句子，並控制在約50字以內"""
+    text = to_clean_str(note)
+    if not text or text in ("無", "None", "null"):
+        return ""
+
+    boilerplate_patterns = [
+        r"活動場次[、,，]?內容規劃及攝影[、,，]?拍照等相關事宜[，,、]?以各家出版社公告為準[，,！!。]*",
+        r"不便之處[，,、]?敬請見諒[！!。]*",
+        r"售票資訊[、,，]?",
+        r"以主辦單位(?:最新|官方)?公告為準[，,！!。]*",
+    ]
+    for pat in boilerplate_patterns:
+        text = re.sub(pat, "", text)
+
+    # 精簡過長的日期時段（如 1/30(六) 10：30～12：00）
+    text = re.sub(r"\d{1,2}/\d{1,2}\s*[\(（][一二三四五六日][\)）]\s*\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
+    text = re.sub(r"\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
+
+    parts = [p.strip(" /、，,；;。") for p in re.split(r"\s*/\s*|\n+", text) if p.strip(" /、，,；;。")]
+    unique_parts = []
+    for p in parts:
+        if len(p) < 2:
+            continue
+        if any(p in existing or existing in p for existing in unique_parts):
+            continue
+        unique_parts.append(p)
+
+    merged = "；".join(unique_parts)
+    merged = re.sub(r"\s+", " ", merged).strip(" ；;、，,")
+    if len(merged) > max_len:
+        merged = merged[: max_len - 1].rstrip(" ；;、，,") + "…"
+    return merged
+
+
 def get_web_sources():
-    """其他活動網頁與地區行事曆來源（第二優先抓取點）"""
     now = datetime.now(HKT)
     ym_curr = now.strftime("%Y%m")
     next_month_date = now.replace(day=28) + timedelta(days=4)
@@ -413,13 +441,13 @@ def call_cloudflare_ai(prompt: str) -> str:
                     '"end_date":"YYYY-MM-DD",'
                     '"venue":"完整場館名稱與詳細地址（盡量保留樓層與街號）",'
                     '"official_url":"若內文有出現主辦單位官方網址（非新聞網站/非AniHK/非DoujinArk）請填入，否則留空字串",'
-                    '"deadline_note":"重要提醒、社團報名截止日、入場費或售票資訊",'
+                    '"deadline_note":"極簡重點摘要（嚴格限制在50字以內！優先寫出席嘉賓/聲優/漫畫家與亮點，省略具體日期時段、冗長作品全名與官方免責聲明）",'
                     '"tags":["標籤1","標籤2"]}'
                 ),
             },
             {"role": "user", "content": str(prompt)[:1800]},
         ],
-        "max_tokens": 500,
+        "max_tokens": 450,
         "temperature": 0.1,
     }
 
@@ -565,10 +593,16 @@ def merge_event_details(
             existing_ev["official_url"] = candidate_official
             updated = True
 
-    new_note = to_clean_str(parsed.get("deadline_note"))
-    old_note = to_clean_str(existing_ev.get("deadline_note"))
-    if new_note and new_note != "無" and new_note not in old_note:
-        existing_ev["deadline_note"] = f"{old_note} / {new_note}".strip(" /")
+    # 清理並合併摘要，嚴格控制在 55 字內，避免重複疊加
+    new_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
+    old_note = clean_deadline_note(existing_ev.get("deadline_note"), max_len=55)
+    if new_note:
+        combined_note = clean_deadline_note(f"{old_note}；{new_note}" if old_note else new_note, max_len=55)
+    else:
+        combined_note = old_note
+
+    if combined_note != to_clean_str(existing_ev.get("deadline_note")):
+        existing_ev["deadline_note"] = combined_note
         updated = True
 
     raw_tags = parsed.get("tags")
@@ -593,7 +627,6 @@ def merge_event_details(
 
 
 def refresh_existing_events(existing_events: list, timestamp_str: str, max_refresh: int = 15):
-    """每日更新時，針對一年內尚未結束或資訊待補齊的已加入活動，主動回查來源頁"""
     today_str = today_hkt_str()
     refreshed_count = 0
     checked = 0
@@ -616,7 +649,7 @@ def refresh_existing_events(existing_events: list, timestamp_str: str, max_refre
             continue
 
         prompt = (
-            f"請比對並更新以下『已收錄活動』的最新日期、場地、官方網址或售票/截止提醒。\n"
+            f"請比對並更新以下『已收錄活動』的最新日期、場地、官方網址或嘉賓/亮點摘要（50字以內，省略時段與免責聲明）。\n"
             f"現有活動名稱：{title}\n"
             f"現有地區：{region}\n"
             f"現有日期：{ev.get('start_date')} ~ {ev.get('end_date')}\n"
@@ -664,6 +697,9 @@ def main():
             ev["created_at"] = data.get("last_updated") or run_ts
         if not ev.get("updated_at"):
             ev["updated_at"] = ev.get("created_at") or run_ts
+        # 自動修剪既有過長描述
+        if ev.get("deadline_note"):
+            ev["deadline_note"] = clean_deadline_note(ev["deadline_note"], max_len=55)
 
     seen_urls = {e.get("url", "") for e in existing_events}
 
@@ -680,7 +716,7 @@ def main():
     for region_hint, source_name, feed_url in DIRECT_RSS_FEEDS:
         raw_items.extend(parse_rss_url(feed_url, region_hint, source_name=source_name, limit=12))
 
-    # 4. Google News 僅作為可選備援（預設關閉，減少雜訊與浪費配額）
+    # 4. Google News 僅作為可選備援（預設關閉）
     if ENABLE_GOOGLE_NEWS_FALLBACK:
         for region_hint, query in RSS_QUERIES:
             raw_items.extend(fetch_rss_items(region_hint, query, limit=6))
@@ -723,7 +759,6 @@ def main():
         start_date = to_clean_str(parsed.get("start_date"))
         end_date = to_clean_str(parsed.get("end_date")) or start_date
 
-        # 過濾已結束的過去活動，以及超過一年後的未來活動
         if not is_eligible_future_event(start_date, end_date):
             skipped_out_of_range += 1
             seen_urls.add(item["link"])
@@ -737,7 +772,7 @@ def main():
         category = raw_cat if raw_cat in {"同人即賣會", "綜合漫展", "遊戲與快閃"} else default_cat
 
         venue = to_clean_str(parsed.get("venue")) or region
-        deadline_note = to_clean_str(parsed.get("deadline_note"))
+        deadline_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
 
         forced_official = item.get("force_official_url", "")
         raw_official = forced_official or to_clean_str(parsed.get("official_url")) or infer_official_from_known_sites(region, clean_title)
