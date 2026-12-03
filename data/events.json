@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03 09:46 HKT",
+  "last_updated": "2026-12-03 13:45 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -8,8 +8,8 @@
       "title": "Rainbow Gala 同人誌即賣會",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
-      "venue": "亞洲國際博覽館 HALL3-8 Cosplay攝影場HALL2",
-      "deadline_note": "預售門票熱賣中 / 請參考官網公告 / 香港01無提供相關資訊",
+      "venue": "九龍灣國際展貿中心3樓及6樓 展貿廳2&3、Glass Pavilion",
+      "deadline_note": "預售門票熱賣中；請參考官網公告；香港01無提供相關資訊；Rainbow Gala 28預定於12月連辦兩天！…",
       "tags": [
         "同人誌",
         "Cosplay",
@@ -19,14 +19,15 @@
         "動漫文化"
       ],
       "url": "",
-      "official_url": "https://www.rainbow-gala.com/",
+      "official_url": "https://www.rainbow-gala.com/28/",
       "verified_sources": [
         "Rainbow Gala官網",
         "GoogleNews",
-        "每日回查"
+        "每日回查",
+        "DoujinArk"
       ],
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 00:30 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "sz-comic-2026",
@@ -36,15 +37,18 @@
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
       "venue": "深圳會展中心（福田）",
-      "deadline_note": "開展前 3 日停止早鳥票",
+      "deadline_note": "開展前 3 日停止早鳥票；深圳國際電玩節暨動漫展將於12月26日至27日在深圳會展中心舉行，屆時將有眾多電玩…",
       "tags": [
         "需實名購票",
         "福田口岸直達",
-        "大型漫展"
+        "大型漫展",
+        "深圳",
+        "電玩節",
+        "動漫展"
       ],
       "url": "https://show.bilibili.com/platform/detail.html?id=1008008&from=pc_ticketlist",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-03 13:45 HKT",
       "verified_sources": [
         "每日回查"
       ],
@@ -58,7 +62,7 @@
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
       "venue": "國立臺灣大學綜合體育館",
-      "deadline_note": "社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 場前布置注意事項： ◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 活動日如遇颱風、地震、惡劣天氣等天災事故，或因重大傳染病、戰爭、禁運、暴動、訴訟或政府法規等不可抗力因素，以致主辦/籌辦單位不能繼續舉行展覽，主辦/籌辦單位保留隨時對活動予以取消、更改性質、規模、展覽日期之權利。 / 社團入場證已寄發 / 場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二日之社團，不開放前一日進場布置。 ◆ 視現場作業進度，當日可能僅開放貨物進場，暫不開放攤位陳設，請依現場工作人員指示辦理。 / 活動日如遇颱風、地震、惡劣天氣等天災事故，或因重大傳染病、戰爭、禁運、暴動、訴訟或政府法規等不可抗力因素，以致主辦/籌辦單位不能繼續舉行展覽，主辦/籌辦單位保留隨時對活動予以取消、更改性質、規模、展覽日期之權利。",
+      "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
         "台北",
@@ -101,7 +105,7 @@
       "start_date": "2026-11-25",
       "end_date": "2027-01-03",
       "venue": "旺角創興廣場地庫 B2 INCUBASE Arena",
-      "deadline_note": "無",
+      "deadline_note": "",
       "tags": [
         "葬送的芙莉蓮特",
         "欣梅爾像",
@@ -124,7 +128,7 @@
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
       "venue": "台北市大安區羅斯福路四段1號, 國立臺灣大學綜合體育館1F&3F&4F",
-      "deadline_note": "一般入場10:30，16:10停止入場；時間流程可能按現場情況調整。",
+      "deadline_note": "一般入場10:30，16:10停止入場；時間流程可能按現場情況調整；CWT 74 台北場將於 2026 年…",
       "tags": [
         "CWT",
         "綜合漫展",
@@ -137,7 +141,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 23:58 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795791563-0",
@@ -147,7 +151,7 @@
       "start_date": "近期公布",
       "end_date": "2026-12-31",
       "venue": "入選後郵件通知",
-      "deadline_note": "",
+      "deadline_note": "尚餘 28 日，喜歡 FGO 主題的朋友們可以參加這個跨年活動！",
       "tags": [
         "FGO",
         "跨年活動",
@@ -155,12 +159,13 @@
         "周邊"
       ],
       "verified_sources": [
-        "DoujinArk"
+        "DoujinArk",
+        "每日回查"
       ],
       "official_url": "",
       "url": "https://doujinark.hk/event/info/459",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795791574-1",
@@ -170,7 +175,7 @@
       "start_date": "近期公布",
       "end_date": "2027-03-06",
       "venue": "啟德雙子匯一期 TT SITE",
-      "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
+      "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單",
       "tags": [
         "Palette Ring",
         "啟德雙子匯",
@@ -196,7 +201,7 @@
       "start_date": "近期公布",
       "end_date": "2026-11-29",
       "venue": "香港科學園 12W 大樓 GRAND HALL",
-      "deadline_note": "票價 HK$60 普通 / HK$120 VIP",
+      "deadline_note": "票價 HK$60 普通；HK$120 VIP",
       "tags": [
         "Sub Culture Xpo",
         "綜合漫展",
@@ -243,8 +248,8 @@
       "title": "動漫領域 AniTerritory",
       "start_date": "近期公布",
       "end_date": "2026-11-28",
-      "venue": "(無明確場館名稱與詳細地址)",
-      "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附有攤位編號的報到電郵。",
+      "venue": "未知",
+      "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附…",
       "tags": [
         "動漫領域 AniTerritory",
         "AT05",
@@ -255,10 +260,10 @@
       "verified_sources": [
         "動漫領域 AniTerritory官網"
       ],
-      "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
+      "official_url": "https://aniterritory.weebly.com/at02-21443236373206832340day-1.html",
       "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -294,7 +299,7 @@
       "start_date": "近期公布",
       "end_date": "2026-11-29",
       "venue": "THE ANGLE L1中庭（觀塘巧明街98號）",
-      "deadline_note": "活動免費入場，場地位於L1，Cosplay區及主題場景位於L8、L9。 / 免費入場, 市集及舞台位於 L1, Cosplay 區及主題場景位於 L8、L9。",
+      "deadline_note": "活動免費入場，場地位於L1，Cosplay區及主題場景位於L8、L9；免費入場, 市集及舞台位於 L1, C…",
       "tags": [
         "凝夢祭",
         "Dreamer Fiesta",
@@ -318,7 +323,7 @@
       "start_date": "近期公布",
       "end_date": "2027-02-14",
       "venue": "合和大禮堂, 合和酒店16F, 香港灣仔堅尼地道15號",
-      "deadline_note": "截止報名日期：2026年12月18日23:59",
+      "deadline_note": "截止報名日期：2026年12月18日23:59；誠摯期待各位同人創作者、原創品牌及表演團體共聚，​一起捉緊暑…",
       "tags": [
         "Ani-Territory",
         "動漫祭",
@@ -334,7 +339,7 @@
       "official_url": "https://aniterritory.weebly.com/",
       "url": "https://aniterritory.weebly.com/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795826657-1",
@@ -344,7 +349,7 @@
       "start_date": "近期公布",
       "end_date": "2027-02-01",
       "venue": "台北世貿一館",
-      "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊商品、首發書、套書、福袋、玩具、模型、滿額贈…等，琳瑯滿目的吸睛商品都是粉絲們的期待！ / 售票資訊：電話：(02)2517-6963 傳真：(02)2502-3270 E-mail：ccpa@ccpa.org.tw",
+      "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊…",
       "tags": [
         "台北國際動漫節",
         "TICA",
@@ -357,10 +362,10 @@
         "台北國際動漫節 TICA官網",
         "每日回查"
       ],
-      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
+      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=429759&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -370,7 +375,7 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "香港會議展覽中心",
-      "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧 / ACGHK 2026 入場資訊 / 傳媒採訪證預先登記, 參展商專區, 歷屆 ACG 回顧, 聯絡我們",
+      "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧；ACGH…",
       "tags": [
         "香港動漫電玩節",
         "ACGHK",
@@ -383,10 +388,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -396,7 +401,7 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "104074台北市松江路131號5樓502A室",
-      "deadline_note": "活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 11/30中午12:00 簽名資格登記開放至 / TICA27-長鴻《美味佳餚Ω吱吱叫》、《糖果色的戀愛反論》 簽名會參加資格登記開放至11/30中午12:00 / 售票資訊、活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 門票 11月21日啟售 / 門票 11月28日啟售 / 活動場次、內容規劃及攝影、拍照等相關事宜，以各家出版社公告為準，不便之處敬請見諒！ / 1/30(六) 10：30 ~ 12：00 青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名會 / 1/30(六) 16：30 ~ 18：00 ATC Speical Stage 聲優 岬奈子 見面會 / 1/31(日) 12：30 ~ 14：00 長鴻 漫畫家 《糖果色的戀愛反論》 夏目イサク 老師 簽名會 / 1/31(日) 16：30 ~ 18：00 ATC Speical Stage 聲優 和久井優、土屋李央 見面會 / 門票 11月21日啟售 / 門票 11月28日啟售 / 11/30中午12:00 簽名資格登記開放至 / TICA27-長鴻《美味佳餚Ω吱吱叫》、《糖果色的戀愛反論》 簽名會參加資格登記開放至11/30中午12:00",
+      "deadline_note": "11；30中午12:00 簽名資格登記開放至；青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名…",
       "tags": [
         "台北國際動漫節",
         "TICA",
@@ -422,11 +427,13 @@
       "start_date": "近期公布",
       "end_date": "2027-05-28",
       "venue": "香港會議展覽中心",
-      "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。 / 尚餘 176 日 可先查看同人誌／周邊與攤號，收藏後匯出清單。",
+      "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 176 日 可先查看同人誌／周邊與攤號……",
       "tags": [
         "香港漫展",
         "同人誌",
-        "周邊"
+        "周邊",
+        "Hong Kong COMIC CON",
+        "漫展"
       ],
       "verified_sources": [
         "DoujinArk",
@@ -435,7 +442,7 @@
       "official_url": "",
       "url": "https://doujinark.hk/event/info/464",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-03 13:45 HKT"
     },
     {
       "id": "auto-1795999184-1",
@@ -468,7 +475,7 @@
       "start_date": "近期公布",
       "end_date": "2026-12-06",
       "venue": "啟德雙子匯 The Twins 10/F TT hall",
-      "deadline_note": "時間、票價及攤位報名截止仍待主辦公佈。",
+      "deadline_note": "時間、票價及攤位報名截止仍待主辦公佈",
       "tags": [
         "Uki-Uki",
         "同人展",
@@ -514,7 +521,7 @@
       "start_date": "近期公布",
       "end_date": "2026-12-28",
       "venue": "香港迪士尼迪欣湖活動中心",
-      "deadline_note": "費用全免, 報名傳送門：https://genshin.acghk.org/",
+      "deadline_note": "費用全免, 報名傳送門：https:；genshin.acghk.org",
       "tags": [
         "原神",
         "cosplay",
@@ -582,7 +589,7 @@
       "start_date": "近期公布",
       "end_date": "2027-02-13",
       "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
-      "deadline_note": "票價未公佈, 入場時間未公佈, 主辦首頁確認日期與場地。",
+      "deadline_note": "票價未公佈, 入場時間未公佈, 主辦首頁確認日期與場地",
       "tags": [
         "CWT",
         "同人展",
@@ -604,7 +611,7 @@
       "start_date": "近期公布",
       "end_date": "2027-08-14",
       "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
-      "deadline_note": "票價未公佈, 主辦首頁確認日期與場地; 本屆票價待公佈。 未沿用其他場次的入場時間。",
+      "deadline_note": "票價未公佈, 主辦首頁確認日期與場地; 本屆票價待公佈。 未沿用其他場次的入場時間",
       "tags": [
         "CWT",
         "同人展",
@@ -617,6 +624,117 @@
       "url": "https://anihk.com/events/cwt-76",
       "created_at": "2026-12-03 09:46 HKT",
       "updated_at": "2026-12-03 09:46 HKT"
+    },
+    {
+      "id": "auto-1796276965-0",
+      "region": "香港",
+      "category": "同人即賣會",
+      "title": "萬聖魔女同人祭",
+      "start_date": "近期公布",
+      "end_date": "2026-10-31",
+      "venue": "The ANGLE L1中庭(觀塘巧明街98號）",
+      "deadline_note": "萬聖魔女同人祭活動有舞台表演、同人誌即賣會等活動，目前尚未有更多資訊",
+      "tags": [
+        "萬聖魔女同人祭",
+        "The ANGLE L1中庭",
+        "觀塘巧明街98號"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/452",
+      "created_at": "2026-12-03 13:45 HKT",
+      "updated_at": "2026-12-03 13:45 HKT"
+    },
+    {
+      "id": "auto-1796276995-1",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "Comic Fiesta 2026",
+      "start_date": "近期公布",
+      "end_date": "2026-12-19",
+      "venue": "Kuala Lumpur Convention Centre",
+      "deadline_note": "馬來西亞動漫、漫畫及遊戲展，主辦2026年公告海報，請查看主辦最新公告",
+      "tags": [
+        "Comic Fiesta",
+        "綜合漫展",
+        "馬來西亞"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "",
+      "url": "https://anihk.com/events/region/my",
+      "created_at": "2026-12-03 13:45 HKT",
+      "updated_at": "2026-12-03 13:45 HKT"
+    },
+    {
+      "id": "auto-1796277002-2",
+      "region": "香港",
+      "category": "遊戲與快閃",
+      "title": "Pure Love 10 櫻戀祭",
+      "start_date": "近期公布",
+      "end_date": "2027-02-13",
+      "venue": "D2 Place",
+      "deadline_note": "同人展售會，與創作者交流，主題未明確，票價未公佈，場地未公佈",
+      "tags": [
+        "Pure Love",
+        "同人展",
+        "同人誌"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "",
+      "url": "https://anihk.com/events/pure-love-10",
+      "created_at": "2026-12-03 13:45 HKT",
+      "updated_at": "2026-12-03 13:45 HKT"
+    },
+    {
+      "id": "auto-1796277022-3",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "2026 駁二動漫祭－同人誌創作展 FFK19",
+      "start_date": "近期公布",
+      "end_date": "2026-12-06",
+      "venue": "駁二藝術特區 P2/P3/B3/B4/B9及自行車倉庫",
+      "deadline_note": "駁二動漫祭FFK19集合同人誌即售、Cosplay、動漫周邊及模型展售，亦有二手物品販售攤，適合逛創作作品與…",
+      "tags": [
+        "駁二動漫祭",
+        "同人誌創作展",
+        "FFK19",
+        "高雄"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "",
+      "url": "https://anihk.com/events/fancy-frontier-kaohsiung-19",
+      "created_at": "2026-12-03 13:45 HKT",
+      "updated_at": "2026-12-03 13:45 HKT"
+    },
+    {
+      "id": "auto-1796277026-4",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "CWT K52 高雄場",
+      "start_date": "近期公布",
+      "end_date": "2027-02-20",
+      "venue": "高雄展覽館北館1F, 高雄市前鎮區成功二路39號",
+      "deadline_note": "台灣同人誌販售會，集合創作者與同人作品",
+      "tags": [
+        "CWT K52 高雄場",
+        "同人展",
+        "台灣"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "https://www.comicworld.com.tw/",
+      "url": "https://anihk.com/events/cwt-k52",
+      "created_at": "2026-12-03 13:45 HKT",
+      "updated_at": "2026-12-03 13:45 HKT"
     }
   ]
 }
