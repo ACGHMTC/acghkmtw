@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-03 13:45 HKT",
+  "last_updated": "2026-12-04 09:49 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -61,7 +61,7 @@
       "title": "CWT 台灣同人誌販售會",
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
-      "venue": "國立臺灣大學綜合體育館",
+      "venue": "台北場",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -71,9 +71,9 @@
         "同人誌販售會",
         "社團場前布置"
       ],
-      "official_url": "https://www.cwtaiwan.com/",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1027",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT",
+      "updated_at": "2026-12-04 09:49 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查"
@@ -128,7 +128,7 @@
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
       "venue": "台北市大安區羅斯福路四段1號, 國立臺灣大學綜合體育館1F&3F&4F",
-      "deadline_note": "一般入場10:30，16:10停止入場；時間流程可能按現場情況調整；CWT 74 台北場將於 2026 年…",
+      "deadline_note": "一般入場10:30，16:10停止入場；時間流程可能按現場情況調整；CWT 74 台北場將於 2026 年……",
       "tags": [
         "CWT",
         "綜合漫展",
@@ -141,7 +141,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-04 09:49 HKT"
     },
     {
       "id": "auto-1795791563-0",
@@ -151,12 +151,13 @@
       "start_date": "近期公布",
       "end_date": "2026-12-31",
       "venue": "入選後郵件通知",
-      "deadline_note": "尚餘 28 日，喜歡 FGO 主題的朋友們可以參加這個跨年活動！",
+      "deadline_note": "尚餘 28 日，喜歡 FGO 主題的朋友們可以參加這個跨年活動！；喜歡 FGO 主題的朋友們可以參加這個跨年…",
       "tags": [
         "FGO",
         "跨年活動",
         "同人誌",
-        "周邊"
+        "周邊",
+        "同人展"
       ],
       "verified_sources": [
         "DoujinArk",
@@ -165,7 +166,7 @@
       "official_url": "",
       "url": "https://doujinark.hk/event/info/459",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-04 09:49 HKT"
     },
     {
       "id": "auto-1795791574-1",
@@ -248,7 +249,7 @@
       "title": "動漫領域 AniTerritory",
       "start_date": "近期公布",
       "end_date": "2026-11-28",
-      "venue": "未知",
+      "venue": "(無明確場館名稱與詳細地址)",
       "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附…",
       "tags": [
         "動漫領域 AniTerritory",
@@ -260,10 +261,10 @@
       "verified_sources": [
         "動漫領域 AniTerritory官網"
       ],
-      "official_url": "https://aniterritory.weebly.com/at02-21443236373206832340day-1.html",
+      "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-04 09:49 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -433,7 +434,8 @@
         "同人誌",
         "周邊",
         "Hong Kong COMIC CON",
-        "漫展"
+        "漫展",
+        "綜合漫展"
       ],
       "verified_sources": [
         "DoujinArk",
@@ -442,7 +444,7 @@
       "official_url": "",
       "url": "https://doujinark.hk/event/info/464",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-04 09:49 HKT"
     },
     {
       "id": "auto-1795999184-1",
@@ -735,6 +737,28 @@
       "url": "https://anihk.com/events/cwt-k52",
       "created_at": "2026-12-03 13:45 HKT",
       "updated_at": "2026-12-03 13:45 HKT"
+    },
+    {
+      "id": "auto-1796349299-0",
+      "region": "澳門",
+      "category": "綜合漫展",
+      "title": "暖冬樂悠遊",
+      "start_date": "近期公布",
+      "end_date": "2026-12-24",
+      "venue": "蓮花站轉乘通道",
+      "deadline_note": "澳門輕軌股份有限公司與四個社服機構聯合舉辦暖冬市集、藝文表演等活動，推廣國際復康日意義，參與市民可獲贈紀念品",
+      "tags": [
+        "暖冬市集",
+        "藝文表演",
+        "國際復康日"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=89&id=21993",
+      "created_at": "2026-12-04 09:49 HKT",
+      "updated_at": "2026-12-04 09:49 HKT"
     }
   ]
 }
