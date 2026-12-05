@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-04 09:49 HKT",
+  "last_updated": "2026-12-05 08:50 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -8,7 +8,7 @@
       "title": "Rainbow Gala 同人誌即賣會",
       "start_date": "2026-12-20",
       "end_date": "2026-12-20",
-      "venue": "九龍灣國際展貿中心3樓及6樓 展貿廳2&3、Glass Pavilion",
+      "venue": "九龍灣國際展貿中心3樓及6樓 展貿廳2&3、Glass Pavilion及展貿廳3",
       "deadline_note": "預售門票熱賣中；請參考官網公告；香港01無提供相關資訊；Rainbow Gala 28預定於12月連辦兩天！…",
       "tags": [
         "同人誌",
@@ -24,10 +24,11 @@
         "Rainbow Gala官網",
         "GoogleNews",
         "每日回查",
-        "DoujinArk"
+        "DoujinArk",
+        "AniHK"
       ],
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-05 08:50 HKT"
     },
     {
       "id": "sz-comic-2026",
@@ -61,7 +62,7 @@
       "title": "CWT 台灣同人誌販售會",
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
-      "venue": "台北場",
+      "venue": "台北場（具體地址未知）",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -73,7 +74,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/HotNews/1027",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-04 09:49 HKT",
+      "updated_at": "2026-12-05 08:50 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查"
@@ -157,16 +158,18 @@
         "跨年活動",
         "同人誌",
         "周邊",
-        "同人展"
+        "同人展",
+        "Fate/Grand Order"
       ],
       "verified_sources": [
         "DoujinArk",
-        "每日回查"
+        "每日回查",
+        "AniHK"
       ],
       "official_url": "",
       "url": "https://doujinark.hk/event/info/459",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-04 09:49 HKT"
+      "updated_at": "2026-12-05 08:50 HKT"
     },
     {
       "id": "auto-1795791574-1",
@@ -176,7 +179,7 @@
       "start_date": "近期公布",
       "end_date": "2027-03-06",
       "venue": "啟德雙子匯一期 TT SITE",
-      "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單",
+      "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 91 日 可先查看同人誌／周邊與攤號，收藏…",
       "tags": [
         "Palette Ring",
         "啟德雙子匯",
@@ -192,7 +195,7 @@
       "official_url": "",
       "url": "https://doujinark.hk/event/info/462",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 23:58 HKT"
+      "updated_at": "2026-12-05 08:50 HKT"
     },
     {
       "id": "auto-1795791600-2",
@@ -389,10 +392,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S3",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-05 08:50 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -401,7 +404,7 @@
       "title": "台北國際動漫節 TICA",
       "start_date": "近期公布",
       "end_date": "近期公布",
-      "venue": "104074台北市松江路131號5樓502A室",
+      "venue": "台北市松江路131號5樓502A室",
       "deadline_note": "11；30中午12:00 簽名資格登記開放至；青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名…",
       "tags": [
         "台北國際動漫節",
@@ -415,10 +418,10 @@
         "台北國際動漫節 TICA官網",
         "每日回查"
       ],
-      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403657&tpl=11",
+      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-05 08:50 HKT"
     },
     {
       "id": "auto-1795999171-0",
