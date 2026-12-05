@@ -66,10 +66,31 @@ def is_valid_iso_date(d: str) -> bool:
     return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", (d or "").strip()))
 
 
+def normalize_event_dates(start_date: str, end_date: str) -> tuple[str, str]:
+    """正規化起訖日期：處理單日活動或僅其中一邊有日期的情況，避免出現『近期公布 ～ YYYY-MM-DD』"""
+    s = to_clean_str(start_date)
+    e = to_clean_str(end_date)
+    s_valid = is_valid_iso_date(s)
+    e_valid = is_valid_iso_date(e)
+
+    if s_valid and not e_valid:
+        e = s
+    elif e_valid and not s_valid:
+        s = e
+    elif not s_valid and not e_valid:
+        s = "近期公布"
+        e = "近期公布"
+
+    if is_valid_iso_date(s) and is_valid_iso_date(e) and e < s:
+        s, e = e, s
+
+    return s, e
+
+
 def is_eligible_future_event(start_date: str, end_date: str) -> bool:
-    s = (start_date or "").strip()
-    e = (end_date or s).strip()
-    if not s or s == "近期公布" or not is_valid_iso_date(s):
+    """新活動收錄過濾：只抓今天起計一年內的未來活動，以及待定檔期（近期公布）"""
+    s, e = normalize_event_dates(start_date, end_date)
+    if s == "近期公布" or not is_valid_iso_date(s):
         return True
 
     today_str = today_hkt_str()
@@ -431,14 +452,15 @@ def call_cloudflare_ai(prompt: str) -> str:
                 "role": "system",
                 "content": (
                     f"你是香港、澳門、台灣、深圳動漫、遊戲、同人與ACG文化活動情報整理助手。今天日期是 {today_str}，目標抓取範圍為 {today_str} 至 {max_str}（一年內）的活動。"
-                    "請嚴格根據提供的『實際網頁內容』整理活動資訊，絕對不可憑空猜測或捏造年份與場館；若內文沒有寫明日期，start_date 請留空字串。"
-                    f"若活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為日本/歐美活動、純網站導覽按鈕、一般美食/賽車/宗教活動或純線上新聞，請只回覆 null。"
+                    "請嚴格根據提供的『實際網頁內容』整理活動資訊，絕對不可憑空猜測或捏造年份與場館；若內文沒有寫明日期，start_date 與 end_date 請都留空字串。"
+                    "若是單日活動，請讓 start_date 與 end_date 填入同一天 YYYY-MM-DD（不可一邊留空、一邊填日期）。"
+                    f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為日本/歐美活動、純網站導覽按鈕、一般美食/賽車/宗教活動或純線上新聞，請只回覆 null。"
                     "若是明確的四地線下ACG活動，請只輸出一個合法 JSON 物件（所有欄位的值都必須是純字串，tags 為字串陣列）："
                     '{"region":"香港|澳門|台灣|深圳",'
                     '"category":"同人即賣會|綜合漫展|遊戲與快閃",'
                     '"title":"活動名稱（含屆數與場次，繁體中文）",'
-                    '"start_date":"YYYY-MM-DD（必須依據內文，無則留空）",'
-                    '"end_date":"YYYY-MM-DD",'
+                    '"start_date":"YYYY-MM-DD（單日活動請與 end_date 相同，無則留空）",'
+                    '"end_date":"YYYY-MM-DD（單日活動請與 start_date 相同，無則留空）",'
                     '"venue":"完整場館名稱與詳細地址（盡量保留樓層與街號）",'
                     '"official_url":"若內文有出現主辦單位官方網址（非新聞網站/非AniHK/非DoujinArk）請填入，否則留空字串",'
                     '"deadline_note":"極簡重點摘要（嚴格限制在50字以內！優先寫出席嘉賓/聲優/漫畫家與亮點，省略具體日期時段、冗長作品全名與官方免責聲明）",'
@@ -571,13 +593,12 @@ def merge_event_details(
 ):
     updated = False
 
-    new_start = to_clean_str(parsed.get("start_date"))
-    new_end = to_clean_str(parsed.get("end_date")) or new_start
-    if new_start and is_eligible_future_event(new_start, new_end):
+    new_start, new_end = normalize_event_dates(parsed.get("start_date"), parsed.get("end_date"))
+    if new_start != "近期公布" and is_eligible_future_event(new_start, new_end):
         if is_official or existing_ev.get("start_date") in ("", "近期公布"):
             if existing_ev.get("start_date") != new_start or existing_ev.get("end_date") != new_end:
                 existing_ev["start_date"] = new_start
-                existing_ev["end_date"] = new_end or new_start
+                existing_ev["end_date"] = new_end
                 updated = True
 
     new_venue = to_clean_str(parsed.get("venue"))
@@ -627,6 +648,7 @@ def merge_event_details(
 
 
 def refresh_existing_events(existing_events: list, timestamp_str: str, max_refresh: int = 15):
+    """每日更新時，針對尚未完結或待定檔期的既有活動回查來源頁（已完結活動保留不動）"""
     today_str = today_hkt_str()
     refreshed_count = 0
     checked = 0
@@ -635,7 +657,7 @@ def refresh_existing_events(existing_events: list, timestamp_str: str, max_refre
         if checked >= max_refresh:
             break
 
-        end_d = to_clean_str(ev.get("end_date") or ev.get("start_date"))
+        _, end_d = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
         if is_valid_iso_date(end_d) and end_d < today_str:
             continue
 
@@ -697,6 +719,10 @@ def main():
             ev["created_at"] = data.get("last_updated") or run_ts
         if not ev.get("updated_at"):
             ev["updated_at"] = ev.get("created_at") or run_ts
+        # 正規化既有活動的起訖日期（保留所有已完結活動，不刪除）
+        s, e = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
+        ev["start_date"] = s
+        ev["end_date"] = e
         # 自動修剪既有過長描述
         if ev.get("deadline_note"):
             ev["deadline_note"] = clean_deadline_note(ev["deadline_note"], max_len=55)
@@ -756,9 +782,9 @@ def main():
             continue
 
         clean_title = to_clean_str(parsed.get("title"))
-        start_date = to_clean_str(parsed.get("start_date"))
-        end_date = to_clean_str(parsed.get("end_date")) or start_date
+        start_date, end_date = normalize_event_dates(parsed.get("start_date"), parsed.get("end_date"))
 
+        # 只針對「新抓到的活動」過濾非一年內/已結束；既有歷史活動完整保留
         if not is_eligible_future_event(start_date, end_date):
             skipped_out_of_range += 1
             seen_urls.add(item["link"])
@@ -803,8 +829,8 @@ def main():
             "region": region,
             "category": category,
             "title": clean_title,
-            "start_date": start_date or "近期公布",
-            "end_date": end_date or start_date or "近期公布",
+            "start_date": start_date,
+            "end_date": end_date,
             "venue": venue,
             "deadline_note": deadline_note,
             "tags": tags[:6],
@@ -824,6 +850,12 @@ def main():
 
     refreshed_count = refresh_existing_events(existing_events, timestamp_str=run_ts, max_refresh=15)
 
+    # 最終存檔前再確保所有筆數日期格式一致（不刪除任何已完結活動）
+    for ev in existing_events:
+        s, e = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
+        ev["start_date"] = s
+        ev["end_date"] = e
+
     data["last_updated"] = run_ts
     data["events"] = existing_events
 
@@ -832,7 +864,7 @@ def main():
 
     print(
         f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
-        f"回查更新 {refreshed_count} 筆既有活動，略過非一年內/已結束 {skipped_out_of_range} 筆。"
+        f"回查更新 {refreshed_count} 筆既有活動，略過非一年內/已結束新項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
     )
 
 
