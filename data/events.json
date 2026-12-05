@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-05 08:50 HKT",
+  "last_updated": "2026-12-06 02:28 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -149,9 +149,9 @@
       "region": "香港",
       "category": "同人即賣會",
       "title": "2026-27 FGO跨年討伐戰 (FGO主題跨年活動)",
-      "start_date": "近期公布",
+      "start_date": "2026-12-31",
       "end_date": "2026-12-31",
-      "venue": "入選後郵件通知",
+      "venue": "入選後郵件通知 (詳細場地待確認)",
       "deadline_note": "尚餘 28 日，喜歡 FGO 主題的朋友們可以參加這個跨年活動！；喜歡 FGO 主題的朋友們可以參加這個跨年…",
       "tags": [
         "FGO",
@@ -169,15 +169,15 @@
       "official_url": "",
       "url": "https://doujinark.hk/event/info/459",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT"
+      "updated_at": "2026-12-06 02:28 HKT"
     },
     {
       "id": "auto-1795791574-1",
       "region": "香港",
       "category": "同人即賣會",
       "title": "Palette Ring 12",
-      "start_date": "近期公布",
-      "end_date": "2027-03-06",
+      "start_date": "2027-03-06",
+      "end_date": "2027-03-07",
       "venue": "啟德雙子匯一期 TT SITE",
       "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 91 日 可先查看同人誌／周邊與攤號，收藏…",
       "tags": [
@@ -190,19 +190,20 @@
       ],
       "verified_sources": [
         "DoujinArk",
-        "每日回查"
+        "每日回查",
+        "AniHK"
       ],
-      "official_url": "",
+      "official_url": "https://palette-ring.com/",
       "url": "https://doujinark.hk/event/info/462",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT"
+      "updated_at": "2026-12-06 02:28 HKT"
     },
     {
       "id": "auto-1795791600-2",
       "region": "香港",
       "category": "綜合漫展",
       "title": "Sub Culture Xpo 04",
-      "start_date": "近期公布",
+      "start_date": "2026-11-29",
       "end_date": "2026-11-29",
       "venue": "香港科學園 12W 大樓 GRAND HALL",
       "deadline_note": "票價 HK$60 普通；HK$120 VIP",
@@ -250,7 +251,7 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "動漫領域 AniTerritory",
-      "start_date": "近期公布",
+      "start_date": "2026-11-28",
       "end_date": "2026-11-28",
       "venue": "(無明確場館名稱與詳細地址)",
       "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附…",
@@ -276,8 +277,8 @@
       "title": "開拓動漫祭 Fancy Frontier",
       "start_date": "近期公布",
       "end_date": "近期公布",
-      "venue": "台灣",
-      "deadline_note": "社團報名相關資訊請參考官網",
+      "venue": "花博公園",
+      "deadline_note": "社團報名相關資訊請參考官網；參與活動的社團與一般參加者，將會有豐富的表演與活動等等！；參與活動的社團與一般參…",
       "tags": [
         "開拓動漫祭",
         "Fancy Frontier",
@@ -290,17 +291,17 @@
         "開拓動漫祭 Fancy Frontier官網",
         "每日回查"
       ],
-      "official_url": "https://circle.f-2.com.tw/login",
+      "official_url": "https://www.f-2.com.tw/%e6%b4%bb%e5%8b%95%e5%a0%b4%e5%9c%b0%e4%ba%a4%e9%80%9a%e8%b3%87%e8%a8%8a/",
       "url": "https://www.f-2.com.tw/sample-page-2/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 09:46 HKT"
+      "updated_at": "2026-12-06 02:28 HKT"
     },
     {
       "id": "auto-1795802511-2",
       "region": "香港",
       "category": "遊戲與快閃",
       "title": "凝夢祭 Dreamer Fiesta SP 02",
-      "start_date": "近期公布",
+      "start_date": "2026-11-29",
       "end_date": "2026-11-29",
       "venue": "THE ANGLE L1中庭（觀塘巧明街98號）",
       "deadline_note": "活動免費入場，場地位於L1，Cosplay區及主題場景位於L8、L9；免費入場, 市集及舞台位於 L1, C…",
@@ -324,7 +325,7 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "第五屆《Ani-Territory 動漫祭》 (AT05)",
-      "start_date": "近期公布",
+      "start_date": "2027-02-14",
       "end_date": "2027-02-14",
       "venue": "合和大禮堂, 合和酒店16F, 香港灣仔堅尼地道15號",
       "deadline_note": "截止報名日期：2026年12月18日23:59；誠摯期待各位同人創作者、原創品牌及表演團體共聚，​一起捉緊暑…",
@@ -350,7 +351,7 @@
       "region": "台灣",
       "category": "綜合漫展",
       "title": "第15屆台北國際動漫節",
-      "start_date": "近期公布",
+      "start_date": "2027-01-28",
       "end_date": "2027-02-01",
       "venue": "台北世貿一館",
       "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊…",
@@ -369,7 +370,7 @@
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=429759&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-06 02:28 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -392,10 +393,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S3",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT"
+      "updated_at": "2026-12-06 02:28 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -428,7 +429,7 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "Hong Kong COMIC CON 2027",
-      "start_date": "近期公布",
+      "start_date": "2027-05-28",
       "end_date": "2027-05-28",
       "venue": "香港會議展覽中心",
       "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 176 日 可先查看同人誌／周邊與攤號……",
@@ -477,7 +478,7 @@
       "region": "香港",
       "category": "遊戲與快閃",
       "title": "Uki-Uki 同人盛會",
-      "start_date": "近期公布",
+      "start_date": "2026-12-06",
       "end_date": "2026-12-06",
       "venue": "啟德雙子匯 The Twins 10/F TT hall",
       "deadline_note": "時間、票價及攤位報名截止仍待主辦公佈",
@@ -523,7 +524,7 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "原神cosplay百人團",
-      "start_date": "近期公布",
+      "start_date": "2026-12-28",
       "end_date": "2026-12-28",
       "venue": "香港迪士尼迪欣湖活動中心",
       "deadline_note": "費用全免, 報名傳送門：https:；genshin.acghk.org",
@@ -546,7 +547,7 @@
       "region": "香港",
       "category": "同人即賣會",
       "title": "NIKKE COSPLAY ONLY 香港",
-      "start_date": "近期公布",
+      "start_date": "2026-12-05",
       "end_date": "2026-12-05",
       "venue": "THE WAVE 8/F",
       "deadline_note": "入場費 沒有提供",
@@ -569,7 +570,7 @@
       "region": "香港",
       "category": "同人即賣會",
       "title": "Palette Ring 11",
-      "start_date": "近期公布",
+      "start_date": "2026-09-20",
       "end_date": "2026-09-20",
       "venue": "啟德雙子匯1期9樓",
       "deadline_note": "入場費 沒有提供",
@@ -591,7 +592,7 @@
       "region": "台灣",
       "category": "遊戲與快閃",
       "title": "CWT 75 台北場",
-      "start_date": "近期公布",
+      "start_date": "2027-02-13",
       "end_date": "2027-02-13",
       "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
       "deadline_note": "票價未公佈, 入場時間未公佈, 主辦首頁確認日期與場地",
@@ -613,7 +614,7 @@
       "region": "台灣",
       "category": "遊戲與快閃",
       "title": "CWT 76 台北場",
-      "start_date": "近期公布",
+      "start_date": "2027-08-14",
       "end_date": "2027-08-14",
       "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
       "deadline_note": "票價未公佈, 主辦首頁確認日期與場地; 本屆票價待公佈。 未沿用其他場次的入場時間",
@@ -635,7 +636,7 @@
       "region": "香港",
       "category": "同人即賣會",
       "title": "萬聖魔女同人祭",
-      "start_date": "近期公布",
+      "start_date": "2026-10-31",
       "end_date": "2026-10-31",
       "venue": "The ANGLE L1中庭(觀塘巧明街98號）",
       "deadline_note": "萬聖魔女同人祭活動有舞台表演、同人誌即賣會等活動，目前尚未有更多資訊",
@@ -657,7 +658,7 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "Comic Fiesta 2026",
-      "start_date": "近期公布",
+      "start_date": "2026-12-19",
       "end_date": "2026-12-19",
       "venue": "Kuala Lumpur Convention Centre",
       "deadline_note": "馬來西亞動漫、漫畫及遊戲展，主辦2026年公告海報，請查看主辦最新公告",
@@ -679,7 +680,7 @@
       "region": "香港",
       "category": "遊戲與快閃",
       "title": "Pure Love 10 櫻戀祭",
-      "start_date": "近期公布",
+      "start_date": "2027-02-13",
       "end_date": "2027-02-13",
       "venue": "D2 Place",
       "deadline_note": "同人展售會，與創作者交流，主題未明確，票價未公佈，場地未公佈",
@@ -701,7 +702,7 @@
       "region": "台灣",
       "category": "遊戲與快閃",
       "title": "2026 駁二動漫祭－同人誌創作展 FFK19",
-      "start_date": "近期公布",
+      "start_date": "2026-12-06",
       "end_date": "2026-12-06",
       "venue": "駁二藝術特區 P2/P3/B3/B4/B9及自行車倉庫",
       "deadline_note": "駁二動漫祭FFK19集合同人誌即售、Cosplay、動漫周邊及模型展售，亦有二手物品販售攤，適合逛創作作品與…",
@@ -724,7 +725,7 @@
       "region": "台灣",
       "category": "遊戲與快閃",
       "title": "CWT K52 高雄場",
-      "start_date": "近期公布",
+      "start_date": "2027-02-20",
       "end_date": "2027-02-20",
       "venue": "高雄展覽館北館1F, 高雄市前鎮區成功二路39號",
       "deadline_note": "台灣同人誌販售會，集合創作者與同人作品",
@@ -746,7 +747,7 @@
       "region": "澳門",
       "category": "綜合漫展",
       "title": "暖冬樂悠遊",
-      "start_date": "近期公布",
+      "start_date": "2026-12-24",
       "end_date": "2026-12-24",
       "venue": "蓮花站轉乘通道",
       "deadline_note": "澳門輕軌股份有限公司與四個社服機構聯合舉辦暖冬市集、藝文表演等活動，推廣國際復康日意義，參與市民可獲贈紀念品",
@@ -762,6 +763,53 @@
       "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=89&id=21993",
       "created_at": "2026-12-04 09:49 HKT",
       "updated_at": "2026-12-04 09:49 HKT"
+    },
+    {
+      "id": "auto-1796495632-0",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "CWT T37 台中場",
+      "start_date": "2027-04-10",
+      "end_date": "2027-04-11",
+      "venue": "臺中世界貿易中心二館, 台中市西屯區天保街60號",
+      "deadline_note": "台灣同人誌販售會，集合創作者與同人作品",
+      "tags": [
+        "CWT T37",
+        "台中場",
+        "同人展",
+        "台灣"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "https://www.comicworld.com.tw/",
+      "url": "https://anihk.com/events/cwt-t37",
+      "created_at": "2026-12-06 02:28 HKT",
+      "updated_at": "2026-12-06 02:28 HKT"
+    },
+    {
+      "id": "auto-1796495791-1",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "《奪天行》電玩瘋試玩影片公開 故事探討「人與妖該如何面對命運」",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "台灣",
+      "deadline_note": "開發團隊 Macaca Games 製作的全新東方神話動作遊戲《奪天行》於 G-Eight 2026 遊戲展…",
+      "tags": [
+        "《奪天行》",
+        "G-Eight 2026",
+        "Macaca Games",
+        "動作遊戲",
+        "東方神話"
+      ],
+      "verified_sources": [
+        "巴哈姆特GNN"
+      ],
+      "official_url": "",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=316241",
+      "created_at": "2026-12-06 02:28 HKT",
+      "updated_at": "2026-12-06 02:28 HKT"
     }
   ]
 }
