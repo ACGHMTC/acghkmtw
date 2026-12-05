@@ -52,16 +52,19 @@
     </section>
 
     <!-- 活動列表 -->
-    <section id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+    <section id="events-grid" class="mt-6"></section>
   </main>
 
   <script>
+    const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
     let allEvents = [];
     let selectedRegion = "ALL";
     let currentView = "card"; // "card" | "schedule"
     let calendarYear = new Date().getFullYear();
     let calendarMonth = new Date().getMonth(); // 0-11
     let selectedCalendarDate = "";
+    let showEndedSection = true;
 
     const regionColors = {
       "香港": "bg-rose-500/20 text-rose-300 border-rose-500/40",
@@ -69,6 +72,10 @@
       "台灣": "bg-sky-500/20 text-sky-300 border-sky-500/40",
       "深圳": "bg-amber-500/20 text-amber-300 border-amber-500/40"
     };
+
+    function getTodayHktStr() {
+      return new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Hong_Kong" });
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -78,10 +85,25 @@
         .replace(/"/g, "&quot;");
     }
 
+    function getEffectiveDates(ev) {
+      let s = ISO_DATE_RE.test((ev.start_date || "").trim()) ? (ev.start_date || "").trim() : "";
+      let e = ISO_DATE_RE.test((ev.end_date || "").trim()) ? (ev.end_date || "").trim() : "";
+      if (s && !e) e = s;
+      if (!s && e) s = e;
+      if (s && e && e < s) [s, e] = [e, s];
+      return { start: s, end: e };
+    }
+
+    function isEventEnded(ev, todayStr = getTodayHktStr()) {
+      const { start, end } = getEffectiveDates(ev);
+      const effEnd = end || start;
+      return Boolean(effEnd && effEnd < todayStr);
+    }
+
     function formatDateRange(ev) {
-      const s = ev.start_date || "近期公布";
-      const e = ev.end_date || s;
-      return s === e ? s : `${s} ～ ${e}`;
+      const { start, end } = getEffectiveDates(ev);
+      if (!start) return "近期公布";
+      return start === end ? start : `${start} ～ ${end}`;
     }
 
     function renderButtons(ev) {
@@ -118,7 +140,7 @@
       `;
     }
 
-    function renderCardItem(ev) {
+    function renderCardItem(ev, ended = false) {
       const dateStr = formatDateRange(ev);
       const badgeStyle = regionColors[ev.region] || "bg-slate-800 text-slate-300 border-slate-700";
       const tagsHtml = (ev.tags || [])
@@ -126,16 +148,19 @@
         .join("");
 
       return `
-        <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow">
-          <div class="flex items-center justify-between text-xs mb-2">
-            <span class="px-2 py-0.5 rounded border font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
+        <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-75" : ""}">
+          <div class="flex items-center justify-between gap-2 text-xs mb-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded border font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
+              ${ended ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">已完結</span>` : ""}
+            </div>
             <span class="text-slate-400">${escapeHtml(ev.category)}</span>
           </div>
           <h2 class="text-lg font-bold text-slate-100 mb-2 leading-snug">${escapeHtml(ev.title)}</h2>
           <div class="space-y-1 text-sm text-slate-300 mb-3">
-            <p>📅 <span class="font-medium text-indigo-300">${escapeHtml(dateStr)}</span></p>
+            <p>📅 <span class="font-medium ${ended ? "text-slate-400" : "text-indigo-300"}">${escapeHtml(dateStr)}</span></p>
             <p>📍 ${escapeHtml(ev.venue || ev.region)}</p>
-            ${ev.deadline_note ? `<p class="text-amber-300 text-xs mt-1">⏰ ${escapeHtml(ev.deadline_note)}</p>` : ""}
+            ${ev.deadline_note ? `<p class="text-amber-300 text-xs mt-1 line-clamp-2">⏰ ${escapeHtml(ev.deadline_note)}</p>` : ""}
           </div>
           <div class="flex flex-wrap gap-1.5 mb-auto">${tagsHtml}</div>
           ${renderMetaTimestamps(ev)}
@@ -144,9 +169,40 @@
       `;
     }
 
+    function renderEndedSection(endedEvents) {
+      if (!endedEvents.length) return "";
+      const sortedEnded = [...endedEvents].sort((a, b) => {
+        const ea = getEffectiveDates(a).end || getEffectiveDates(a).start || "";
+        const eb = getEffectiveDates(b).end || getEffectiveDates(b).start || "";
+        return eb.localeCompare(ea);
+      });
+
+      return `
+        <section class="space-y-3 pt-4 mt-6 border-t border-slate-800">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-400">📁 已完結（${sortedEnded.length} 場，保留歷史紀錄）</h3>
+            <button type="button" onclick="toggleEndedSection()"
+              class="text-xs text-slate-400 hover:text-slate-200 transition">
+              ${showEndedSection ? "收合已完結" : "展開已完結"}
+            </button>
+          </div>
+          ${showEndedSection ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${sortedEnded.map(ev => renderCardItem(ev, true)).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    }
+
+    function toggleEndedSection() {
+      showEndedSection = !showEndedSection;
+      renderEvents();
+    }
+
     function getMonthDates(year, month) {
       const firstDay = new Date(year, month, 1);
-      const startWeekday = firstDay.getDay(); // 0 (週日) - 6 (週六)
+      const startWeekday = firstDay.getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const cells = [];
 
@@ -165,11 +221,9 @@
     }
 
     function isEventOnDate(ev, dateStr) {
-      const s = ev.start_date || "";
-      const e = ev.end_date || s;
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-      const endValid = /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : s;
-      return dateStr >= s && dateStr <= endValid;
+      const { start, end } = getEffectiveDates(ev);
+      if (!start) return false;
+      return dateStr >= start && dateStr <= (end || start);
     }
 
     function changeCalendarMonth(offset) {
@@ -196,23 +250,23 @@
       renderEvents();
     }
 
-    function renderScheduleView(filteredEvents) {
+    function renderScheduleView(activeEvents, endedEvents) {
       const ymPrefix = `${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}`;
       const cells = getMonthDates(calendarYear, calendarMonth);
-      const todayStr = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Hong_Kong" });
+      const todayStr = getTodayHktStr();
       const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
 
-      const monthEvents = filteredEvents.filter(ev => {
-        const s = ev.start_date || "";
-        const e = ev.end_date || s;
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
-        const endValid = /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : s;
+      // 月曆顯示：當月未完結活動（同時支援只有 end_date 或只有 start_date 的單日活動）
+      const monthEvents = activeEvents.filter(ev => {
+        const { start, end } = getEffectiveDates(ev);
+        if (!start) return false;
+        const effEnd = end || start;
         const monthStart = `${ymPrefix}-01`;
         const monthEnd = `${ymPrefix}-31`;
-        return s <= monthEnd && endValid >= monthStart;
+        return start <= monthEnd && effEnd >= monthStart;
       });
 
-      const tbdEvents = filteredEvents.filter(ev => !/^\d{4}-\d{2}-\d{2}$/.test(ev.start_date || ""));
+      const tbdEvents = activeEvents.filter(ev => !getEffectiveDates(ev).start);
 
       const detailList = selectedCalendarDate
         ? monthEvents.filter(ev => isEventOnDate(ev, selectedCalendarDate))
@@ -303,7 +357,7 @@
 
             ${detailList.length ? `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${detailList.map(renderCardItem).join("")}
+                ${detailList.map(ev => renderCardItem(ev, false)).join("")}
               </div>
             ` : `
               <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-6 text-center text-xs text-slate-400">
@@ -316,10 +370,12 @@
             <section class="space-y-3 pt-2 border-t border-slate-800">
               <h3 class="text-sm font-bold text-slate-300">⏳ 近期公布／待定檔期活動（${tbdEvents.length} 場）</h3>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                ${tbdEvents.map(renderCardItem).join("")}
+                ${tbdEvents.map(ev => renderCardItem(ev, false)).join("")}
               </div>
             </section>
           ` : ""}
+
+          ${renderEndedSection(endedEvents)}
         </div>
       `;
     }
@@ -346,12 +402,19 @@
         return;
       }
 
+      const todayStr = getTodayHktStr();
+      const activeEvents = filtered.filter(ev => !isEventEnded(ev, todayStr));
+      const endedEvents = filtered.filter(ev => isEventEnded(ev, todayStr));
+
       if (currentView === "schedule") {
         grid.className = "mt-6";
-        grid.innerHTML = renderScheduleView(filtered);
+        grid.innerHTML = renderScheduleView(activeEvents, endedEvents);
       } else {
-        grid.className = "mt-6 grid grid-cols-1 md:grid-cols-2 gap-4";
-        grid.innerHTML = filtered.map(renderCardItem).join("");
+        grid.className = "mt-6 space-y-6";
+        const activeHtml = activeEvents.length
+          ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${activeEvents.map(ev => renderCardItem(ev, false)).join("")}</div>`
+          : `<div class="rounded-xl bg-slate-900/60 border border-slate-800 p-6 text-center text-xs text-slate-400">目前沒有進行中或即將舉行的活動。</div>`;
+        grid.innerHTML = activeHtml + renderEndedSection(endedEvents);
       }
     }
 
@@ -367,9 +430,11 @@
         if (lastUpdatedEl) {
           lastUpdatedEl.textContent = "最後更新：" + (data.last_updated || "剛剛");
         }
-        allEvents = (Array.isArray(data.events) ? data.events : []).sort((a, b) =>
-          String(a.start_date || "").localeCompare(String(b.start_date || ""))
-        );
+        allEvents = (Array.isArray(data.events) ? data.events : []).sort((a, b) => {
+          const sa = getEffectiveDates(a).start || "9999-12-31";
+          const sb = getEffectiveDates(b).start || "9999-12-31";
+          return sa.localeCompare(sb);
+        });
         renderEvents();
       } catch (e) {
         console.error("loadEvents 失敗：", e);
