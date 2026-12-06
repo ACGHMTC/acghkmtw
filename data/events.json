@@ -768,7 +768,7 @@
     {
       "id": "auto-1796495632-0",
       "region": "台灣",
-      "category": "遊戲與快閃",
+      "category": "綜合漫展",
       "title": "CWT T37 台中場",
       "start_date": "2027-04-10",
       "end_date": "2027-04-11",
@@ -785,30 +785,6 @@
       ],
       "official_url": "https://www.comicworld.com.tw/",
       "url": "https://anihk.com/events/cwt-t37",
-      "created_at": "2026-12-06 02:28 HKT",
-      "updated_at": "2026-12-06 02:28 HKT"
-    },
-    {
-      "id": "auto-1796495791-1",
-      "region": "台灣",
-      "category": "遊戲與快閃",
-      "title": "《奪天行》電玩瘋試玩影片公開 故事探討「人與妖該如何面對命運」",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
-      "venue": "台灣",
-      "deadline_note": "開發團隊 Macaca Games 製作的全新東方神話動作遊戲《奪天行》於 G-Eight 2026 遊戲展…",
-      "tags": [
-        "《奪天行》",
-        "G-Eight 2026",
-        "Macaca Games",
-        "動作遊戲",
-        "東方神話"
-      ],
-      "verified_sources": [
-        "巴哈姆特GNN"
-      ],
-      "official_url": "",
-      "url": "https://gnn.gamer.com.tw/detail.php?sn=316241",
       "created_at": "2026-12-06 02:28 HKT",
       "updated_at": "2026-12-06 02:28 HKT"
     },
@@ -834,51 +810,6 @@
       "created_at": "2026-12-06 08:35 HKT",
       "updated_at": "2026-12-06 08:35 HKT"
     },
-    {
-      "id": "auto-1796517652-1",
-      "region": "澳門",
-      "category": "綜合漫展",
-      "title": "粉啵啵來新街坊，陪你歡樂過聖誕",
-      "start_date": "2026-12-05",
-      "end_date": "2027-01-04",
-      "venue": "蓮花廣場",
-      "deadline_note": "粉啵啵家族現身 \"澳門新街坊\"，與居民歡度溫暖冬日。六米高巨型聖誕造型粉啵啵熱情迎賓，聯同粉紅雪屋小鎮、發光…",
-      "tags": [
-        "粉啵啵",
-        "澳門新街坊",
-        "聖誕節",
-        "聯名周邊"
-      ],
-      "verified_sources": [
-        "HappyMacao"
-      ],
-      "official_url": "",
-      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=77&id=21986",
-      "created_at": "2026-12-06 08:35 HKT",
-      "updated_at": "2026-12-06 08:35 HKT"
-    },
-    {
-      "id": "auto-1796517710-2",
-      "region": "台灣",
-      "category": "遊戲與快閃",
-      "title": "《詭域深行》在 G-Eight 2026 開放試玩　電玩瘋一手實機試玩影片亮相",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
-      "venue": "G-Eight 2026 遊戲展",
-      "deadline_note": "多人合作恐怖探索遊戲《詭域深行》在 G-Eight 2026 遊戲展開放玩家試玩，玩家可以搶先體驗正式發售內…",
-      "tags": [
-        "G-Eight 2026",
-        "多人恐怖遊戲",
-        "詭域深行",
-        "電玩瘋"
-      ],
-      "verified_sources": [
-        "巴哈姆特GNN"
-      ],
-      "official_url": "",
-      "url": "https://gnn.gamer.com.tw/detail.php?sn=316251",
-      "created_at": "2026-12-06 08:35 HKT",
-      "updated_at": "2026-12-06 08:35 HKT"
     }
   ]
 }
