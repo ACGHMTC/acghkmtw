@@ -47,6 +47,10 @@
             class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
             日程表
           </button>
+          <button id="view-ended-btn" type="button" data-view="ended"
+            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
+            已完結
+          </button>
         </div>
       </div>
     </section>
@@ -60,11 +64,10 @@
 
     let allEvents = [];
     let selectedRegion = "ALL";
-    let currentView = "card"; // "card" | "schedule"
+    let currentView = "card"; // "card" | "schedule" | "ended"
     let calendarYear = new Date().getFullYear();
     let calendarMonth = new Date().getMonth(); // 0-11
     let selectedCalendarDate = "";
-    let showEndedSection = true;
 
     const regionColors = {
       "香港": "bg-rose-500/20 text-rose-300 border-rose-500/40",
@@ -148,7 +151,7 @@
         .join("");
 
       return `
-        <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-75" : ""}">
+        <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-85" : ""}">
           <div class="flex items-center justify-between gap-2 text-xs mb-2">
             <div class="flex items-center gap-1.5">
               <span class="px-2 py-0.5 rounded border font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
@@ -169,8 +172,15 @@
       `;
     }
 
-    function renderEndedSection(endedEvents) {
-      if (!endedEvents.length) return "";
+    function renderEndedView(endedEvents) {
+      if (!endedEvents.length) {
+        return `
+          <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-8 text-center text-sm text-slate-400">
+            目前沒有符合篩選條件的已完結活動。
+          </div>
+        `;
+      }
+
       const sortedEnded = [...endedEvents].sort((a, b) => {
         const ea = getEffectiveDates(a).end || getEffectiveDates(a).start || "";
         const eb = getEffectiveDates(b).end || getEffectiveDates(b).start || "";
@@ -178,26 +188,16 @@
       });
 
       return `
-        <section class="space-y-3 pt-4 mt-6 border-t border-slate-800">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-slate-400">📁 已完結（${sortedEnded.length} 場，保留歷史紀錄）</h3>
-            <button type="button" onclick="toggleEndedSection()"
-              class="text-xs text-slate-400 hover:text-slate-200 transition">
-              ${showEndedSection ? "收合已完結" : "展開已完結"}
-            </button>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-4 py-3">
+            <span class="text-sm font-bold text-slate-200">📁 已完結活動紀錄</span>
+            <span class="text-xs text-slate-400">共 ${sortedEnded.length} 場（依結束日期由新到舊排列）</span>
           </div>
-          ${showEndedSection ? `
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              ${sortedEnded.map(ev => renderCardItem(ev, true)).join("")}
-            </div>
-          ` : ""}
-        </section>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sortedEnded.map(ev => renderCardItem(ev, true)).join("")}
+          </div>
+        </div>
       `;
-    }
-
-    function toggleEndedSection() {
-      showEndedSection = !showEndedSection;
-      renderEvents();
     }
 
     function getMonthDates(year, month) {
@@ -250,13 +250,12 @@
       renderEvents();
     }
 
-    function renderScheduleView(activeEvents, endedEvents) {
+    function renderScheduleView(activeEvents) {
       const ymPrefix = `${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}`;
       const cells = getMonthDates(calendarYear, calendarMonth);
       const todayStr = getTodayHktStr();
       const weekdays = ["日", "一", "二", "三", "四", "五", "六"];
 
-      // 月曆顯示：當月未完結活動（同時支援只有 end_date 或只有 start_date 的單日活動）
       const monthEvents = activeEvents.filter(ev => {
         const { start, end } = getEffectiveDates(ev);
         if (!start) return false;
@@ -374,8 +373,6 @@
               </div>
             </section>
           ` : ""}
-
-          ${renderEndedSection(endedEvents)}
         </div>
       `;
     }
@@ -384,6 +381,7 @@
       const category = document.getElementById("category-filter")?.value || "ALL";
       const keyword = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
       const grid = document.getElementById("events-grid");
+      const endedBtn = document.getElementById("view-ended-btn");
       if (!grid) return;
 
       const filtered = allEvents.filter(ev => {
@@ -396,26 +394,36 @@
         return matchRegion && matchCat && matchKw;
       });
 
-      if (!filtered.length) {
-        grid.className = "mt-6 text-center text-slate-400 py-12";
-        grid.innerHTML = "目前沒有符合條件的活動。";
-        return;
-      }
-
       const todayStr = getTodayHktStr();
       const activeEvents = filtered.filter(ev => !isEventEnded(ev, todayStr));
       const endedEvents = filtered.filter(ev => isEventEnded(ev, todayStr));
 
+      if (endedBtn) {
+        endedBtn.textContent = endedEvents.length ? `已完結 (${endedEvents.length})` : "已完結";
+      }
+
+      if (currentView === "ended") {
+        grid.className = "mt-6";
+        grid.innerHTML = renderEndedView(endedEvents);
+        return;
+      }
+
       if (currentView === "schedule") {
         grid.className = "mt-6";
-        grid.innerHTML = renderScheduleView(activeEvents, endedEvents);
-      } else {
-        grid.className = "mt-6 space-y-6";
-        const activeHtml = activeEvents.length
-          ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${activeEvents.map(ev => renderCardItem(ev, false)).join("")}</div>`
-          : `<div class="rounded-xl bg-slate-900/60 border border-slate-800 p-6 text-center text-xs text-slate-400">目前沒有進行中或即將舉行的活動。</div>`;
-        grid.innerHTML = activeHtml + renderEndedSection(endedEvents);
+        grid.innerHTML = renderScheduleView(activeEvents);
+        return;
       }
+
+      if (!activeEvents.length) {
+        grid.className = "mt-6 text-center text-slate-400 py-12";
+        grid.innerHTML = endedEvents.length
+          ? `目前沒有進行中或即將舉行的活動（另有 ${endedEvents.length} 場已收錄於「已完結」）。`
+          : "目前沒有符合條件的活動。";
+        return;
+      }
+
+      grid.className = "mt-6 grid grid-cols-1 md:grid-cols-2 gap-4";
+      grid.innerHTML = activeEvents.map(ev => renderCardItem(ev, false)).join("");
     }
 
     async function loadEvents() {
