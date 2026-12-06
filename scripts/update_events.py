@@ -24,9 +24,9 @@ OFFICIAL_SITES = [
     ("香港", "Rainbow Gala", "https://www.rainbow-gala.com/", "同人即賣會", True),
     ("香港", "動漫領域 AniTerritory", "https://aniterritory.weebly.com/", "同人即賣會", True),
     ("香港", "香港動漫電玩節 ACGHK", "https://ani-com.hk/", "綜合漫展", True),
+    ("香港", "Palette Ring 創繪祭", "https://palette-ring.com/", "同人即賣會", True),
     ("香港", "香港國際動漫展 Hong Kong Comic Con", "https://www.hkcomiccon.com/", "綜合漫展", True),
     ("香港", "CON-CON Hong Kong", "https://www.con-con.asia/tc/index.aspx", "綜合漫展", True),
-    ("香港", "Palette Ring 創繪祭", "https://palette-ring.com/", "同人即賣會", True),
     ("台灣", "台北國際動漫節 TICA", "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11", "綜合漫展", True),
     ("台灣", "開拓動漫祭 Fancy Frontier", "https://www.f-2.com.tw/", "同人即賣會", True),
     ("台灣", "CWT 台灣同人誌販售會", "https://www.comicworld.com.tw/", "同人即賣會", True),
@@ -48,6 +48,23 @@ RSS_QUERIES = [
     ("台灣", "台灣 (CWT OR FF OR 開拓動漫祭 OR 台北國際動漫節) -股價 -財報"),
     ("深圳", "深圳 (漫展 OR 動漫展 OR 遊戲展 OR 同人展) -股價 -財報"),
 ]
+
+ACG_CORE_KEYWORDS = (
+    "動漫", "acg", "同人", "cosplay", "cos", "遊戲", "電玩", "電競",
+    "漫畫", "小說", "vtuber", "聲優", "二次元", "模型",
+    "手辦", "玩具", "扭蛋", "一番賞", "快閃", "only", "cwt", "ff",
+    "rg", "tica", "acghk", "g-eight", "mcf", "lvup", "palette ring", "con-con",
+)
+
+NON_EVENT_ARTICLE_KEYWORDS = (
+    "番表", "試玩影片", "實機試玩", "影片公開", "影片亮相",
+    "開箱影片", "介紹影片", "故事探討", "角色介紹", "版本更新",
+)
+
+COMMUNITY_FESTIVAL_NOISE = (
+    "國際復康日", "社福", "暖冬市集", "過聖誕", "歡樂過聖誕",
+    "新街坊", "母親節", "父親節", "中秋燈會", "年宵",
+)
 
 
 def now_hkt_str() -> str:
@@ -85,6 +102,23 @@ def normalize_event_dates(start_date: str, end_date: str) -> tuple[str, str]:
         s, e = e, s
 
     return s, e
+
+
+def is_noise_or_non_event(title: str, deadline_note: str = "", tags: list | None = None) -> bool:
+    """排除純番表/試玩影片報導，以及缺乏 ACG/遊戲/Cosplay 關聯的節慶、社福與社區活動"""
+    t = to_clean_str(title).lower()
+    n = to_clean_str(deadline_note).lower()
+    tag_str = " ".join(to_clean_str(x) for x in (tags or [])).lower()
+    combined = f"{t} {n} {tag_str}"
+
+    if any(k in t for k in NON_EVENT_ARTICLE_KEYWORDS):
+        return True
+
+    has_acg_keyword = any(k in combined for k in ACG_CORE_KEYWORDS)
+    if any(k in combined for k in COMMUNITY_FESTIVAL_NOISE) and not has_acg_keyword:
+        return True
+
+    return False
 
 
 def is_eligible_future_event(start_date: str, end_date: str) -> bool:
@@ -131,7 +165,6 @@ def clean_deadline_note(note: str, max_len: int = 55) -> str:
     for pat in boilerplate_patterns:
         text = re.sub(pat, "", text)
 
-    # 精簡過長的日期時段（如 1/30(六) 10：30～12：00）
     text = re.sub(r"\d{1,2}/\d{1,2}\s*[\(（][一二三四五六日][\)）]\s*\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
     text = re.sub(r"\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
 
@@ -454,8 +487,8 @@ def call_cloudflare_ai(prompt: str) -> str:
                     f"你是香港、澳門、台灣、深圳動漫、遊戲、同人與ACG文化活動情報整理助手。今天日期是 {today_str}，目標抓取範圍為 {today_str} 至 {max_str}（一年內）的活動。"
                     "請嚴格根據提供的『實際網頁內容』整理活動資訊，絕對不可憑空猜測或捏造年份與場館；若內文沒有寫明日期，start_date 與 end_date 請都留空字串。"
                     "若是單日活動，請讓 start_date 與 end_date 填入同一天 YYYY-MM-DD（不可一邊留空、一邊填日期）。"
-                    f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為日本/歐美活動、純網站導覽按鈕、一般美食/賽車/宗教活動或純線上新聞，請只回覆 null。"
-                    "若是明確的四地線下ACG活動，請只輸出一個合法 JSON 物件（所有欄位的值都必須是純字串，tags 為字串陣列）："
+                    f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為日本/歐美活動、純網站導覽按鈕、番表/試玩影片公開或亮相/純遊戲或動畫介紹新聞、聖誕節慶/社福公益/社區市集等與動漫/Cosplay/電玩遊戲無關的活動，請只回覆 null。"
+                    "若是明確的四地線下ACG/Cosplay/電玩遊戲活動，請只輸出一個合法 JSON 物件（所有欄位的值都必須是純字串，tags 為字串陣列）："
                     '{"region":"香港|澳門|台灣|深圳",'
                     '"category":"同人即賣會|綜合漫展|遊戲與快閃",'
                     '"title":"活動名稱（含屆數與場次，繁體中文）",'
@@ -572,6 +605,8 @@ def infer_official_from_known_sites(region: str, title: str) -> str:
         ("香港", ("動漫領域", "aniterritory"), "https://aniterritory.weebly.com/"),
         ("香港", ("動漫電玩節", "acghk"), "https://ani-com.hk/"),
         ("香港", ("palette ring", "創繪祭"), "https://palette-ring.com/"),
+        ("香港", ("comic con", "香港國際動漫展"), "https://www.hkcomiccon.com/"),
+        ("香港", ("con-con",), "https://www.con-con.asia/tc/index.aspx"),
         ("台灣", ("台北國際動漫節", "tica"), "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11"),
         ("台灣", ("開拓動漫祭", "fancy frontier", "ff4"), "https://www.f-2.com.tw/"),
         ("台灣", ("cwt", "台灣同人誌販售會"), "https://www.comicworld.com.tw/"),
@@ -614,7 +649,6 @@ def merge_event_details(
             existing_ev["official_url"] = candidate_official
             updated = True
 
-    # 清理並合併摘要，嚴格控制在 55 字內，避免重複疊加
     new_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
     old_note = clean_deadline_note(existing_ev.get("deadline_note"), max_len=55)
     if new_note:
@@ -719,11 +753,9 @@ def main():
             ev["created_at"] = data.get("last_updated") or run_ts
         if not ev.get("updated_at"):
             ev["updated_at"] = ev.get("created_at") or run_ts
-        # 正規化既有活動的起訖日期（保留所有已完結活動，不刪除）
         s, e = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
         ev["start_date"] = s
         ev["end_date"] = e
-        # 自動修剪既有過長描述
         if ev.get("deadline_note"):
             ev["deadline_note"] = clean_deadline_note(ev["deadline_note"], max_len=55)
 
@@ -783,8 +815,15 @@ def main():
 
         clean_title = to_clean_str(parsed.get("title"))
         start_date, end_date = normalize_event_dates(parsed.get("start_date"), parsed.get("end_date"))
+        deadline_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
+        raw_tags = parsed.get("tags")
+        tags = [to_clean_str(t) for t in raw_tags if to_clean_str(t)] if isinstance(raw_tags, list) else []
 
-        # 只針對「新抓到的活動」過濾非一年內/已結束；既有歷史活動完整保留
+        if is_noise_or_non_event(clean_title, deadline_note, tags):
+            skipped_out_of_range += 1
+            seen_urls.add(item["link"])
+            continue
+
         if not is_eligible_future_event(start_date, end_date):
             skipped_out_of_range += 1
             seen_urls.add(item["link"])
@@ -798,14 +837,13 @@ def main():
         category = raw_cat if raw_cat in {"同人即賣會", "綜合漫展", "遊戲與快閃"} else default_cat
 
         venue = to_clean_str(parsed.get("venue")) or region
-        deadline_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
 
         forced_official = item.get("force_official_url", "")
         raw_official = forced_official or to_clean_str(parsed.get("official_url")) or infer_official_from_known_sites(region, clean_title)
         official_url = raw_official if (forced_official or is_valid_official_url(raw_official, item["link"])) else ""
 
-        raw_tags = parsed.get("tags")
-        tags = [to_clean_str(t) for t in raw_tags if to_clean_str(t)] if isinstance(raw_tags, list) else [region]
+        if not tags:
+            tags = [region]
 
         matched_ev = find_matching_event(existing_events, region, clean_title, start_date)
         if matched_ev:
@@ -850,7 +888,6 @@ def main():
 
     refreshed_count = refresh_existing_events(existing_events, timestamp_str=run_ts, max_refresh=15)
 
-    # 最終存檔前再確保所有筆數日期格式一致（不刪除任何已完結活動）
     for ev in existing_events:
         s, e = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
         ev["start_date"] = s
@@ -864,7 +901,7 @@ def main():
 
     print(
         f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
-        f"回查更新 {refreshed_count} 筆既有活動，略過非一年內/已結束新項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
+        f"回查更新 {refreshed_count} 筆既有活動，略過非一年內/已結束/非ACG或介紹類項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
     )
 
 
