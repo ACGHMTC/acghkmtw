@@ -227,8 +227,8 @@
       "region": "台灣",
       "category": "綜合漫展",
       "title": "2026開拓動漫祭FF47",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
+      "start_date": "2026-08-21",
+      "end_date": "2026-08-23",
       "venue": "花博公園爭艷館（台北市中山區玉門街一號，捷運圓山站 1 號出口）",
       "deadline_note": "票價、交通、現場管制和防暑全攻略",
       "tags": [
@@ -378,8 +378,8 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "第二十七屆香港動漫電玩節",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
+      "start_date": "2026-07-24",
+      "end_date": "2026-07-28",
       "venue": "香港會議展覽中心",
       "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧；ACGH…",
       "tags": [
@@ -404,8 +404,8 @@
       "region": "台灣",
       "category": "綜合漫展",
       "title": "台北國際動漫節 TICA",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
+      "start_date": "2027-01-28",
+      "end_date": "2027-02-01",
       "venue": "台北市松江路131號5樓502A室",
       "deadline_note": "11；30中午12:00 簽名資格登記開放至；青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名…",
       "tags": [
@@ -453,31 +453,6 @@
       "updated_at": "2026-12-06 08:35 HKT"
     },
     {
-      "id": "auto-1795999184-1",
-      "region": "香港",
-      "category": "綜合漫展",
-      "title": "2026 秋季番表",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
-      "venue": "香港",
-      "deadline_note": "本季新番動畫一覽，包括《重生者的魔法一定要特別 第二季》、《轉生後的大聖女，極力隱瞞聖女的身分》等",
-      "tags": [
-        "今季動畫",
-        "番表",
-        "動畫",
-        "秋季",
-        "新番"
-      ],
-      "verified_sources": [
-        "AniHK",
-        "每日回查"
-      ],
-      "official_url": "",
-      "url": "https://anihk.com/all-anime/seasonal",
-      "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 03:08 HKT"
-    },
-    {
       "id": "auto-1795999200-2",
       "region": "香港",
       "category": "遊戲與快閃",
@@ -505,8 +480,8 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "Ani-Territory 動漫祭 AT04",
-      "start_date": "近期公布",
-      "end_date": "近期公布",
+      "start_date": "2026-08-30",
+      "end_date": "",
       "venue": "未知",
       "deadline_note": "未知",
       "tags": [
