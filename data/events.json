@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06 08:35 HKT",
+  "last_updated": "2026-12-07 03:08 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -60,9 +60,9 @@
       "region": "台灣",
       "category": "同人即賣會",
       "title": "CWT 台灣同人誌販售會",
-      "start_date": "2026-12-13",
+      "start_date": "2026-12-12",
       "end_date": "2026-12-13",
-      "venue": "台北場",
+      "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -72,12 +72,13 @@
         "同人誌販售會",
         "社團場前布置"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1027",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1025",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-06 08:35 HKT",
+      "updated_at": "2026-12-07 03:08 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
-        "每日回查"
+        "每日回查",
+        "AniHK"
       ]
     },
     {
@@ -226,8 +227,8 @@
       "region": "台灣",
       "category": "綜合漫展",
       "title": "2026開拓動漫祭FF47",
-      "start_date": "2026年8月21日",
-      "end_date": "",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
       "venue": "花博公園爭艷館（台北市中山區玉門街一號，捷運圓山站 1 號出口）",
       "deadline_note": "票價、交通、現場管制和防暑全攻略",
       "tags": [
@@ -377,8 +378,8 @@
       "region": "香港",
       "category": "綜合漫展",
       "title": "第二十七屆香港動漫電玩節",
-      "start_date": "2026年7月24日",
-      "end_date": "2026年7月28日",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
       "venue": "香港會議展覽中心",
       "deadline_note": "傳媒採訪證預先登記, 參展商專區, 入場資訊, 關於 ACGHK, 聯絡我們, 歷屆 ACG 回顧；ACGH…",
       "tags": [
@@ -393,10 +394,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-06 08:35 HKT"
+      "updated_at": "2026-12-07 03:08 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -459,20 +460,22 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "香港",
-      "deadline_note": "",
+      "deadline_note": "本季新番動畫一覽，包括《重生者的魔法一定要特別 第二季》、《轉生後的大聖女，極力隱瞞聖女的身分》等",
       "tags": [
         "今季動畫",
         "番表",
         "動畫",
-        "秋季"
+        "秋季",
+        "新番"
       ],
       "verified_sources": [
-        "AniHK"
+        "AniHK",
+        "每日回查"
       ],
       "official_url": "",
       "url": "https://anihk.com/all-anime/seasonal",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-02 09:29 HKT"
+      "updated_at": "2026-12-07 03:08 HKT"
     },
     {
       "id": "auto-1795999200-2",
@@ -711,15 +714,18 @@
         "駁二動漫祭",
         "同人誌創作展",
         "FFK19",
-        "高雄"
+        "高雄",
+        "G-EIGHT",
+        "遊戲展"
       ],
       "verified_sources": [
-        "AniHK"
+        "AniHK",
+        "4Gamers"
       ],
       "official_url": "",
       "url": "https://anihk.com/events/fancy-frontier-kaohsiung-19",
       "created_at": "2026-12-03 13:45 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-07 03:08 HKT"
     },
     {
       "id": "auto-1796277026-4",
@@ -809,6 +815,29 @@
       "url": "https://doujinark.hk/event/info/463",
       "created_at": "2026-12-06 08:35 HKT",
       "updated_at": "2026-12-06 08:35 HKT"
+    },
+    {
+      "id": "auto-1796584382-0",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "AFA香港2026（已延期）",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "香港會議展覽中心（原定）",
+      "deadline_note": "AFA香港2026已延期，新日期待公佈，集合流行文化內容及參展商，門票資訊待公佈",
+      "tags": [
+        "AFA",
+        "Anime Festival Asia",
+        "綜合漫展",
+        "延期"
+      ],
+      "verified_sources": [
+        "AniHK"
+      ],
+      "official_url": "https://animefestival.asia/afahk26/",
+      "url": "https://anihk.com/events/afa-hong-kong-2026-postponed",
+      "created_at": "2026-12-07 03:08 HKT",
+      "updated_at": "2026-12-07 03:08 HKT"
     }
   ]
 }
