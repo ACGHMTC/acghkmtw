@@ -1,14 +1,14 @@
 {
-  "last_updated": "2026-12-06 02:28 HKT",
+  "last_updated": "2026-12-06 08:35 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
       "region": "香港",
       "category": "同人即賣會",
       "title": "Rainbow Gala 同人誌即賣會",
-      "start_date": "2026-12-20",
-      "end_date": "2026-12-20",
-      "venue": "九龍灣國際展貿中心3樓及6樓 展貿廳2&3、Glass Pavilion及展貿廳3",
+      "start_date": "2026-12-25",
+      "end_date": "2026-12-26",
+      "venue": "亞洲國際博覽館 HALL3-8 Cosplay攝影場HALL2",
       "deadline_note": "預售門票熱賣中；請參考官網公告；香港01無提供相關資訊；Rainbow Gala 28預定於12月連辦兩天！…",
       "tags": [
         "同人誌",
@@ -19,7 +19,7 @@
         "動漫文化"
       ],
       "url": "",
-      "official_url": "https://www.rainbow-gala.com/28/",
+      "official_url": "https://www.rainbow-gala.com/main.html",
       "verified_sources": [
         "Rainbow Gala官網",
         "GoogleNews",
@@ -28,7 +28,7 @@
         "AniHK"
       ],
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT"
+      "updated_at": "2026-12-06 08:35 HKT"
     },
     {
       "id": "sz-comic-2026",
@@ -60,9 +60,9 @@
       "region": "台灣",
       "category": "同人即賣會",
       "title": "CWT 台灣同人誌販售會",
-      "start_date": "2026-12-12",
+      "start_date": "2026-12-13",
       "end_date": "2026-12-13",
-      "venue": "台北場（具體地址未知）",
+      "venue": "台北場",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -74,7 +74,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/HotNews/1027",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT",
+      "updated_at": "2026-12-06 08:35 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查"
@@ -393,10 +393,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-06 02:28 HKT"
+      "updated_at": "2026-12-06 08:35 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -431,7 +431,7 @@
       "title": "Hong Kong COMIC CON 2027",
       "start_date": "2027-05-28",
       "end_date": "2027-05-28",
-      "venue": "香港會議展覽中心",
+      "venue": "香港會議展覽中心 Hall 1",
       "deadline_note": "尚餘 179 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 176 日 可先查看同人誌／周邊與攤號……",
       "tags": [
         "香港漫展",
@@ -443,12 +443,13 @@
       ],
       "verified_sources": [
         "DoujinArk",
-        "每日回查"
+        "每日回查",
+        "AniHK"
       ],
       "official_url": "",
       "url": "https://doujinark.hk/event/info/464",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-04 09:49 HKT"
+      "updated_at": "2026-12-06 08:35 HKT"
     },
     {
       "id": "auto-1795999184-1",
@@ -810,6 +811,74 @@
       "url": "https://gnn.gamer.com.tw/detail.php?sn=316241",
       "created_at": "2026-12-06 02:28 HKT",
       "updated_at": "2026-12-06 02:28 HKT"
+    },
+    {
+      "id": "auto-1796517537-0",
+      "region": "香港",
+      "category": "綜合漫展",
+      "title": "CON-CON HONG KONG 2027",
+      "start_date": "2027-05-07",
+      "end_date": "2027-05-07",
+      "venue": "尚未提供完整場館名稱與詳細地址",
+      "deadline_note": "尚未提供相關資訊",
+      "tags": [
+        "CON-CON HONG KONG 2027",
+        "綜合漫展",
+        "香港"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/463",
+      "created_at": "2026-12-06 08:35 HKT",
+      "updated_at": "2026-12-06 08:35 HKT"
+    },
+    {
+      "id": "auto-1796517652-1",
+      "region": "澳門",
+      "category": "綜合漫展",
+      "title": "粉啵啵來新街坊，陪你歡樂過聖誕",
+      "start_date": "2026-12-05",
+      "end_date": "2027-01-04",
+      "venue": "蓮花廣場",
+      "deadline_note": "粉啵啵家族現身 \"澳門新街坊\"，與居民歡度溫暖冬日。六米高巨型聖誕造型粉啵啵熱情迎賓，聯同粉紅雪屋小鎮、發光…",
+      "tags": [
+        "粉啵啵",
+        "澳門新街坊",
+        "聖誕節",
+        "聯名周邊"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=77&id=21986",
+      "created_at": "2026-12-06 08:35 HKT",
+      "updated_at": "2026-12-06 08:35 HKT"
+    },
+    {
+      "id": "auto-1796517710-2",
+      "region": "台灣",
+      "category": "遊戲與快閃",
+      "title": "《詭域深行》在 G-Eight 2026 開放試玩　電玩瘋一手實機試玩影片亮相",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "G-Eight 2026 遊戲展",
+      "deadline_note": "多人合作恐怖探索遊戲《詭域深行》在 G-Eight 2026 遊戲展開放玩家試玩，玩家可以搶先體驗正式發售內…",
+      "tags": [
+        "G-Eight 2026",
+        "多人恐怖遊戲",
+        "詭域深行",
+        "電玩瘋"
+      ],
+      "verified_sources": [
+        "巴哈姆特GNN"
+      ],
+      "official_url": "",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=316251",
+      "created_at": "2026-12-06 08:35 HKT",
+      "updated_at": "2026-12-06 08:35 HKT"
     }
   ]
 }
