@@ -94,6 +94,13 @@
       "深圳": "🇨🇳 深圳"
     };
 
+    const regionFlags = {
+      "香港": "🇭🇰",
+      "澳門": "🇲🇴",
+      "台灣": "🇹🇼",
+      "深圳": "🇨🇳"
+    };
+
     // 地區配色方案：香港=白色、澳門=綠色、台灣=藍色、深圳=紅色
     const regionCardBadgeStyles = {
       "香港": "bg-slate-800/90 text-white border border-white/40",
@@ -162,6 +169,28 @@
       return { start: s, end: e };
     }
 
+    function getEventDurationDays(ev) {
+      const { start, end } = getEffectiveDates(ev);
+      if (!start) return Number.POSITIVE_INFINITY;
+      const effEnd = end || start;
+      const sMs = Date.parse(`${start}T00:00:00Z`);
+      const eMs = Date.parse(`${effEnd}T00:00:00Z`);
+      if (Number.isNaN(sMs) || Number.isNaN(eMs)) return Number.POSITIVE_INFINITY;
+      return Math.max(1, Math.round((eMs - sMs) / 86400000) + 1);
+    }
+
+    function sortEventsByDurationAsc(eventsList) {
+      return [...eventsList].sort((a, b) => {
+        const durA = getEventDurationDays(a);
+        const durB = getEventDurationDays(b);
+        if (durA !== durB) return durA - durB;
+        const sa = getEffectiveDates(a).start || "9999-12-31";
+        const sb = getEffectiveDates(b).start || "9999-12-31";
+        if (sa !== sb) return sa.localeCompare(sb);
+        return String(a.title || "").localeCompare(String(b.title || ""), "zh-Hant");
+      });
+    }
+
     function isEventEnded(ev, todayStr = getTodayHktStr()) {
       const { start, end } = getEffectiveDates(ev);
       const effEnd = end || start;
@@ -190,6 +219,11 @@
     function formatRegionText(region) {
       const r = (region || "").trim();
       return regionLabels[r] || r || "地區未定";
+    }
+
+    function formatRegionFlagOnly(region) {
+      const r = (region || "").trim();
+      return regionFlags[r] || r || "";
     }
 
     function getRegionCardBadgeStyle(region) {
@@ -427,14 +461,18 @@
       const tbdEvents = activeEvents.filter(ev => !getEffectiveDates(ev).start);
 
       const detailList = selectedCalendarDate
-        ? monthEvents.filter(ev => isEventOnDate(ev, selectedCalendarDate))
-        : monthEvents;
+        ? sortEventsByDurationAsc(monthEvents.filter(ev => isEventOnDate(ev, selectedCalendarDate)))
+        : sortEventsByDurationAsc(monthEvents);
 
       return `
         <div class="space-y-6">
-          <!-- 月份控制列 -->
+          <!-- 月份控制列：回到本月放在最左手邊 -->
           <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 rounded-xl px-4 py-3">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="changeCalendarMonth(0)"
+                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
+                回到本月
+              </button>
               <button type="button" onclick="changeCalendarMonth(-1)"
                 class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition">
                 ◀ 上個月
@@ -449,14 +487,10 @@
             </div>
             <div class="flex items-center gap-2">
               <span class="text-xs text-slate-400">本月共 ${monthEvents.length} 場活動</span>
-              <button type="button" onclick="changeCalendarMonth(0)"
-                class="px-2.5 py-1 rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-800/60 text-xs text-indigo-300 transition">
-                回到本月
-              </button>
             </div>
           </div>
 
-          <!-- 月曆格子本體 -->
+          <!-- 月曆格子本體（每格拉長約可容納 3.5 個活動，今日底色明顯變化） -->
           <div class="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
             <div class="grid grid-cols-7 bg-slate-950/80 border-b border-slate-800 text-center text-xs font-semibold text-slate-400 py-2">
               ${weekdays.map((w, idx) => `<div class="${idx === 0 || idx === 6 ? "text-indigo-300" : ""}">週${w}</div>`).join("")}
@@ -464,31 +498,46 @@
             <div class="grid grid-cols-7 divide-x divide-y divide-slate-800/80">
               ${cells.map(dateStr => {
                 if (!dateStr) {
-                  return `<div class="min-h-[96px] sm:min-h-[115px] bg-slate-950/40 p-1.5"></div>`;
+                  return `<div class="min-h-[162px] sm:min-h-[178px] bg-slate-950/40 p-1.5"></div>`;
                 }
                 const dayNum = Number(dateStr.slice(8, 10));
-                const dayEvents = monthEvents.filter(ev => isEventOnDate(ev, dateStr));
+                const dayEvents = sortEventsByDurationAsc(
+                  monthEvents.filter(ev => isEventOnDate(ev, dateStr))
+                );
                 const isToday = dateStr === todayStr;
                 const isSelected = dateStr === selectedCalendarDate;
 
+                const cellBgClass = isToday
+                  ? (isSelected
+                      ? "bg-amber-950/75 ring-2 ring-inset ring-amber-400"
+                      : "bg-amber-950/50 hover:bg-amber-950/65 ring-1 ring-inset ring-amber-400/75")
+                  : (isSelected
+                      ? "bg-indigo-950/50 ring-1 ring-inset ring-indigo-500"
+                      : "hover:bg-slate-800/40");
+
                 return `
                   <div onclick="selectCalendarDay('${dateStr}')"
-                    class="min-h-[96px] sm:min-h-[115px] p-1.5 cursor-pointer transition flex flex-col gap-1
-                    ${isSelected ? "bg-indigo-950/50 ring-1 ring-inset ring-indigo-500" : "hover:bg-slate-800/40"}">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full
-                        ${isToday ? "bg-indigo-600 text-white" : "text-slate-300"}">
-                        ${dayNum}
-                      </span>
+                    class="min-h-[162px] sm:min-h-[178px] p-1.5 cursor-pointer transition flex flex-col gap-1.5 ${cellBgClass}">
+                    <div class="flex items-center justify-between gap-1">
+                      <div class="flex items-center gap-1">
+                        <span class="text-xs font-bold px-1.5 py-0.5 rounded-full
+                          ${isToday ? "bg-amber-400 text-slate-950" : "text-slate-300"}">
+                          ${dayNum}
+                        </span>
+                        ${isToday ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40">今日</span>` : ""}
+                      </div>
                       ${dayEvents.length ? `<span class="text-[10px] text-slate-400">${dayEvents.length}場</span>` : ""}
                     </div>
-                    <div class="space-y-1 overflow-y-auto max-h-[82px]">
+                    <div class="space-y-1 overflow-y-auto max-h-[132px]">
                       ${dayEvents.map(ev => {
                         const pillStyle = getRegionCalendarPillStyle(ev.region);
+                        const flagOnly = formatRegionFlagOnly(ev.region);
+                        const durDays = getEventDurationDays(ev);
+                        const durLabel = Number.isFinite(durDays) ? `${durDays}天` : "待定";
                         return `
-                          <div title="${escapeHtml(ev.title)}（${escapeHtml(ev.venue || ev.region)}）"
+                          <div title="${escapeHtml(formatRegionText(ev.region))}｜${escapeHtml(ev.title)}（${escapeHtml(formatDateRange(ev))}・${durLabel}）"
                             class="text-[11px] leading-tight px-1.5 py-1 rounded border truncate ${pillStyle}">
-                            ${escapeHtml(formatRegionText(ev.region))} ${escapeHtml(ev.title)}
+                            <span class="mr-1">${escapeHtml(flagOnly)}</span>${escapeHtml(ev.title)}
                           </div>
                         `;
                       }).join("")}
@@ -503,7 +552,7 @@
           <section class="space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-slate-200">
-                ${selectedCalendarDate ? `📅 ${selectedCalendarDate} 當天活動（點擊同日可取消篩選）` : `📋 ${calendarYear} 年 ${calendarMonth + 1} 月活動詳情`}
+                ${selectedCalendarDate ? `📅 ${selectedCalendarDate} 當天活動（舉行日子短優先；點擊同日可取消篩選）` : `📋 ${calendarYear} 年 ${calendarMonth + 1} 月活動詳情（舉行日子短優先）`}
               </h3>
               ${selectedCalendarDate ? `
                 <button type="button" onclick="selectCalendarDay('${selectedCalendarDate}')"
