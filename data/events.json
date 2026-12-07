@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-07 08:34 HKT",
+  "last_updated": "2026-12-08 00:55 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -19,7 +19,7 @@
         "動漫文化"
       ],
       "url": "",
-      "official_url": "https://www.rainbow-gala.com/",
+      "official_url": "https://www.rainbow-gala.com/main.html",
       "verified_sources": [
         "Rainbow Gala官網",
         "GoogleNews",
@@ -28,12 +28,12 @@
         "AniHK"
       ],
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 08:34 HKT"
+      "updated_at": "2026-12-08 00:55 HKT"
     },
     {
       "id": "sz-comic-2026",
       "region": "深圳",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "深圳國際電玩節暨動漫展",
       "start_date": "2026-12-26",
       "end_date": "2026-12-27",
@@ -62,7 +62,7 @@
       "title": "CWT 台灣同人誌販售會",
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
-      "venue": "國立臺灣大學綜合體育館1F、3F、4F, 台北市大安區羅斯福路四段1號",
+      "venue": "新竹郵政95號信箱（地址未明確）",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -74,7 +74,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/HotNews/1025",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 08:34 HKT",
+      "updated_at": "2026-12-08 00:55 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查",
@@ -102,7 +102,7 @@
     {
       "id": "auto-1795779402-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "葬送的芙莉蓮香港特展",
       "start_date": "2026-11-25",
       "end_date": "2027-01-03",
@@ -113,7 +113,8 @@
         "欣梅爾像",
         "鏡蓮華",
         "寶箱怪",
-        "實體化"
+        "實體化",
+        "Cosplay"
       ],
       "verified_sources": [
         "GoogleNews"
@@ -125,7 +126,7 @@
     {
       "id": "auto-1795788652-0",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "CWT 74 台北場",
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
@@ -135,7 +136,8 @@
         "CWT",
         "綜合漫展",
         "台北",
-        "同人展"
+        "同人展",
+        "Cosplay"
       ],
       "verified_sources": [
         "AniHK",
@@ -202,7 +204,7 @@
     {
       "id": "auto-1795791600-2",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "Sub Culture Xpo 04",
       "start_date": "2026-11-29",
       "end_date": "2026-11-29",
@@ -225,7 +227,7 @@
     {
       "id": "auto-1795791707-3",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "2026開拓動漫祭FF47",
       "start_date": "2026-08-21",
       "end_date": "2026-08-23",
@@ -250,7 +252,7 @@
     {
       "id": "auto-1795802406-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "動漫領域 AniTerritory",
       "start_date": "2026-11-28",
       "end_date": "2026-11-28",
@@ -275,7 +277,7 @@
     {
       "id": "auto-1795802462-1",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "開拓動漫祭 Fancy Frontier 48",
       "start_date": "2026-12-05",
       "end_date": "2026-12-06",
@@ -301,7 +303,7 @@
     {
       "id": "auto-1795802511-2",
       "region": "香港",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "凝夢祭 Dreamer Fiesta SP 02",
       "start_date": "2026-11-29",
       "end_date": "2026-11-29",
@@ -325,7 +327,7 @@
     {
       "id": "auto-1795826608-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "第五屆《Ani-Territory 動漫祭》 (AT05)",
       "start_date": "2027-02-14",
       "end_date": "2027-02-14",
@@ -351,7 +353,7 @@
     {
       "id": "auto-1795826657-1",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "第15屆台北國際動漫節",
       "start_date": "2027-01-28",
       "end_date": "2027-02-01",
@@ -377,7 +379,7 @@
     {
       "id": "auto-1795879346-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "第二十七屆香港動漫電玩節",
       "start_date": "2026-07-24",
       "end_date": "2026-07-28",
@@ -403,7 +405,7 @@
     {
       "id": "auto-1795879369-1",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "台北國際動漫節 TICA",
       "start_date": "2027-01-28",
       "end_date": "2027-02-01",
@@ -429,7 +431,7 @@
     {
       "id": "auto-1795999171-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "Hong Kong COMIC CON 2027",
       "start_date": "2027-05-28",
       "end_date": "2027-05-28",
@@ -456,7 +458,7 @@
     {
       "id": "auto-1795999200-2",
       "region": "香港",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "Uki-Uki 同人盛會",
       "start_date": "2026-12-06",
       "end_date": "2026-12-06",
@@ -479,7 +481,7 @@
     {
       "id": "auto-1796174773-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "Ani-Territory 動漫祭 AT04",
       "start_date": "2026-08-30",
       "end_date": "2026-08-30",
@@ -489,7 +491,8 @@
         "Ani-Territory",
         "動漫祭",
         "AT04",
-        "香港"
+        "香港",
+        "Cosplay"
       ],
       "verified_sources": [
         "動漫領域 AniTerritory官網"
@@ -502,7 +505,7 @@
     {
       "id": "auto-1796227215-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "原神cosplay百人團",
       "start_date": "2026-12-28",
       "end_date": "2026-12-28",
@@ -558,7 +561,8 @@
       "tags": [
         "Palette Ring",
         "同人誌",
-        "周邊"
+        "周邊",
+        "Cosplay"
       ],
       "verified_sources": [
         "DoujinArk"
@@ -571,7 +575,7 @@
     {
       "id": "auto-1796262656-2",
       "region": "台灣",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "CWT 75 台北場",
       "start_date": "2027-02-13",
       "end_date": "2027-02-13",
@@ -594,7 +598,7 @@
     {
       "id": "auto-1796262663-3",
       "region": "台灣",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "CWT 76 台北場",
       "start_date": "2027-08-14",
       "end_date": "2027-08-14",
@@ -626,7 +630,8 @@
       "tags": [
         "萬聖魔女同人祭",
         "The ANGLE L1中庭",
-        "觀塘巧明街98號"
+        "觀塘巧明街98號",
+        "Cosplay"
       ],
       "verified_sources": [
         "DoujinArk"
@@ -639,7 +644,7 @@
     {
       "id": "auto-1796276995-1",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "Comic Fiesta 2026",
       "start_date": "2026-12-19",
       "end_date": "2026-12-19",
@@ -648,7 +653,8 @@
       "tags": [
         "Comic Fiesta",
         "綜合漫展",
-        "馬來西亞"
+        "馬來西亞",
+        "Cosplay"
       ],
       "verified_sources": [
         "AniHK"
@@ -661,7 +667,7 @@
     {
       "id": "auto-1796277002-2",
       "region": "香港",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "Pure Love 10 櫻戀祭",
       "start_date": "2027-02-13",
       "end_date": "2027-02-13",
@@ -683,7 +689,7 @@
     {
       "id": "auto-1796277022-3",
       "region": "台灣",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "2026 駁二動漫祭－同人誌創作展 FFK19",
       "start_date": "2026-12-06",
       "end_date": "2026-12-06",
@@ -709,7 +715,7 @@
     {
       "id": "auto-1796277026-4",
       "region": "台灣",
-      "category": "遊戲與快閃",
+      "category": "主題快閃",
       "title": "CWT K52 高雄場",
       "start_date": "2027-02-20",
       "end_date": "2027-02-20",
@@ -731,7 +737,7 @@
     {
       "id": "auto-1796349299-0",
       "region": "澳門",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "暖冬樂悠遊",
       "start_date": "2026-12-24",
       "end_date": "2026-12-24",
@@ -740,7 +746,8 @@
       "tags": [
         "暖冬市集",
         "藝文表演",
-        "國際復康日"
+        "國際復康日",
+        "Cosplay"
       ],
       "verified_sources": [
         "HappyMacao"
@@ -753,7 +760,7 @@
     {
       "id": "auto-1796495632-0",
       "region": "台灣",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "CWT T37 台中場",
       "start_date": "2027-04-10",
       "end_date": "2027-04-11",
@@ -763,7 +770,8 @@
         "CWT T37",
         "台中場",
         "同人展",
-        "台灣"
+        "台灣",
+        "Cosplay"
       ],
       "verified_sources": [
         "AniHK"
@@ -776,7 +784,7 @@
     {
       "id": "auto-1796517537-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "CON-CON HONG KONG 2027",
       "start_date": "2027-05-07",
       "end_date": "2027-05-07",
@@ -785,7 +793,8 @@
       "tags": [
         "CON-CON HONG KONG 2027",
         "綜合漫展",
-        "香港"
+        "香港",
+        "Cosplay"
       ],
       "verified_sources": [
         "DoujinArk"
@@ -798,7 +807,7 @@
     {
       "id": "auto-1796584382-0",
       "region": "香港",
-      "category": "綜合漫展",
+      "category": "大型漫展",
       "title": "AFA香港2026（已延期）",
       "start_date": "近期公布",
       "end_date": "近期公布",
@@ -808,7 +817,8 @@
         "AFA",
         "Anime Festival Asia",
         "綜合漫展",
-        "延期"
+        "延期",
+        "Cosplay"
       ],
       "verified_sources": [
         "AniHK"
@@ -817,6 +827,53 @@
       "url": "https://anihk.com/events/afa-hong-kong-2026-postponed",
       "created_at": "2026-12-07 03:08 HKT",
       "updated_at": "2026-12-07 03:08 HKT"
+    },
+    {
+      "id": "auto-1796662716-0",
+      "region": "台灣",
+      "category": "同人即賣會",
+      "title": "CWT-74場前宅配貨物相關規則及注意事項",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "國立台灣大學綜合體育館",
+      "deadline_note": "社團需自行做好貨物的保護及防水措施，請不要使用太薄的紙箱、布袋及行李箱。社團資料表所填寫的社團名稱及攤位號碼…",
+      "tags": [
+        "CWT",
+        "同人誌販售會",
+        "宅配貨物",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "CWT 台灣同人誌販售會官網"
+      ],
+      "official_url": "https://www.comicworld.com.tw/HotNews/1032",
+      "url": "https://www.comicworld.com.tw/HotNews/1032",
+      "created_at": "2026-12-08 00:55 HKT",
+      "updated_at": "2026-12-08 00:55 HKT"
+    },
+    {
+      "id": "auto-1796662868-1",
+      "region": "澳門",
+      "category": "主題快閃",
+      "title": "粉啵啵來新街坊，陪你歡樂過聖誕",
+      "start_date": "2026-12-05",
+      "end_date": "2027-01-04",
+      "venue": "蓮花廣場（澳門新街坊）",
+      "deadline_note": "粉啵啵家族現身 \"澳門新街坊\"，與居民歡度溫暖冬日。場內設有巨型聖誕主題打卡裝置、快閃展示店和創意手作體驗等…",
+      "tags": [
+        "粉啵啵",
+        "澳門新街坊",
+        "聖誕節",
+        "活動",
+        "社區節日"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=77&id=21986",
+      "created_at": "2026-12-08 00:55 HKT",
+      "updated_at": "2026-12-08 00:55 HKT"
     }
   ]
 }
