@@ -20,17 +20,21 @@
   <main class="max-w-5xl mx-auto px-4 py-6">
     <!-- 篩選區：四排佈局（檢視 → 地區 → 類型 → 搜尋） -->
     <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6 space-y-3">
-      <!-- 第一排：檢視模式 -->
+      <!-- 第一排：檢視模式（今日活動 → 日程表 → 卡片檢視 → 已完結） -->
       <div class="flex flex-wrap gap-2 items-center">
         <span class="text-xs font-semibold text-slate-400 mr-1">檢視：</span>
-        <div class="inline-flex rounded-lg bg-slate-950 p-1 border border-slate-700">
-          <button id="view-card-btn" type="button" data-view="card"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition">
-            卡片檢視
+        <div class="inline-flex flex-wrap rounded-lg bg-slate-950 p-1 border border-slate-700 gap-0.5">
+          <button id="view-today-btn" type="button" data-view="today"
+            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
+            今日活動
           </button>
           <button id="view-schedule-btn" type="button" data-view="schedule"
             class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
             日程表
+          </button>
+          <button id="view-card-btn" type="button" data-view="card"
+            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition">
+            卡片檢視
           </button>
           <button id="view-ended-btn" type="button" data-view="ended"
             class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
@@ -55,6 +59,7 @@
         <button data-category="ALL" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">全部類型</button>
         <button data-category="同人即賣會" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">同人即賣會 / ONLY</button>
         <button data-category="大型漫展" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">大型漫展</button>
+        <button data-category="遊戲展覽" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🎮 遊戲展覽</button>
         <button data-category="主題快閃" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">主題快閃 / 線下體驗</button>
         <button data-category="COSPLAY" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">✨ COSPLAY 相關</button>
       </div>
@@ -77,16 +82,16 @@
     let allEvents = [];
     let selectedRegion = "ALL";
     let selectedCategory = "ALL";
-    let currentView = "card"; // "card" | "schedule" | "ended"
+    let currentView = "card"; // "today" | "schedule" | "card" | "ended"
     let calendarYear = new Date().getFullYear();
     let calendarMonth = new Date().getMonth(); // 0-11
     let selectedCalendarDate = "";
 
-    const regionColors = {
-      "香港": "bg-rose-500/20 text-rose-300 border-rose-500/40",
-      "澳門": "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-      "台灣": "bg-sky-500/20 text-sky-300 border-sky-500/40",
-      "深圳": "bg-amber-500/20 text-amber-300 border-amber-500/40"
+    const regionLabels = {
+      "香港": "🇭🇰 香港",
+      "澳門": "🇲🇴 澳門",
+      "台灣": "🇹🇼 台灣",
+      "深圳": "🇨🇳 深圳"
     };
 
     function getTodayHktStr() {
@@ -116,6 +121,12 @@
       return Boolean(effEnd && effEnd < todayStr);
     }
 
+    function isEventOnDate(ev, dateStr) {
+      const { start, end } = getEffectiveDates(ev);
+      if (!start) return false;
+      return dateStr >= start && dateStr <= (end || start);
+    }
+
     function formatDateRange(ev) {
       const { start, end } = getEffectiveDates(ev);
       if (!start) return "近期公布";
@@ -125,26 +136,59 @@
     function formatCategoryLabel(cat) {
       if (cat === "綜合漫展" || cat === "大型漫展") return "大型漫展";
       if (cat === "遊戲與快閃" || cat === "主題快閃") return "主題快閃";
+      if (cat === "遊戲展覽" || cat === "電玩展") return "遊戲展覽";
       return cat || "活動";
+    }
+
+    function formatRegionText(region) {
+      const r = (region || "").trim();
+      return regionLabels[r] || r || "地區未定";
     }
 
     function matchCategoryFilter(ev, filterVal) {
       if (filterVal === "ALL") return true;
       const cat = (ev.category || "").trim();
+      const hay = [ev.title, ev.category, ev.deadline_note, ...(ev.tags || [])]
+        .join(" ")
+        .toLowerCase();
+
       if (filterVal === "同人即賣會") {
         return cat === "同人即賣會" || cat === "同人即賣會/ONLY";
       }
       if (filterVal === "大型漫展") {
         return cat === "大型漫展" || cat === "綜合漫展";
       }
+      if (filterVal === "遊戲展覽") {
+        if (cat === "遊戲展覽" || cat === "電玩展") return true;
+        return (
+          hay.includes("遊戲展") ||
+          hay.includes("電玩展") ||
+          hay.includes("電競") ||
+          hay.includes("復古遊戲") ||
+          hay.includes("game show") ||
+          hay.includes("g-eight") ||
+          hay.includes("tgs")
+        );
+      }
       if (filterVal === "主題快閃") {
         return cat === "主題快閃" || cat === "遊戲與快閃";
       }
       if (filterVal === "COSPLAY") {
-        const hay = [ev.title, ev.category, ev.deadline_note, ...(ev.tags || [])]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes("cosplay") || hay.includes("coser") || hay.includes("角色扮演");
+        if (
+          cat === "大型漫展" ||
+          cat === "綜合漫展" ||
+          cat === "同人即賣會" ||
+          cat === "同人即賣會/ONLY"
+        ) {
+          return true;
+        }
+        return (
+          hay.includes("cosplay") ||
+          hay.includes("coser") ||
+          hay.includes("cos") ||
+          hay.includes("角色扮演") ||
+          hay.includes("攝影交流")
+        );
       }
       return cat === filterVal;
     }
@@ -176,16 +220,16 @@
       const created = escapeHtml(ev.created_at || "—");
       const updated = escapeHtml(ev.updated_at || ev.created_at || "—");
       return `
-        <div class="text-[11px] text-slate-400 border-t border-slate-800/80 pt-2 mt-3 mb-2 space-y-0.5">
-          <div>加入時間：${created}</div>
-          <div>更新時間：${updated}</div>
+        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2 mt-3 mb-2">
+          <span>加入時間：${created}</span>
+          <span>更新時間：${updated}</span>
         </div>
       `;
     }
 
     function renderCardItem(ev, ended = false) {
       const dateStr = formatDateRange(ev);
-      const badgeStyle = regionColors[ev.region] || "bg-slate-800 text-slate-300 border-slate-700";
+      const regionText = formatRegionText(ev.region);
       const displayCat = formatCategoryLabel(ev.category);
       const tagsHtml = (ev.tags || [])
         .map(t => `<span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 text-xs">#${escapeHtml(t)}</span>`)
@@ -193,14 +237,14 @@
 
       return `
         <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-85" : ""}">
-          <div class="flex items-center justify-between gap-2 text-xs mb-2">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded border font-medium ${badgeStyle}">${escapeHtml(ev.region)}</span>
-              ${ended ? `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">已完結</span>` : ""}
+          <div class="flex items-baseline justify-between gap-2 mb-3">
+            <div class="flex items-baseline gap-2 min-w-0 flex-1">
+              <span class="text-xs font-medium text-slate-300 shrink-0">${escapeHtml(regionText)}</span>
+              ${ended ? `<span class="text-[11px] text-slate-400 shrink-0">[已完結]</span>` : ""}
+              <h2 class="text-lg font-bold text-slate-100 leading-snug truncate" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</h2>
             </div>
-            <span class="text-slate-400">${escapeHtml(displayCat)}</span>
+            <span class="text-xs text-slate-400 shrink-0">${escapeHtml(displayCat)}</span>
           </div>
-          <h2 class="text-lg font-bold text-slate-100 mb-2 leading-snug">${escapeHtml(ev.title)}</h2>
           <div class="space-y-1 text-sm text-slate-300 mb-3">
             <p>📅 <span class="font-medium ${ended ? "text-slate-400" : "text-indigo-300"}">${escapeHtml(dateStr)}</span></p>
             <p>📍 ${escapeHtml(ev.venue || ev.region)}</p>
@@ -210,6 +254,28 @@
           ${renderMetaTimestamps(ev)}
           ${renderButtons(ev)}
         </article>
+      `;
+    }
+
+    function renderTodayView(todayEvents, todayStr) {
+      if (!todayEvents.length) {
+        return `
+          <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-8 text-center text-sm text-slate-400">
+            今天（${escapeHtml(todayStr)}）目前沒有符合篩選條件的進行中活動。
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl px-4 py-3">
+            <span class="text-sm font-bold text-slate-200">⚡ 今日進行中活動（${escapeHtml(todayStr)}）</span>
+            <span class="text-xs text-slate-400">共 ${todayEvents.length} 場</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${todayEvents.map(ev => renderCardItem(ev, false)).join("")}
+          </div>
+        </div>
       `;
     }
 
@@ -259,12 +325,6 @@
         cells.push(null);
       }
       return cells;
-    }
-
-    function isEventOnDate(ev, dateStr) {
-      const { start, end } = getEffectiveDates(ev);
-      if (!start) return false;
-      return dateStr >= start && dateStr <= (end || start);
     }
 
     function changeCalendarMonth(offset) {
@@ -366,11 +426,10 @@
                     </div>
                     <div class="space-y-1 overflow-y-auto max-h-[82px]">
                       ${dayEvents.map(ev => {
-                        const pillColor = regionColors[ev.region] || "bg-slate-800 text-slate-200 border-slate-700";
                         return `
                           <div title="${escapeHtml(ev.title)}（${escapeHtml(ev.venue || ev.region)}）"
-                            class="text-[11px] leading-tight px-1.5 py-1 rounded border truncate ${pillColor}">
-                            ${escapeHtml(ev.title)}
+                            class="text-[11px] leading-tight px-1.5 py-1 rounded bg-slate-800/90 text-slate-200 border border-slate-700 truncate">
+                            ${escapeHtml(formatRegionText(ev.region))} ${escapeHtml(ev.title)}
                           </div>
                         `;
                       }).join("")}
@@ -422,6 +481,7 @@
       const keyword = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
       const grid = document.getElementById("events-grid");
       const endedBtn = document.getElementById("view-ended-btn");
+      const todayBtn = document.getElementById("view-today-btn");
       if (!grid) return;
 
       const filtered = allEvents.filter(ev => {
@@ -435,11 +495,21 @@
       });
 
       const todayStr = getTodayHktStr();
+      const todayEvents = filtered.filter(ev => !isEventEnded(ev, todayStr) && isEventOnDate(ev, todayStr));
       const activeEvents = filtered.filter(ev => !isEventEnded(ev, todayStr));
       const endedEvents = filtered.filter(ev => isEventEnded(ev, todayStr));
 
+      if (todayBtn) {
+        todayBtn.textContent = todayEvents.length ? `今日活動 (${todayEvents.length})` : "今日活動";
+      }
       if (endedBtn) {
         endedBtn.textContent = endedEvents.length ? `已完結 (${endedEvents.length})` : "已完結";
+      }
+
+      if (currentView === "today") {
+        grid.className = "mt-6";
+        grid.innerHTML = renderTodayView(todayEvents, todayStr);
+        return;
       }
 
       if (currentView === "ended") {
