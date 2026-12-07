@@ -19,15 +19,15 @@ HKT = timezone(timedelta(hours=8))
 # 1. 每年固定舉辦的官方網站直連清單（最高優先順序）
 # 格式：(地區, 主辦/活動名稱, 官網網址, 預設分類, 是否直接抓取HTML)
 OFFICIAL_SITES = [
-    ("澳門", "LvUp ACG 澳門同人動漫節", "https://lvup-acg.com/", "綜合漫展", True),
+    ("澳門", "LvUp ACG 澳門同人動漫節", "https://lvup-acg.com/", "大型漫展", True),
     ("澳門", "澳門同人節 MCF", "https://www.facebook.com/inMCF/", "同人即賣會", False),
     ("香港", "Rainbow Gala", "https://www.rainbow-gala.com/", "同人即賣會", True),
     ("香港", "動漫領域 AniTerritory", "https://aniterritory.weebly.com/", "同人即賣會", True),
-    ("香港", "香港動漫電玩節 ACGHK", "https://ani-com.hk/", "綜合漫展", True),
+    ("香港", "香港動漫電玩節 ACGHK", "https://ani-com.hk/", "大型漫展", True),
     ("香港", "Palette Ring 創繪祭", "https://palette-ring.com/", "同人即賣會", True),
-    ("香港", "香港國際動漫展 Hong Kong Comic Con", "https://www.hkcomiccon.com/", "綜合漫展", True),
-    ("香港", "CON-CON Hong Kong", "https://www.con-con.asia/tc/index.aspx", "綜合漫展", True),
-    ("台灣", "台北國際動漫節 TICA", "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11", "綜合漫展", True),
+    ("香港", "香港國際動漫展 Hong Kong Comic Con", "https://www.hkcomiccon.com/", "大型漫展", True),
+    ("香港", "CON-CON Hong Kong", "https://www.con-con.asia/tc/index.aspx", "大型漫展", True),
+    ("台灣", "台北國際動漫節 TICA", "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11", "大型漫展", True),
     ("台灣", "開拓動漫祭 Fancy Frontier", "https://www.f-2.com.tw/", "同人即賣會", True),
     ("台灣", "CWT 台灣同人誌販售會", "https://www.comicworld.com.tw/", "同人即賣會", True),
 ]
@@ -66,6 +66,13 @@ COMMUNITY_FESTIVAL_NOISE = (
     "新街坊", "母親節", "父親節", "中秋燈會", "年宵",
 )
 
+OVERSEAS_NOISE = (
+    "馬來西亞", "吉隆坡", "kuala lumpur", "malaysia", "comic fiesta",
+    "新加坡", "singapore", "afa", "日本", "東京", "大阪", "名古屋",
+    "tokyo", "osaka", "韓國", "首爾", "釜山", "seoul", "泰國", "曼谷", "bangkok",
+    "印尼", "雅加達", "jakarta", "菲律賓", "馬尼拉", "manila",
+)
+
 
 def now_hkt_str() -> str:
     return datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
@@ -81,6 +88,30 @@ def one_year_later_hkt_str() -> str:
 
 def is_valid_iso_date(d: str) -> bool:
     return bool(re.match(r"^\d{4}-\d{2}-\d{2}$", (d or "").strip()))
+
+
+def normalize_category(cat: str) -> str:
+    c = to_clean_str(cat)
+    if c in ("同人即賣會", "同人即賣會/ONLY"):
+        return "同人即賣會"
+    if c in ("大型漫展", "綜合漫展"):
+        return "大型漫展"
+    if c in ("主題快閃", "遊戲與快閃"):
+        return "主題快閃"
+    return c or "主題快閃"
+
+
+def ensure_cosplay_tag(tags: list, category: str, title: str = "", note: str = "") -> list:
+    cleaned_tags = [to_clean_str(t) for t in (tags or []) if to_clean_str(t)]
+    has_cos = any(t.lower() in ("cosplay", "cos", "coser") for t in cleaned_tags)
+    combined = f"{title} {note}".lower()
+    is_cos_event = (
+        normalize_category(category) in ("同人即賣會", "大型漫展")
+        or any(k in combined for k in ("cosplay", "coser", "角色扮演"))
+    )
+    if is_cos_event and not has_cos and len(cleaned_tags) < 6:
+        cleaned_tags.append("Cosplay")
+    return cleaned_tags[:6]
 
 
 def normalize_event_dates(start_date: str, end_date: str) -> tuple[str, str]:
@@ -104,14 +135,18 @@ def normalize_event_dates(start_date: str, end_date: str) -> tuple[str, str]:
     return s, e
 
 
-def is_noise_or_non_event(title: str, deadline_note: str = "", tags: list | None = None) -> bool:
-    """排除純番表/試玩影片報導，以及缺乏 ACG/遊戲/Cosplay 關聯的節慶、社福與社區活動"""
+def is_noise_or_non_event(title: str, deadline_note: str = "", tags: list | None = None, venue: str = "") -> bool:
+    """排除純番表/試玩影片報導、海外非四地活動，以及缺乏 ACG/遊戲/Cosplay 關聯的節慶、社福與社區活動"""
     t = to_clean_str(title).lower()
     n = to_clean_str(deadline_note).lower()
+    v = to_clean_str(venue).lower()
     tag_str = " ".join(to_clean_str(x) for x in (tags or [])).lower()
-    combined = f"{t} {n} {tag_str}"
+    combined = f"{t} {v} {n} {tag_str}"
 
     if any(k in t for k in NON_EVENT_ARTICLE_KEYWORDS):
+        return True
+
+    if any(k in combined for k in OVERSEAS_NOISE):
         return True
 
     has_acg_keyword = any(k in combined for k in ACG_CORE_KEYWORDS)
@@ -151,7 +186,7 @@ def to_clean_str(val) -> str:
 
 
 def clean_deadline_note(note: str, max_len: int = 55) -> str:
-    """清理制式免責聲明、移除冗長時段與重複句子，並控制在約50字以內"""
+    """清理制式免責聲明、移除冗長時段與重複句子，保護網址不被切斷，並控制在約50字以內"""
     text = to_clean_str(note)
     if not text or text in ("無", "None", "null"):
         return ""
@@ -168,14 +203,18 @@ def clean_deadline_note(note: str, max_len: int = 55) -> str:
     text = re.sub(r"\d{1,2}/\d{1,2}\s*[\(（][一二三四五六日][\)）]\s*\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
     text = re.sub(r"\d{1,2}[:：]\d{2}\s*[~～-]\s*\d{1,2}[:：]\d{2}\s*", "", text)
 
-    parts = [p.strip(" /、，,；;。") for p in re.split(r"\s*/\s*|\n+", text) if p.strip(" /、，,；;。")]
+    # 先保護 http:// 或 https:// 內的雙斜線，避免被 / 分割成 https: ； domain
+    protected = re.sub(r"(https?:)//", r"\1__DBLSLASH__", text)
+    parts = [p.strip(" /、，,；;。") for p in re.split(r"\s+/\s+|\n+|；", protected) if p.strip(" /、，,；;。")]
+
     unique_parts = []
     for p in parts:
-        if len(p) < 2:
+        restored = p.replace("__DBLSLASH__", "//").strip()
+        if len(restored) < 2:
             continue
-        if any(p in existing or existing in p for existing in unique_parts):
+        if any(restored in existing or existing in restored for existing in unique_parts):
             continue
-        unique_parts.append(p)
+        unique_parts.append(restored)
 
     merged = "；".join(unique_parts)
     merged = re.sub(r"\s+", " ", merged).strip(" ；;、，,")
@@ -403,9 +442,15 @@ def parse_web_events(region_hint: str, source_name: str, url: str, limit: int = 
             "動漫活動日曆", "了解 ANIHK App", "Português", "ภาษาไทย", "Bahasa Indonesia",
             "無障礙旅遊指南", "智能行程規劃"
         )
+        blocked_anihk_regions = (
+            "/events/region/my", "/events/region/sg", "/events/region/jp",
+            "/events/region/kr", "/events/region/th", "/events/region/id",
+        )
         seen_local = set()
         for link, text, context in parser.candidates:
             if link == url or link in seen_local or len(text) < 4:
+                continue
+            if "anihk.com" in link.lower() and any(b in link.lower() for b in blocked_anihk_regions):
                 continue
             if any(w.lower() == text.lower() for w in ignore_words) or len(text) > 160:
                 continue
@@ -484,13 +529,13 @@ def call_cloudflare_ai(prompt: str) -> str:
             {
                 "role": "system",
                 "content": (
-                    f"你是香港、澳門、台灣、深圳動漫、遊戲、同人與ACG文化活動情報整理助手。今天日期是 {today_str}，目標抓取範圍為 {today_str} 至 {max_str}（一年內）的活動。"
+                    f"你是香港、澳門、台灣、深圳動漫、電玩遊戲、同人與COSPLAY文化活動情報整理助手。今天日期是 {today_str}，目標抓取範圍為 {today_str} 至 {max_str}（一年內）的活動。"
                     "請嚴格根據提供的『實際網頁內容』整理活動資訊，絕對不可憑空猜測或捏造年份與場館；若內文沒有寫明日期，start_date 與 end_date 請都留空字串。"
                     "若是單日活動，請讓 start_date 與 end_date 填入同一天 YYYY-MM-DD（不可一邊留空、一邊填日期）。"
-                    f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為日本/歐美活動、純網站導覽按鈕、番表/試玩影片公開或亮相/純遊戲或動畫介紹新聞、聖誕節慶/社福公益/社區市集等與動漫/Cosplay/電玩遊戲無關的活動，請只回覆 null。"
+                    f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為馬來西亞/新加坡/日本/韓國/歐美等非四地活動、純網站導覽按鈕、番表/試玩影片公開或亮相/純遊戲或動畫介紹新聞、聖誕節慶/社福公益/社區市集等與動漫/Cosplay/電玩遊戲無關的活動，請只回覆 null。"
                     "若是明確的四地線下ACG/Cosplay/電玩遊戲活動，請只輸出一個合法 JSON 物件（所有欄位的值都必須是純字串，tags 為字串陣列）："
                     '{"region":"香港|澳門|台灣|深圳",'
-                    '"category":"同人即賣會|綜合漫展|遊戲與快閃",'
+                    '"category":"同人即賣會|大型漫展|主題快閃",'
                     '"title":"活動名稱（含屆數與場次，繁體中文）",'
                     '"start_date":"YYYY-MM-DD（單日活動請與 end_date 相同，無則留空）",'
                     '"end_date":"YYYY-MM-DD（單日活動請與 start_date 相同，無則留空）",'
@@ -667,7 +712,15 @@ def merge_event_details(
         if tag and tag not in old_tags and len(old_tags) < 6:
             old_tags.append(tag)
             updated = True
-    existing_ev["tags"] = old_tags
+    merged_tags = ensure_cosplay_tag(
+        old_tags,
+        existing_ev.get("category", ""),
+        existing_ev.get("title", ""),
+        existing_ev.get("deadline_note", ""),
+    )
+    if merged_tags != old_tags:
+        updated = True
+    existing_ev["tags"] = merged_tags
 
     sources = existing_ev.get("verified_sources", [])
     if source_name and source_name not in sources:
@@ -742,8 +795,13 @@ def main():
     run_ts = now_hkt_str()
 
     if os.path.exists(DATA_PATH):
-        with open(DATA_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(DATA_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except json.JSONDecodeError as e:
+            print(f"[Warn] {DATA_PATH} JSON 格式異常（{e}），將備份為 .broken 並初始化空白資料")
+            os.replace(DATA_PATH, f"{DATA_PATH}.broken")
+            data = {"last_updated": "", "events": []}
     else:
         data = {"last_updated": "", "events": []}
 
@@ -753,11 +811,18 @@ def main():
             ev["created_at"] = data.get("last_updated") or run_ts
         if not ev.get("updated_at"):
             ev["updated_at"] = ev.get("created_at") or run_ts
+        ev["category"] = normalize_category(ev.get("category", ""))
         s, e = normalize_event_dates(ev.get("start_date"), ev.get("end_date"))
         ev["start_date"] = s
         ev["end_date"] = e
         if ev.get("deadline_note"):
             ev["deadline_note"] = clean_deadline_note(ev["deadline_note"], max_len=55)
+        ev["tags"] = ensure_cosplay_tag(
+            ev.get("tags", []),
+            ev["category"],
+            ev.get("title", ""),
+            ev.get("deadline_note", ""),
+        )
 
     seen_urls = {e.get("url", "") for e in existing_events}
 
@@ -813,13 +878,22 @@ def main():
             time.sleep(0.8)
             continue
 
+        # 嚴格地區驗證：若 AI 判定非四地，直接略過，絕不退回 region_hint 硬塞進香港
+        raw_region = to_clean_str(parsed.get("region"))
+        if raw_region and raw_region not in {"香港", "澳門", "台灣", "深圳"}:
+            skipped_out_of_range += 1
+            seen_urls.add(item["link"])
+            continue
+        region = raw_region if raw_region in {"香港", "澳門", "台灣", "深圳"} else item["region_hint"]
+
         clean_title = to_clean_str(parsed.get("title"))
         start_date, end_date = normalize_event_dates(parsed.get("start_date"), parsed.get("end_date"))
+        venue = to_clean_str(parsed.get("venue")) or region
         deadline_note = clean_deadline_note(parsed.get("deadline_note"), max_len=55)
         raw_tags = parsed.get("tags")
         tags = [to_clean_str(t) for t in raw_tags if to_clean_str(t)] if isinstance(raw_tags, list) else []
 
-        if is_noise_or_non_event(clean_title, deadline_note, tags):
+        if is_noise_or_non_event(clean_title, deadline_note, tags, venue=venue):
             skipped_out_of_range += 1
             seen_urls.add(item["link"])
             continue
@@ -829,14 +903,9 @@ def main():
             seen_urls.add(item["link"])
             continue
 
-        raw_region = to_clean_str(parsed.get("region"))
-        region = raw_region if raw_region in {"香港", "澳門", "台灣", "深圳"} else item["region_hint"]
-
-        raw_cat = to_clean_str(parsed.get("category"))
-        default_cat = item.get("default_category") or "遊戲與快閃"
-        category = raw_cat if raw_cat in {"同人即賣會", "綜合漫展", "遊戲與快閃"} else default_cat
-
-        venue = to_clean_str(parsed.get("venue")) or region
+        raw_cat = normalize_category(parsed.get("category"))
+        default_cat = normalize_category(item.get("default_category") or "主題快閃")
+        category = raw_cat if raw_cat in {"同人即賣會", "大型漫展", "主題快閃"} else default_cat
 
         forced_official = item.get("force_official_url", "")
         raw_official = forced_official or to_clean_str(parsed.get("official_url")) or infer_official_from_known_sites(region, clean_title)
@@ -844,6 +913,7 @@ def main():
 
         if not tags:
             tags = [region]
+        tags = ensure_cosplay_tag(tags, category, clean_title, deadline_note)
 
         matched_ev = find_matching_event(existing_events, region, clean_title, start_date)
         if matched_ev:
@@ -901,7 +971,7 @@ def main():
 
     print(
         f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
-        f"回查更新 {refreshed_count} 筆既有活動，略過非一年內/已結束/非ACG或介紹類項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
+        f"回查更新 {refreshed_count} 筆既有活動，略過非四地/非一年內/已結束/雜訊項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
     )
 
 
