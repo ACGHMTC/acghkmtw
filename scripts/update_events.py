@@ -27,6 +27,7 @@ OFFICIAL_SITES = [
     ("香港", "Palette Ring 創繪祭", "https://palette-ring.com/", "同人即賣會", True),
     ("香港", "香港國際動漫展 Hong Kong Comic Con", "https://www.hkcomiccon.com/", "大型漫展", True),
     ("香港", "CON-CON Hong Kong", "https://www.con-con.asia/tc/index.aspx", "大型漫展", True),
+    ("香港", "香港復古遊戲展覽", "https://videogame.org.hk/", "遊戲展覽", True),
     ("台灣", "台北國際動漫節 TICA", "https://www.ccpa.org.tw/tica/data.php?id=2403655&tpl=11", "大型漫展", True),
     ("台灣", "開拓動漫祭 Fancy Frontier", "https://www.f-2.com.tw/", "同人即賣會", True),
     ("台灣", "CWT 台灣同人誌販售會", "https://www.comicworld.com.tw/", "同人即賣會", True),
@@ -38,6 +39,7 @@ DIRECT_RSS_FEEDS = [
     ("台灣", "4Gamers", "https://www.4gamers.com.tw/rss/latest-news"),
     ("香港", "HK01 動漫/遊戲", "https://www.hk01.com/rss/zone/11"),
     ("香港", "Unwire.hk", "https://unwire.hk/feed/"),
+    ("香港", "驚青網", "https://www.kchkd.com/news?category=%E5%B1%95%E8%A6%BD"),
 ]
 
 # 3. 保留少量高精準備援關鍵字（預設不啟用）
