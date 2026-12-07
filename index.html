@@ -95,15 +95,15 @@
     };
 
     // 地區配色方案：香港=白色、澳門=綠色、台灣=藍色、深圳=紅色
-    const regionTextColors = {
-      "香港": "text-white",
-      "澳門": "text-emerald-400",
-      "台灣": "text-sky-400",
-      "深圳": "text-rose-400"
+    const regionCardBadgeStyles = {
+      "香港": "bg-slate-800/90 text-white border border-white/40",
+      "澳門": "bg-emerald-950/60 text-emerald-300 border border-emerald-500/50",
+      "台灣": "bg-sky-950/60 text-sky-300 border border-sky-500/50",
+      "深圳": "bg-rose-950/60 text-rose-300 border border-rose-500/50"
     };
 
     const regionCalendarPillStyles = {
-      "香港": "bg-white/10 text-white border-white/30",
+      "香港": "bg-white/10 text-white border-white/35",
       "澳門": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
       "台灣": "bg-sky-500/15 text-sky-300 border-sky-500/40",
       "深圳": "bg-rose-500/15 text-rose-300 border-rose-500/40"
@@ -116,7 +116,7 @@
       },
       "香港": {
         active: "bg-white text-slate-950 font-semibold border border-white ring-2 ring-white/40",
-        inactive: "bg-slate-800/90 text-white border border-white/25 hover:bg-slate-700"
+        inactive: "bg-slate-800/90 text-white border border-white/30 hover:bg-slate-700"
       },
       "澳門": {
         active: "bg-emerald-600 text-white border border-emerald-400 ring-2 ring-emerald-500/35",
@@ -192,9 +192,9 @@
       return regionLabels[r] || r || "地區未定";
     }
 
-    function getRegionTextColor(region) {
+    function getRegionCardBadgeStyle(region) {
       const r = (region || "").trim();
-      return regionTextColors[r] || "text-slate-300";
+      return regionCardBadgeStyles[r] || "bg-slate-800 text-slate-300 border border-slate-700";
     }
 
     function getRegionCalendarPillStyle(region) {
@@ -287,7 +287,7 @@
     function renderCardItem(ev, ended = false) {
       const dateStr = formatDateRange(ev);
       const regionText = formatRegionText(ev.region);
-      const regionColor = getRegionTextColor(ev.region);
+      const regionBadgeStyle = getRegionCardBadgeStyle(ev.region);
       const displayCat = formatCategoryLabel(ev.category);
       const tagsHtml = (ev.tags || [])
         .map(t => `<span class="px-2 py-0.5 rounded bg-slate-800/90 text-slate-300 text-xs">#${escapeHtml(t)}</span>`)
@@ -295,9 +295,9 @@
 
       return `
         <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-85" : ""}">
-          <div class="flex items-baseline justify-between gap-2 mb-3">
-            <div class="flex items-baseline gap-2 min-w-0 flex-1">
-              <span class="text-xs font-semibold shrink-0 ${regionColor}">${escapeHtml(regionText)}</span>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-medium shrink-0 ${regionBadgeStyle}">${escapeHtml(regionText)}</span>
               ${ended ? `<span class="text-[11px] text-slate-400 shrink-0">[已完結]</span>` : ""}
               <h2 class="text-lg font-bold text-slate-100 leading-snug truncate" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</h2>
             </div>
