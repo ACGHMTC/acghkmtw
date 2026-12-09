@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-08 08:44 HKT",
+  "last_updated": "2026-12-09 08:50 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -62,7 +62,7 @@
       "title": "CWT 台灣同人誌販售會",
       "start_date": "2026-12-12",
       "end_date": "2026-12-13",
-      "venue": "新竹郵政95號信箱附近（具體地址未明確）",
+      "venue": "新竹郵政95號信箱（地址未明確）",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -72,9 +72,9 @@
         "同人誌販售會",
         "社團場前布置"
       ],
-      "official_url": "https://comicworld.com.tw/",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1025",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-08 08:44 HKT",
+      "updated_at": "2026-12-09 08:50 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查",
@@ -397,10 +397,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 03:08 HKT"
+      "updated_at": "2026-12-09 08:50 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -851,6 +851,54 @@
       "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=77&id=21986",
       "created_at": "2026-12-08 00:55 HKT",
       "updated_at": "2026-12-08 00:55 HKT"
+    },
+    {
+      "id": "auto-1796777485-0",
+      "region": "香港",
+      "category": "大型漫展",
+      "title": "香港動漫電玩節 ACGHK 2026",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "香港會議展覽中心",
+      "deadline_note": "ACGHK 2026 將於 2026 年 12 月 10 日至 12 月 12 日於香港會議展覽中心舉行，屆…",
+      "tags": [
+        "ACGHK",
+        "香港動漫電玩節",
+        "漫展",
+        "動漫",
+        "電玩",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "香港動漫電玩節 ACGHK官網"
+      ],
+      "official_url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
+      "url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
+      "created_at": "2026-12-09 08:50 HKT",
+      "updated_at": "2026-12-09 08:50 HKT"
+    },
+    {
+      "id": "auto-1796777524-1",
+      "region": "香港",
+      "category": "遊戲展覽",
+      "title": "香港復古遊戲展覽",
+      "start_date": "2026-11-07",
+      "end_date": "2027-01-20",
+      "venue": "Shop 216–217, 2/F, Wan Chai Computer Centre",
+      "deadline_note": "香港復古遊戲展覽於11月7日至2027年1月20日於灣仔電腦中心二樓216-217號舖開放，免費欣賞舊遊戲機…",
+      "tags": [
+        "香港復古遊戲展覽",
+        "主題展覽",
+        "電腦中心",
+        "灣仔"
+      ],
+      "verified_sources": [
+        "香港復古遊戲展覽官網"
+      ],
+      "official_url": "https://videogame.org.hk/en/",
+      "url": "https://videogame.org.hk/en/",
+      "created_at": "2026-12-09 08:50 HKT",
+      "updated_at": "2026-12-09 08:50 HKT"
     }
   ]
 }
