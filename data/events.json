@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-09 08:50 HKT",
+  "last_updated": "2026-12-10 09:01 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -60,9 +60,9 @@
       "region": "台灣",
       "category": "同人即賣會",
       "title": "CWT 台灣同人誌販售會",
-      "start_date": "2026-12-12",
-      "end_date": "2026-12-13",
-      "venue": "新竹郵政95號信箱（地址未明確）",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-10",
+      "venue": "未知（網站未提供詳細地址）",
       "deadline_note": "社團入場證已寄發；場前布置注意事項：◆ 進場後請先至本部完成報到，再依工作人員指示進行布置。 ◆ 僅參展第二…",
       "tags": [
         "同人場",
@@ -72,9 +72,9 @@
         "同人誌販售會",
         "社團場前布置"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1025",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1029",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-09 08:50 HKT",
+      "updated_at": "2026-12-10 09:01 HKT",
       "verified_sources": [
         "CWT 台灣同人誌販售會官網",
         "每日回查",
@@ -281,8 +281,8 @@
       "title": "開拓動漫祭 Fancy Frontier 48",
       "start_date": "2026-12-05",
       "end_date": "2026-12-06",
-      "venue": "花博公園爭艷館（台北市中山區玉門街一號）",
-      "deadline_note": "單日票200元 社團報名相關資訊請參考官網；參與活動的社團與一般參加者，將會有豐富的表演與活動等等！",
+      "venue": "花博公園",
+      "deadline_note": "單日票200元 社團報名相關資訊請參考官網；參與活動的社團與一般參加者，將會有豐富的表演與活動等等！；參與活…",
       "tags": [
         "開拓動漫祭",
         "Fancy Frontier",
@@ -295,10 +295,10 @@
         "開拓動漫祭 Fancy Frontier官網",
         "每日回查"
       ],
-      "official_url": "https://www.f-2.com.tw/activitys/fancy-frontier%e9%96%8b%e6%8b%93%e5%8b%95%e6%bc%ab%e7%a5%ad-48/",
+      "official_url": "https://www.f-2.com.tw/%e6%b4%bb%e5%8b%95%e5%a0%b4%e5%9c%b0%e4%ba%a4%e9%80%9a%e8%b3%87%e8%a8%8a/",
       "url": "",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-06 02:28 HKT"
+      "updated_at": "2026-12-10 09:01 HKT"
     },
     {
       "id": "auto-1795802511-2",
@@ -899,6 +899,56 @@
       "url": "https://videogame.org.hk/en/",
       "created_at": "2026-12-09 08:50 HKT",
       "updated_at": "2026-12-09 08:50 HKT"
+    },
+    {
+      "id": "auto-1796864565-0",
+      "region": "香港",
+      "category": "大型漫展",
+      "title": "Ani-Territory 動漫祭 AT05",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "未知",
+      "deadline_note": "AT05 參展守則、過往活動、漫畫家嘉賓、參展組織、表演團體、電繪比賽等資訊",
+      "tags": [
+        "Ani-Territory",
+        "動漫祭",
+        "AT05",
+        "漫展",
+        "香港",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "動漫領域 AniTerritory官網"
+      ],
+      "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
+      "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
+      "created_at": "2026-12-10 09:01 HKT",
+      "updated_at": "2026-12-10 09:01 HKT"
+    },
+    {
+      "id": "auto-1796864588-1",
+      "region": "香港",
+      "category": "大型漫展",
+      "title": "香港動漫電玩節 ACGHK 2027",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "香港會議展覽中心",
+      "deadline_note": "ACGHK 2027 將邀請多位知名漫畫家、聲優和演員出席，包括但不限於動漫界的巨星！",
+      "tags": [
+        "香港動漫電玩節",
+        "ACGHK",
+        "漫展",
+        "動漫",
+        "電玩",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "香港動漫電玩節 ACGHK官網"
+      ],
+      "official_url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
+      "url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
+      "created_at": "2026-12-10 09:01 HKT",
+      "updated_at": "2026-12-10 09:01 HKT"
     }
   ]
 }
