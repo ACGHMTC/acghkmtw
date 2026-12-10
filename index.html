@@ -46,11 +46,11 @@
       <!-- 第二排：地區 -->
       <div class="flex flex-wrap gap-2 items-center">
         <span class="text-xs font-semibold text-slate-400 mr-1">地區：</span>
-        <button data-region="ALL" class="region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">全部四地</button>
-        <button data-region="香港" class="region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">🇭🇰 香港</button>
-        <button data-region="澳門" class="region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">🇲🇴 澳門</button>
-        <button data-region="台灣" class="region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">🇹🇼 台灣</button>
-        <button data-region="深圳" class="region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition">🇨🇳 深圳</button>
+        <button data-region="ALL" class="region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition">全部四地</button>
+        <button data-region="香港" class="region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition" data-region-label="香港">香港</button>
+        <button data-region="澳門" class="region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition" data-region-label="澳門">澳門</button>
+        <button data-region="台灣" class="region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition" data-region-label="台灣">台灣</button>
+        <button data-region="深圳" class="region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition" data-region-label="深圳">深圳</button>
       </div>
 
       <!-- 第三排：類型（膠囊按鈕） -->
@@ -87,18 +87,53 @@
     let calendarMonth = new Date().getMonth(); // 0-11
     let selectedCalendarDate = "";
 
-    const regionLabels = {
-      "香港": "🇭🇰 香港",
-      "澳門": "🇲🇴 澳門",
-      "台灣": "🇹🇼 台灣",
-      "深圳": "🇨🇳 深圳"
-    };
-
-    const regionFlags = {
-      "香港": "🇭🇰",
-      "澳門": "🇲🇴",
-      "台灣": "🇹🇼",
-      "深圳": "🇨🇳"
+    // 跨平台一致的內嵌 SVG 旗幟圖示（支援 Windows / macOS / iOS / Android）
+    const regionSvgIcons = {
+      "香港": `<svg class="inline-block w-4 h-3 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" fill="#DE2910"/>
+        <g transform="translate(15,10)" fill="#FFFFFF">
+          <path d="M0,0 C-1.6,-2.4 -1.2,-5.6 0.6,-7.2 C2.2,-5.6 1.8,-2.4 0,0 Z" transform="rotate(0)"/>
+          <path d="M0,0 C-1.6,-2.4 -1.2,-5.6 0.6,-7.2 C2.2,-5.6 1.8,-2.4 0,0 Z" transform="rotate(72)"/>
+          <path d="M0,0 C-1.6,-2.4 -1.2,-5.6 0.6,-7.2 C2.2,-5.6 1.8,-2.4 0,0 Z" transform="rotate(144)"/>
+          <path d="M0,0 C-1.6,-2.4 -1.2,-5.6 0.6,-7.2 C2.2,-5.6 1.8,-2.4 0,0 Z" transform="rotate(216)"/>
+          <path d="M0,0 C-1.6,-2.4 -1.2,-5.6 0.6,-7.2 C2.2,-5.6 1.8,-2.4 0,0 Z" transform="rotate(288)"/>
+          <circle cx="0" cy="0" r="1.2"/>
+        </g>
+      </svg>`,
+      "澳門": `<svg class="inline-block w-4 h-3 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" fill="#00785E"/>
+        <g transform="translate(15,11.5)" fill="#FFFFFF">
+          <path d="M0,0 C-1.6,-2.2 -1.2,-4.8 0,-6.2 C1.2,-4.8 1.6,-2.2 0,0 Z"/>
+          <path d="M0,0 C-2.4,-1.4 -4.6,-2.8 -5.4,-4.4 C-3.4,-4.4 -1.4,-2.4 0,0 Z"/>
+          <path d="M0,0 C2.4,-1.4 4.6,-2.8 5.4,-4.4 C3.4,-4.4 1.4,-2.4 0,0 Z"/>
+          <rect x="-4.5" y="1.2" width="9" height="1" rx="0.5"/>
+          <rect x="-3" y="3" width="6" height="0.9" rx="0.45"/>
+        </g>
+        <g fill="#FFDE00">
+          <circle cx="15" cy="3.2" r="1.1"/>
+          <circle cx="11.3" cy="4.4" r="0.8"/>
+          <circle cx="18.7" cy="4.4" r="0.8"/>
+          <circle cx="8.8" cy="6.8" r="0.8"/>
+          <circle cx="21.2" cy="6.8" r="0.8"/>
+        </g>
+      </svg>`,
+      "台灣": `<svg class="inline-block w-4 h-3 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" fill="#FE0000"/>
+        <rect width="15" height="10" fill="#000095"/>
+        <g transform="translate(7.5,5)">
+          <polygon points="0,-3.8 0.9,-1.8 3.1,-2.6 2.1,-0.6 3.8,0 2.1,0.6 3.1,2.6 0.9,1.8 0,3.8 -0.9,1.8 -3.1,2.6 -2.1,0.6 -3.8,0 -2.1,-0.6 -3.1,-2.6 -0.9,-1.8" fill="#FFFFFF"/>
+          <circle cx="0" cy="0" r="2.1" fill="#000095"/>
+          <circle cx="0" cy="0" r="1.6" fill="#FFFFFF"/>
+        </g>
+      </svg>`,
+      "深圳": `<svg class="inline-block w-4 h-3 rounded-[2px] shrink-0 shadow-xs" viewBox="0 0 30 20" aria-hidden="true">
+        <rect width="30" height="20" fill="#DE2910"/>
+        <polygon points="5,2.2 5.7,4.3 7.9,4.3 6.1,5.6 6.8,7.7 5,6.4 3.2,7.7 3.9,5.6 2.1,4.3 4.3,4.3" fill="#FFDE00"/>
+        <circle cx="10.2" cy="2.5" r="0.85" fill="#FFDE00"/>
+        <circle cx="12.2" cy="4.5" r="0.85" fill="#FFDE00"/>
+        <circle cx="12.2" cy="7.3" r="0.85" fill="#FFDE00"/>
+        <circle cx="10.2" cy="9.2" r="0.85" fill="#FFDE00"/>
+      </svg>`
     };
 
     // 地區配色方案：香港=白色、澳門=綠色、台灣=藍色、深圳=紅色
@@ -144,7 +179,11 @@
         const reg = b.dataset.region;
         const styleSet = regionFilterBtnStyles[reg] || regionFilterBtnStyles["ALL"];
         const isActive = reg === selectedRegion;
-        b.className = `region-btn px-3 py-1.5 rounded-lg text-sm font-medium transition ${isActive ? styleSet.active : styleSet.inactive}`;
+        b.className = `region-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${isActive ? styleSet.active : styleSet.inactive}`;
+        if (reg !== "ALL") {
+          const svg = regionSvgIcons[reg] || "";
+          b.innerHTML = `${svg}<span>${escapeHtml(reg)}</span>`;
+        }
       });
     }
 
@@ -216,12 +255,19 @@
 
     function formatRegionText(region) {
       const r = (region || "").trim();
-      return regionLabels[r] || r || "地區未定";
+      return r || "地區未定";
     }
 
-    function formatRegionFlagOnly(region) {
+    function renderRegionFlagSvg(region) {
       const r = (region || "").trim();
-      return regionFlags[r] || r || "";
+      return regionSvgIcons[r] || "";
+    }
+
+    function renderRegionBadgeContent(region) {
+      const r = (region || "").trim();
+      const svg = regionSvgIcons[r] || "";
+      const label = escapeHtml(r || "地區未定");
+      return svg ? `${svg}<span>${label}</span>` : `<span>${label}</span>`;
     }
 
     function getRegionCardBadgeStyle(region) {
@@ -329,7 +375,7 @@
         <article class="flex flex-col rounded-xl bg-slate-900/90 border border-slate-800 p-4 shadow ${ended ? "opacity-85" : ""}">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2 min-w-0 flex-1">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-medium shrink-0 ${regionBadgeStyle}">${escapeHtml(regionText)}</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium shrink-0 ${regionBadgeStyle}">${renderRegionBadgeContent(ev.region)}</span>
               ${ended ? `<span class="text-[11px] text-slate-400 shrink-0">[已完結]</span>` : ""}
               <h2 class="text-lg font-bold text-slate-100 leading-snug truncate" title="${escapeHtml(ev.title)}">${escapeHtml(ev.title)}</h2>
             </div>
@@ -525,13 +571,14 @@
                     <div class="space-y-1 overflow-y-auto max-h-[104px]">
                       ${dayEvents.map(ev => {
                         const pillStyle = getRegionCalendarPillStyle(ev.region);
-                        const flagOnly = formatRegionFlagOnly(ev.region);
+                        const flagSvg = renderRegionFlagSvg(ev.region);
                         const durDays = getEventDurationDays(ev);
                         const durLabel = Number.isFinite(durDays) ? `${durDays}天` : "待定";
                         return `
                           <div title="${escapeHtml(formatRegionText(ev.region))}｜${escapeHtml(ev.title)}（${escapeHtml(formatDateRange(ev))}・${durLabel}）"
-                            class="text-[11px] leading-tight px-1.5 py-0.5 rounded border truncate ${pillStyle}">
-                            <span class="mr-1">${escapeHtml(flagOnly)}</span>${escapeHtml(ev.title)}
+                            class="flex items-center gap-1 text-[11px] leading-tight px-1.5 py-0.5 rounded border ${pillStyle}">
+                            ${flagSvg}
+                            <span class="truncate">${escapeHtml(ev.title)}</span>
                           </div>
                         `;
                       }).join("")}
