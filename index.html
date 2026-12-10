@@ -59,9 +59,9 @@
         <button data-category="ALL" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-indigo-600 text-white transition">全部類型</button>
         <button data-category="同人即賣會" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">同人即賣會 / ONLY</button>
         <button data-category="大型漫展" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">大型漫展</button>
-        <button data-category="遊戲展覽" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">遊戲展覽</button>
+        <button data-category="遊戲展覽" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition"> 遊戲展覽</button>
         <button data-category="主題快閃" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">主題快閃 / 線下體驗</button>
-        <button data-category="COSPLAY" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">COSPLAY 相關</button>
+        <button data-category="COSPLAY" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition"> COSPLAY 相關</button>
       </div>
 
       <!-- 第四排：搜尋 -->
@@ -328,8 +328,39 @@
       return cat === filterVal;
     }
 
+    function normalizeHostPath(rawUrl) {
+      try {
+        const u = new URL(String(rawUrl || "").trim());
+        const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+        const path = u.pathname.replace(/\/+$/, "") || "/";
+        return `${host}${path}`;
+      } catch {
+        return String(rawUrl || "").trim().replace(/\/+$/, "").toLowerCase();
+      }
+    }
+
+    function isSameSiteOrPage(officialUrl, detailUrl) {
+      const oRaw = String(officialUrl || "").trim();
+      const dRaw = String(detailUrl || "").trim();
+      if (!oRaw || !dRaw) return false;
+      if (oRaw === dRaw) return true;
+      try {
+        const uOfficial = new URL(oRaw);
+        const uDetail = new URL(dRaw);
+        const hOfficial = uOfficial.hostname.replace(/^www\./i, "").toLowerCase();
+        const hDetail = uDetail.hostname.replace(/^www\./i, "").toLowerCase();
+        if (hOfficial === hDetail) return true;
+        return normalizeHostPath(oRaw) === normalizeHostPath(dRaw);
+      } catch {
+        return normalizeHostPath(oRaw) === normalizeHostPath(dRaw);
+      }
+    }
+
     function renderButtons(ev) {
-      if (ev.official_url) {
+      const hasOfficial = Boolean(String(ev.official_url || "").trim());
+      const hasDetail = Boolean(String(ev.url || "").trim());
+
+      if (hasOfficial && hasDetail && !isSameSiteOrPage(ev.official_url, ev.url)) {
         return `
           <div class="flex gap-2 mt-auto pt-2">
             <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer"
@@ -343,6 +374,16 @@
           </div>
         `;
       }
+
+      if (hasOfficial) {
+        return `
+          <a href="${escapeHtml(ev.official_url)}" target="_blank" rel="noopener noreferrer"
+             class="inline-block text-center w-full py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition mt-auto">
+            官方網站 ↗
+          </a>
+        `;
+      }
+
       return `
         <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener noreferrer"
            class="inline-block text-center w-full py-2 rounded-lg bg-slate-800 hover:bg-indigo-600 text-sm font-medium transition mt-auto">
