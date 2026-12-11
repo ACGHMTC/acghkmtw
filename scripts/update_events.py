@@ -39,6 +39,7 @@ DIRECT_RSS_FEEDS = [
     ("台灣", "4Gamers", "https://www.4gamers.com.tw/rss/latest-news"),
     ("香港", "HK01 動漫/遊戲", "https://www.hk01.com/rss/zone/11"),
     ("香港", "Unwire.hk", "https://unwire.hk/feed/"),
+    ("香港", "timable", "https://timable.com/hk/zh/event"),
     ("香港", "驚青網", "https://www.kchkd.com/news?category=%E5%B1%95%E8%A6%BD"),
 ]
 
