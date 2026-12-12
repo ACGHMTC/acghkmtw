@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-11 08:55 HKT",
+  "last_updated": "2026-12-12 08:56 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -102,8 +102,8 @@
       "region": "台灣",
       "category": "大型漫展",
       "title": "CWT 74 台北場",
-      "start_date": "2026-12-11",
-      "end_date": "2026-12-11",
+      "start_date": "2026-12-12",
+      "end_date": "2026-12-12",
       "venue": "未知（網路票價購票連結：KLOOK、ibon、全家 FamiTicket、KKday）",
       "deadline_note": "一般入場10:30，16:10停止入場；時間流程可能按現場情況調整；CWT 74 台北場將於 2026 年……",
       "tags": [
@@ -121,7 +121,7 @@
       ],
       "official_url": "https://www.comicworld.com.tw/HotNews/1029",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-11 08:55 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
     },
     {
       "id": "auto-1795791563-0",
@@ -245,10 +245,10 @@
       "verified_sources": [
         "動漫領域 AniTerritory官網"
       ],
-      "official_url": "https://aniterritory.weebly.com/rtyfccgfchg.html",
+      "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 08:34 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -373,10 +373,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-09 08:50 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -630,7 +630,8 @@
         "Pure Love",
         "同人展",
         "同人誌",
-        "創作者交流"
+        "創作者交流",
+        "同人展售會"
       ],
       "verified_sources": [
         "AniHK",
@@ -639,7 +640,7 @@
       "official_url": "",
       "url": "https://anihk.com/events/pure-love-10",
       "created_at": "2026-12-03 13:45 HKT",
-      "updated_at": "2026-12-11 08:55 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
     },
     {
       "id": "auto-1796277022-3",
@@ -821,7 +822,9 @@
         "香港復古遊戲展覽",
         "主題展覽",
         "電腦中心",
-        "灣仔"
+        "灣仔",
+        "電玩遊戲",
+        "香港"
       ],
       "verified_sources": [
         "香港復古遊戲展覽官網"
@@ -829,7 +832,7 @@
       "official_url": "https://videogame.org.hk/en/",
       "url": "https://videogame.org.hk/en/",
       "created_at": "2026-12-09 08:50 HKT",
-      "updated_at": "2026-12-09 08:50 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
     },
     {
       "id": "auto-1796864565-0",
@@ -894,7 +897,8 @@
         "CWT",
         "同人誌販售會",
         "宅配貨物",
-        "Cosplay"
+        "Cosplay",
+        "社團資料"
       ],
       "verified_sources": [
         "CWT 台灣同人誌販售會官網"
@@ -902,7 +906,28 @@
       "official_url": "https://www.comicworld.com.tw/HotNews/1032",
       "url": "https://www.comicworld.com.tw/HotNews/1032",
       "created_at": "2026-12-11 08:55 HKT",
-      "updated_at": "2026-12-11 08:55 HKT"
+      "updated_at": "2026-12-12 08:56 HKT"
+    },
+    {
+      "id": "auto-1797037342-0",
+      "region": "澳門",
+      "category": "主題快閃",
+      "title": "澳門青交．聖誕．音樂會",
+      "start_date": "2026-12-13",
+      "end_date": "2026-12-13",
+      "venue": "玫瑰堂",
+      "deadline_note": "澳門青交．聖誕．音樂會",
+      "tags": [
+        "音樂會",
+        "聖誕節"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=85&id=22021",
+      "created_at": "2026-12-12 08:56 HKT",
+      "updated_at": "2026-12-12 08:56 HKT"
     }
   ]
 }
