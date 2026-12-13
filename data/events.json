@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12 08:56 HKT",
+  "last_updated": "2026-12-13 09:06 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -373,17 +373,17 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S2",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-12 08:56 HKT"
+      "updated_at": "2026-12-13 09:06 HKT"
     },
     {
       "id": "auto-1795879369-1",
       "region": "台灣",
       "category": "大型漫展",
       "title": "台北國際動漫節 TICA",
-      "start_date": "2027-01-28",
+      "start_date": "2026-01-28",
       "end_date": "2027-02-01",
       "venue": "台北市松江路131號5樓502A室",
       "deadline_note": "11；30中午12:00 簽名資格登記開放至；青文出版 《來自深淵》 漫畫家 つくしあきひと 老師 來台簽名…",
@@ -402,7 +402,7 @@
       "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-05 08:50 HKT"
+      "updated_at": "2026-12-13 09:06 HKT"
     },
     {
       "id": "auto-1795999171-0",
@@ -676,19 +676,20 @@
       "start_date": "2027-02-20",
       "end_date": "2027-02-21",
       "venue": "高雄展覽館北館1F, 高雄市前鎮區成功二路39號",
-      "deadline_note": "台灣同人誌販售會，集合創作者與同人作品",
+      "deadline_note": "台灣同人誌販售會，集合創作者與同人作品；CWT K52 高雄場將於2027年2月20日至21日在高雄展覽館北…",
       "tags": [
         "CWT K52 高雄場",
         "同人展",
         "台灣"
       ],
       "verified_sources": [
-        "AniHK"
+        "AniHK",
+        "每日回查"
       ],
       "official_url": "https://www.comicworld.com.tw/",
       "url": "https://anihk.com/events/cwt-k52",
       "created_at": "2026-12-03 13:45 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-13 09:06 HKT"
     },
     {
       "id": "auto-1796349299-0",
@@ -928,6 +929,29 @@
       "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=85&id=22021",
       "created_at": "2026-12-12 08:56 HKT",
       "updated_at": "2026-12-12 08:56 HKT"
+    },
+    {
+      "id": "auto-1797124222-0",
+      "region": "台灣",
+      "category": "同人即賣會",
+      "title": "CWT 台灣同人誌販售會 - CWT-74",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "300 新竹郵政95號信箱",
+      "deadline_note": "CWT-74 台北雙日VIP早鳥票，享 10:00優先入場，專屬入口免排長隊。持票券QRcode至入口處供工…",
+      "tags": [
+        "CWT",
+        "同人誌販售會",
+        "VIP早鳥票",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "CWT 台灣同人誌販售會官網"
+      ],
+      "official_url": "https://www.comicworld.com.tw/HotNews/1030",
+      "url": "https://www.comicworld.com.tw/HotNews/1030",
+      "created_at": "2026-12-13 09:06 HKT",
+      "updated_at": "2026-12-13 09:06 HKT"
     }
   ]
 }
