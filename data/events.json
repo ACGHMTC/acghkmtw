@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-15 09:00 HKT",
+  "last_updated": "2026-12-16 08:48 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -19,7 +19,7 @@
         "動漫文化"
       ],
       "url": "",
-      "official_url": "https://www.rainbow-gala.com/",
+      "official_url": "https://www.rainbow-gala.com/main.html",
       "verified_sources": [
         "Rainbow Gala官網",
         "GoogleNews",
@@ -28,7 +28,7 @@
         "AniHK"
       ],
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-11 08:55 HKT"
+      "updated_at": "2026-12-16 08:48 HKT"
     },
     {
       "id": "sz-comic-2026",
@@ -319,12 +319,13 @@
       ],
       "verified_sources": [
         "動漫領域 AniTerritory官網",
-        "每日回查"
+        "每日回查",
+        "DoujinArk"
       ],
       "official_url": "https://aniterritory.weebly.com/",
       "url": "https://aniterritory.weebly.com/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-03 13:45 HKT"
+      "updated_at": "2026-12-16 08:48 HKT"
     },
     {
       "id": "auto-1795826657-1",
@@ -332,8 +333,8 @@
       "category": "大型漫展",
       "title": "第15屆台北國際動漫節",
       "start_date": "2027-01-28",
-      "end_date": "2027-02-01",
-      "venue": "台北世貿一館（台北市松江路131號5樓502A室）",
+      "end_date": "2027-01-31",
+      "venue": "台北市松江路131號",
       "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊…",
       "tags": [
         "台北國際動漫節",
@@ -347,10 +348,10 @@
         "台北國際動漫節 TICA官網",
         "每日回查"
       ],
-      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=429759&tpl=11",
+      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403657&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-07 08:34 HKT"
+      "updated_at": "2026-12-16 08:48 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -944,15 +945,16 @@
         "CWT",
         "同人誌販售會",
         "VIP早鳥票",
-        "Cosplay"
+        "Cosplay",
+        "拾獲失物"
       ],
       "verified_sources": [
         "CWT 台灣同人誌販售會官網"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1030",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1013",
       "url": "https://www.comicworld.com.tw/HotNews/1030",
       "created_at": "2026-12-13 09:06 HKT",
-      "updated_at": "2026-12-13 09:06 HKT"
+      "updated_at": "2026-12-16 08:48 HKT"
     }
   ]
 }
