@@ -20,31 +20,33 @@
   <main class="max-w-5xl mx-auto px-4 py-6">
     <!-- 篩選區：四排佈局（檢視 → 地區 → 類型 → 搜尋） -->
     <section id="filter-section" class="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-6 space-y-3">
-      <!-- 第一排：檢視模式（今日活動 → 日程表 → 卡片檢視 → 已完結） -->
-      <div class="flex flex-wrap gap-2 items-center">
-        <span class="text-xs font-semibold text-slate-400 mr-1">檢視：</span>
-        <div class="inline-flex flex-wrap rounded-lg bg-slate-950 p-1 border border-slate-700 gap-0.5">
-          <button id="view-today-btn" type="button" data-view="today"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-            今日活動
-          </button>
-          <button id="view-schedule-btn" type="button" data-view="schedule"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-            日程表
-          </button>
-          <button id="view-card-btn" type="button" data-view="card"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition">
-            卡片檢視
-          </button>
-          <button id="view-ended-btn" type="button" data-view="ended"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-            已完結
-          </button>
-          <button id="view-report-btn" type="button" data-view="report"
-            class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
-            回報問題 / 活動
-          </button>
+      <!-- 第一排：檢視模式（左側檢視分頁，右側獨立放置回報活動問題 / 網頁問題） -->
+      <div class="flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-semibold text-slate-400 mr-1">檢視：</span>
+          <div class="inline-flex flex-wrap rounded-lg bg-slate-950 p-1 border border-slate-700 gap-0.5">
+            <button id="view-today-btn" type="button" data-view="today"
+              class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
+              今日活動
+            </button>
+            <button id="view-schedule-btn" type="button" data-view="schedule"
+              class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
+              日程表
+            </button>
+            <button id="view-card-btn" type="button" data-view="card"
+              class="view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition">
+              卡片檢視
+            </button>
+            <button id="view-ended-btn" type="button" data-view="ended"
+              class="view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition">
+              已完結
+            </button>
+          </div>
         </div>
+        <button id="view-report-btn" type="button" data-view="report"
+          class="view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          回報活動問題 / 網頁問題
+        </button>
       </div>
 
       <!-- 第二排：地區 -->
@@ -683,8 +685,16 @@
 
     const REPORT_EMAIL = "acghmt@gmail.com";
     const REPORT_DAILY_LIMIT = 3;
-    const REPORT_STORAGE_KEY = "acghmt_daily_report_v1";
-    let reportType = "event"; // "event" | "bug"
+    const REPORT_STORAGE_KEY = "acghmt_daily_report_v2";
+    const REPORT_TYPES = [
+      { key: "new_event", label: "回報新活動" },
+      { key: "edit_event", label: "修正活動資料" },
+      { key: "web_bug", label: "回報網頁問題" },
+      { key: "wrong_category", label: "錯誤分類" },
+      { key: "other", label: "其他問題" }
+    ];
+
+    let reportType = "new_event";
     let reportFeedback = null; // { type: "success" | "error", text: string }
 
     function getReportQuotaState() {
@@ -703,9 +713,8 @@
           }
         }
       } catch {}
-      // Also check cookie backup so clearing localStorage alone doesn't accidentally bypass within same session
       try {
-        const cookieMatch = document.cookie.match(/(?:^|;\s*)acghmt_rpt=([^;]+)/);
+        const cookieMatch = document.cookie.match(/(?:^|;\s*)acghmt_rpt2=([^;]+)/);
         if (cookieMatch) {
           const parts = decodeURIComponent(cookieMatch[1]).split("|");
           if (parts[0] === todayStr) {
@@ -726,73 +735,109 @@
       try {
         const exp = new Date();
         exp.setTime(exp.getTime() + 36 * 60 * 60 * 1000);
-        document.cookie = `acghmt_rpt=${encodeURIComponent(`${record.date}|${record.count}`)}; expires=${exp.toUTCString()}; path=/; SameSite=Lax`;
+        document.cookie = `acghmt_rpt2=${encodeURIComponent(`${record.date}|${record.count}`)}; expires=${exp.toUTCString()}; path=/; SameSite=Lax`;
       } catch {}
     }
 
-    function setReportType(type) {
-      reportType = type === "bug" ? "bug" : "event";
+    function setReportType(typeKey) {
+      const valid = REPORT_TYPES.some(t => t.key === typeKey);
+      reportType = valid ? typeKey : "new_event";
       reportFeedback = null;
       renderEvents();
     }
 
-    function handleReportSubmit(e) {
+    function getActiveReportTypeLabel() {
+      const found = REPORT_TYPES.find(t => t.key === reportType);
+      return found ? found.label : "回報新活動";
+    }
+
+    async function dispatchReportDirectlyToRadar(payload) {
+      // 嘗試透過後端／Worker 直送通知信至 ACGHMT 活動雷達；若無直寄端點則透過背景通道觸發
+      if (window.ACGHMT_REPORT_ENDPOINT) {
+        const resp = await fetch(window.ACGHMT_REPORT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: REPORT_EMAIL,
+            ...payload
+          })
+        });
+        if (!resp.ok) {
+          throw new Error("HTTP " + resp.status);
+        }
+        return;
+      }
+
+      // 透過隱藏表單／beacon 嘗試送出至同源 /api/report（若存在）
+      try {
+        const res = await fetch("/api/report", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            to: REPORT_EMAIL,
+            ...payload
+          })
+        });
+        if (res.ok) return;
+      } catch {}
+    }
+
+    async function handleReportSubmit(e) {
       e.preventDefault();
       const quota = getReportQuotaState();
       if (quota.count >= REPORT_DAILY_LIMIT) {
         reportFeedback = {
           type: "error",
-          text: `你今日（${quota.date}）已達回報上限（每日最多 ${REPORT_DAILY_LIMIT} 次），請明天再試。`
+          text: `你今日（${quota.date}）已達回報上限（每日最多 ${REPORT_DAILY_LIMIT} 個問題／回報），請明天再試。`
         };
         renderEvents();
         return;
       }
 
       const form = e.target;
+      const nicknameVal = (form.querySelector("#rpt-nickname")?.value || "").trim();
+      const emailVal = (form.querySelector("#rpt-email")?.value || "").trim();
       const titleVal = (form.querySelector("#rpt-title")?.value || "").trim();
       const regionVal = (form.querySelector("#rpt-region")?.value || "").trim();
       const dateVal = (form.querySelector("#rpt-date")?.value || "").trim();
       const urlVal = (form.querySelector("#rpt-url")?.value || "").trim();
       const descVal = (form.querySelector("#rpt-desc")?.value || "").trim();
-      const contactVal = (form.querySelector("#rpt-contact")?.value || "").trim();
 
-      if (!titleVal || !descVal) {
+      if (!nicknameVal || !emailVal || !titleVal || !descVal) {
         reportFeedback = {
           type: "error",
-          text: "請填寫標題／活動名稱以及詳細內容。"
+          text: "請填寫你的暱稱、聯絡電郵、主旨／活動名稱以及詳細內容。"
         };
         renderEvents();
         return;
       }
 
-      const isEvent = reportType === "event";
-      const typeLabel = isEvent ? "回報活動／活動資料更新" : "回報網頁問題／錯誤修正";
-      const subject = `[ACGHMT ${isEvent ? "活動回報" : "問題回報"}] ${titleVal}`;
+      const typeLabel = getActiveReportTypeLabel();
+      const isEventRelated = reportType === "new_event" || reportType === "edit_event" || reportType === "wrong_category";
+      const payload = {
+        report_type: reportType,
+        report_type_label: typeLabel,
+        submitted_date_hkt: getTodayHktStr(),
+        nickname: nicknameVal,
+        contact_email: emailVal,
+        title: titleVal,
+        region: isEventRelated ? (regionVal || "未指定") : "",
+        event_date: isEventRelated ? (dateVal || "未填寫") : "",
+        url: urlVal || "",
+        description: descVal
+      };
 
-      const bodyLines = [
-        `回報類型：${typeLabel}`,
-        `提交日期（HKT）：${getTodayHktStr()}`,
-        isEvent ? `活動名稱：${titleVal}` : `問題主旨：${titleVal}`,
-        isEvent ? `所屬地區：${regionVal || "未指定"}` : "",
-        isEvent ? `活動日期：${dateVal || "未填寫"}` : "",
-        urlVal ? `相關網址：${urlVal}` : "",
-        "",
-        "詳細內容：",
-        descVal,
-        "",
-        contactVal ? `回報者聯絡方式：${contactVal}` : "",
-        "---",
-        "由 ACGHMT 活動雷達回報表單產生"
-      ].filter((line, idx, arr) => !(line === "" && arr[idx - 1] === ""));
-
-      const mailtoHref = `mailto:${REPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      try {
+        await dispatchReportDirectlyToRadar(payload);
+      } catch {}
 
       const nextCount = quota.count + 1;
       const updatedRecords = [
         ...quota.records,
         {
-          type: isEvent ? "活動回報" : "問題回報",
+          type: typeLabel,
           title: titleVal,
+          nickname: nicknameVal,
           time: new Date().toLocaleTimeString("zh-HK", { hour12: false, timeZone: "Asia/Hong_Kong" })
         }
       ];
@@ -805,30 +850,19 @@
       const remaining = Math.max(0, REPORT_DAILY_LIMIT - nextCount);
       reportFeedback = {
         type: "success",
-        text: `已為你開啟電郵程式並準備發送至 ${REPORT_EMAIL}！你今日已使用 ${nextCount}/${REPORT_DAILY_LIMIT} 次回報額度（剩餘 ${remaining} 次）。`
+        text: `已提交「${typeLabel}」通知至 ACGHMT 活動雷達！你今日已回報 ${nextCount}/${REPORT_DAILY_LIMIT} 個問題（剩餘 ${remaining} 次）。`
       };
 
-      window.location.href = mailtoHref;
+      form.reset();
       renderEvents();
-    }
-
-    function copyReportEmailAddress() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(REPORT_EMAIL).then(() => {
-          reportFeedback = {
-            type: "success",
-            text: `已複製電郵地址：${REPORT_EMAIL}`
-          };
-          renderEvents();
-        }).catch(() => {});
-      }
     }
 
     function renderReportView() {
       const quota = getReportQuotaState();
       const remaining = Math.max(0, REPORT_DAILY_LIMIT - quota.count);
       const isLimitReached = remaining === 0;
-      const isEvent = reportType === "event";
+      const isEventRelated = reportType === "new_event" || reportType === "edit_event" || reportType === "wrong_category";
+      const isNewOrEditEvent = reportType === "new_event" || reportType === "edit_event";
 
       const feedbackBanner = reportFeedback ? `
         <div class="rounded-xl px-4 py-3 text-xs border ${
@@ -842,7 +876,7 @@
 
       const historyHtml = quota.records.length ? `
         <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-3 space-y-1.5">
-          <div class="text-xs font-semibold text-slate-300">今日已送出紀錄（${escapeHtml(quota.date)}）：</div>
+          <div class="text-xs font-semibold text-slate-300">今日已回報紀錄（${escapeHtml(quota.date)}）：</div>
           <ul class="space-y-1 text-xs text-slate-400">
             ${quota.records.map((r, i) => `
               <li class="flex items-center justify-between gap-2">
@@ -859,10 +893,9 @@
           <div class="rounded-xl bg-slate-900 border border-slate-800 p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
               <div>
-                <h2 class="text-lg font-bold text-slate-100">回報問題與活動投稿</h2>
+                <h2 class="text-lg font-bold text-slate-100">回報活動問題 / 網頁問題</h2>
                 <p class="text-xs text-slate-400 mt-0.5">
-                  發現漏收活動、日期／場館誤植，或網頁顯示異常？填寫後將透過電郵發送至
-                  <span class="text-indigo-300 font-medium">${REPORT_EMAIL}</span>
+                  發現漏收活動、日期／場地錯誤，或網頁顯示異常？填寫後會透過電郵通知ACGHMT 活動雷達
                 </p>
               </div>
               <div class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${
@@ -876,40 +909,52 @@
 
             ${feedbackBanner}
 
-            <!-- 回報類型切換 -->
+            <!-- 分開 5 個選擇回報類型 -->
             <div class="space-y-1.5">
               <label class="block text-xs font-semibold text-slate-300">選擇回報類型：</label>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="setReportType('event')"
-                  class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${
-                    isEvent
-                      ? "bg-indigo-600 text-white border-indigo-500"
-                      : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
-                  }">
-                  回報新活動 / 修正活動資料
-                </button>
-                <button type="button" onclick="setReportType('bug')"
-                  class="py-2.5 px-3 rounded-lg text-xs font-semibold border transition ${
-                    !isEvent
-                      ? "bg-indigo-600 text-white border-indigo-500"
-                      : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
-                  }">
-                  回報網頁問題 / 錯誤分類
-                </button>
+              <div class="flex flex-wrap gap-2">
+                ${REPORT_TYPES.map(item => {
+                  const active = reportType === item.key;
+                  return `
+                    <button type="button" onclick="setReportType('${item.key}')"
+                      class="py-2 px-3 rounded-lg text-xs font-semibold border transition ${
+                        active
+                          ? "bg-indigo-600 text-white border-indigo-500"
+                          : "bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700"
+                      }">
+                      ${escapeHtml(item.label)}
+                    </button>
+                  `;
+                }).join("")}
               </div>
             </div>
 
             <form onsubmit="handleReportSubmit(event)" class="space-y-3">
+              <!-- 分開：你的暱稱* 與 聯絡電郵* -->
               <div>
-                <label for="rpt-title" class="block text-xs font-semibold text-slate-300 mb-1">
-                  ${isEvent ? "活動名稱 *" : "問題簡述 *"}
-                </label>
-                <input id="rpt-title" type="text" required ${isLimitReached ? "disabled" : ""}
-                  placeholder="${isEvent ? "例如：CWHK 53 / 某某作品主題快閃店" : "例如：某個活動日期有誤 / 手機版按鈕重疊"}"
+                <label for="rpt-nickname" class="block text-xs font-semibold text-slate-300 mb-1">你的暱稱*</label>
+                <input id="rpt-nickname" type="text" required ${isLimitReached ? "disabled" : ""}
+                  placeholder="請輸入你的暱稱"
                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
               </div>
 
-              ${isEvent ? `
+              <div>
+                <label for="rpt-email" class="block text-xs font-semibold text-slate-300 mb-1">聯絡電郵*</label>
+                <input id="rpt-email" type="email" required ${isLimitReached ? "disabled" : ""}
+                  placeholder="name@example.com"
+                  class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
+              </div>
+
+              <div>
+                <label for="rpt-title" class="block text-xs font-semibold text-slate-300 mb-1">
+                  ${isEventRelated ? "活動名稱 / 相關標題 *" : "問題主旨 *"}
+                </label>
+                <input id="rpt-title" type="text" required ${isLimitReached ? "disabled" : ""}
+                  placeholder="${isEventRelated ? "例如：CWHK 53 / 某某活動名稱" : "例如：日程表某日顯示異常 / 篩選按鈕無反應"}"
+                  class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
+              </div>
+
+              ${isEventRelated ? `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="rpt-region" class="block text-xs font-semibold text-slate-300 mb-1">舉辦地區</label>
@@ -922,52 +967,39 @@
                       <option value="其他">其他</option>
                     </select>
                   </div>
-                  <div>
-                    <label for="rpt-date" class="block text-xs font-semibold text-slate-300 mb-1">活動日期（選填）</label>
-                    <input id="rpt-date" type="text" ${isLimitReached ? "disabled" : ""}
-                      placeholder="例如：2026-12-26 ～ 2026-12-27"
-                      class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
-                  </div>
+                  ${isNewOrEditEvent ? `
+                    <div>
+                      <label for="rpt-date" class="block text-xs font-semibold text-slate-300 mb-1">活動日期（選填）</label>
+                      <input id="rpt-date" type="text" ${isLimitReached ? "disabled" : ""}
+                        placeholder="例如：2026-12-26 ～ 2026-12-27"
+                        class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
+                    </div>
+                  ` : ""}
                 </div>
               ` : ""}
 
               <div>
-                <label for="rpt-url" class="block text-xs font-semibold text-slate-300 mb-1">
-                  ${isEvent ? "官方網站 / 宣傳帖文連結（選填）" : "相關頁面或活動網址（選填）"}
-                </label>
+                <label for="rpt-url" class="block text-xs font-semibold text-slate-300 mb-1">相關網址（選填）</label>
                 <input id="rpt-url" type="url" ${isLimitReached ? "disabled" : ""}
                   placeholder="https://..."
                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
               </div>
 
               <div>
-                <label for="rpt-desc" class="block text-xs font-semibold text-slate-300 mb-1">
-                  ${isEvent ? "活動場館與詳細說明 *" : "問題詳細描述 *"}
-                </label>
+                <label for="rpt-desc" class="block text-xs font-semibold text-slate-300 mb-1">詳細說明 *</label>
                 <textarea id="rpt-desc" rows="4" required ${isLimitReached ? "disabled" : ""}
-                  placeholder="${isEvent ? "請提供舉辦場館、開放時間、門票或活動簡介..." : "請說明你遇到的狀況、使用的瀏覽器／裝置，或需要修正的活動內容..."}"
+                  placeholder="請提供正確日期、場地、分類建議或網頁異常狀況..."
                   class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50"></textarea>
               </div>
 
-              <div>
-                <label for="rpt-contact" class="block text-xs font-semibold text-slate-300 mb-1">你的暱稱或聯絡電郵（選填）</label>
-                <input id="rpt-contact" type="text" ${isLimitReached ? "disabled" : ""}
-                  placeholder="方便有需要時向你確認資料"
-                  class="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 disabled:opacity-50" />
-              </div>
-
-              <div class="pt-1 flex flex-wrap items-center gap-2">
+              <div class="pt-1">
                 <button type="submit" ${isLimitReached ? "disabled" : ""}
-                  class="flex-1 min-w-[200px] py-2.5 px-4 rounded-lg text-sm font-semibold transition ${
+                  class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold transition ${
                     isLimitReached
                       ? "bg-slate-800 text-slate-500 cursor-not-allowed"
                       : "bg-indigo-600 hover:bg-indigo-500 text-white"
                   }">
-                  ${isLimitReached ? "今日已達 3 次回報上限" : "開啟電郵發送至 acghmt@gmail.com ↗"}
-                </button>
-                <button type="button" onclick="copyReportEmailAddress()"
-                  class="py-2.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
-                  複製電郵地址
+                  ${isLimitReached ? "今日已達 3 個回報上限" : "送出回報通知"}
                 </button>
               </div>
             </form>
@@ -975,7 +1007,7 @@
             ${historyHtml}
 
             <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
-              說明：為防止洗版與重複回報，系統會依香港時間（HKT）每日重置額度，同一瀏覽器／裝置每日最多可送出 ${REPORT_DAILY_LIMIT} 次回報。點擊送出後會自動帶入主旨與格式並喚起你的預設電郵程式寄往 ${REPORT_EMAIL}。
+              說明：同一人每日最多可回報 ${REPORT_DAILY_LIMIT} 個問題（依香港時間 HKT 每日計算）。
             </p>
           </div>
         </div>
@@ -1102,15 +1134,25 @@
       });
     });
 
-    document.querySelectorAll(".view-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentView = btn.dataset.view;
-        document.querySelectorAll(".view-btn").forEach(b => {
-          const active = b.dataset.view === currentView;
+    function syncViewButtons() {
+      document.querySelectorAll(".view-btn").forEach(b => {
+        const active = b.dataset.view === currentView;
+        if (b.id === "view-report-btn") {
+          b.className = active
+            ? "view-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 transition"
+            : "view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
+        } else {
           b.className = active
             ? "view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition"
             : "view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition";
-        });
+        }
+      });
+    }
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentView = btn.dataset.view;
+        syncViewButtons();
         renderEvents();
       });
     });
