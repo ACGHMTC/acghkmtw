@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-19 08:22 HKT",
+  "last_updated": "2026-12-20 08:14 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -561,7 +561,9 @@
       "tags": [
         "CWT",
         "同人展",
-        "台北"
+        "台北",
+        "同人誌販售會",
+        "台北場"
       ],
       "verified_sources": [
         "AniHK",
@@ -570,7 +572,7 @@
       "official_url": "https://www.comicworld.com.tw/",
       "url": "https://anihk.com/events/cwt-75",
       "created_at": "2026-12-03 09:46 HKT",
-      "updated_at": "2026-12-07 08:34 HKT"
+      "updated_at": "2026-12-20 08:14 HKT"
     },
     {
       "id": "auto-1796262663-3",
