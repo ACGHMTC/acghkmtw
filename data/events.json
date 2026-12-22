@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-21 08:34 HKT",
+  "last_updated": "2026-12-22 08:26 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -938,6 +938,28 @@
       "url": "https://event.happymacao.com/cms62/e/action/ListInfo/?classid=90",
       "created_at": "2026-12-19 08:22 HKT",
       "updated_at": "2026-12-19 08:22 HKT"
+    },
+    {
+      "id": "auto-1797899570-0",
+      "region": "台灣",
+      "category": "主題快閃",
+      "title": "《最後一次心動》真人戀愛遊戲展開募資",
+      "start_date": "近期公布",
+      "end_date": "近期公布",
+      "venue": "台灣",
+      "deadline_note": "倪暄領軍演出真人戀愛遊戲《最後一次心動》，與七位女主角相遇。遊戲預計 2027 年 9 月登上 Steam…",
+      "tags": [
+        "真人戀愛遊戲",
+        "倪暄",
+        "Steam"
+      ],
+      "verified_sources": [
+        "巴哈姆特GNN"
+      ],
+      "official_url": "",
+      "url": "https://gnn.gamer.com.tw/detail.php?sn=317229",
+      "created_at": "2026-12-22 08:26 HKT",
+      "updated_at": "2026-12-22 08:26 HKT"
     }
   ]
 }
