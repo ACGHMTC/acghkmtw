@@ -66,7 +66,6 @@
         <button data-category="同人即賣會" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">同人即賣會 / ONLY</button>
         <button data-category="大型漫展" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">大型漫展</button>
         <button data-category="遊戲展覽" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">遊戲展覽</button>
-        <button data-category="主題快閃" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">主題快閃 / 線下體驗</button>
         <button data-category="COSPLAY" class="category-btn px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 transition">COSPLAY 相關</button>
       </div>
 
@@ -254,7 +253,7 @@
 
     function formatCategoryLabel(cat) {
       if (cat === "綜合漫展" || cat === "大型漫展") return "大型漫展";
-      if (cat === "遊戲與快閃" || cat === "主題快閃") return "主題快閃";
+      if (cat === "遊戲與快閃" || cat === "主題快閃") return "動漫快閃／合作";
       if (cat === "遊戲展覽" || cat === "電玩展") return "遊戲展覽";
       return cat || "活動";
     }
@@ -311,9 +310,7 @@
           hay.includes("tgs")
         );
       }
-      if (filterVal === "主題快閃") {
-        return cat === "主題快閃" || cat === "遊戲與快閃";
-      }
+
       if (filterVal === "COSPLAY") {
         if (
           cat === "大型漫展" ||
@@ -1026,7 +1023,7 @@
       });
       if (!grid) return;
 
-      const NON_ACG_NOISE_RE = /(暖冬樂悠遊|國際復康日|社服機構)/;
+      const NON_ACG_NOISE_RE = /(暖冬樂悠遊|國際復康日|社服機構|減碳|環保手工|短片大賽|社區市集)/;
 
       const filtered = allEvents.filter(ev => {
         const hayAll = [ev.title, ev.venue, ev.deadline_note, ...(ev.tags || [])].join(" ");
