@@ -99,9 +99,9 @@ def normalize_category(cat: str) -> str:
         return "同人即賣會"
     if c in ("大型漫展", "綜合漫展"):
         return "大型漫展"
-    if c in ("主題快閃", "遊戲與快閃"):
-        return "主題快閃"
-    return c or "主題快閃"
+    if c in ("主題快閃", "遊戲與快閃", "動漫快閃／合作店"):
+        return "動漫快閃／合作店"
+    return c or "動漫快閃／合作店"
 
 
 def ensure_cosplay_tag(tags: list, category: str, title: str = "", note: str = "") -> list:
@@ -538,7 +538,7 @@ def call_cloudflare_ai(prompt: str) -> str:
                     f"若新活動已明確結束（結束日期早於 {today_str}），或活動日期超過 {max_str}，或為馬來西亞/新加坡/日本/韓國/歐美等非四地活動、純網站導覽按鈕、番表/試玩影片公開或亮相/純遊戲或動畫介紹新聞、聖誕節慶/社福公益/社區市集等與動漫/Cosplay/電玩遊戲無關的活動，請只回覆 null。"
                     "若是明確的四地線下ACG/Cosplay/電玩遊戲活動，請只輸出一個合法 JSON 物件（所有欄位的值都必須是純字串，tags 為字串陣列）："
                     '{"region":"香港|澳門|台灣|深圳",'
-                    '"category":"同人即賣會|大型漫展|主題快閃",'
+                    '"category":"同人即賣會|大型漫展|動漫快閃／合作店",'
                     '"title":"活動名稱（含屆數與場次，繁體中文）",'
                     '"start_date":"YYYY-MM-DD（單日活動請與 end_date 相同，無則留空）",'
                     '"end_date":"YYYY-MM-DD（單日活動請與 start_date 相同，無則留空）",'
@@ -907,8 +907,8 @@ def main():
             continue
 
         raw_cat = normalize_category(parsed.get("category"))
-        default_cat = normalize_category(item.get("default_category") or "主題快閃")
-        category = raw_cat if raw_cat in {"同人即賣會", "大型漫展", "主題快閃"} else default_cat
+        default_cat = normalize_category(item.get("default_category") or "動漫快閃／合作店")
+        category = raw_cat if raw_cat in {"同人即賣會", "大型漫展", "動漫快閃／合作店"} else default_cat
 
         forced_official = item.get("force_official_url", "")
         raw_official = forced_official or to_clean_str(parsed.get("official_url")) or infer_official_from_known_sites(region, clean_title)
