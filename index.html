@@ -43,10 +43,10 @@
             </button>
           </div>
         </div>
-        <a id="view-report-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdXm9J2W4bN5yyADUcpzaS9QGih-QCcY7LjHMFC8pP-dkoQUQ/viewform" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-          回報活動問題 / 網頁問題 (剩餘 3/3) ↗
-        </a>
+        <button id="view-report-btn" type="button" data-view="report"
+          class="view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          回報活動問題 / 網頁問題
+        </button>
       </div>
 
       <!-- 第二排：地區 -->
@@ -1156,84 +1156,7 @@
 
     document.getElementById("search-input")?.addEventListener("input", renderEvents);
     syncRegionButtons();
-    syncReportLinkButton();
     loadEvents();
-    // 每日點擊上限（HKT）：滿 3 次鎖定回報按鈕
-const REPORT_LINK_DAILY_LIMIT = 3;
-    const REPORT_LINK_STORAGE_KEY = "acghmt_form_click_quota_v1";
-
-    function getReportLinkQuota() {
-      const todayStr = getTodayHktStr();
-      let count = 0;
-      try {
-        const raw = localStorage.getItem(REPORT_LINK_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.date === todayStr && typeof parsed.count === "number") {
-            count = Math.max(0, parsed.count);
-          }
-        }
-      } catch {}
-      try {
-        const m = document.cookie.match(/(?:^|;\s*)acghmt_fquota=([^;]+)/);
-        if (m) {
-          const [d, c] = decodeURIComponent(m[1]).split("|");
-          if (d === todayStr) {
-            const parsedC = parseInt(c, 10);
-            if (!Number.isNaN(parsedC) && parsedC > count) count = parsedC;
-          }
-        }
-      } catch {}
-      return { date: todayStr, count };
-    }
-
-    function saveReportLinkQuota(dateStr, count) {
-      const payload = JSON.stringify({ date: dateStr, count });
-      try { localStorage.setItem(REPORT_LINK_STORAGE_KEY, payload); } catch {}
-      try {
-        const exp = new Date(Date.now() + 36 * 60 * 60 * 1000);
-        document.cookie = `acghmt_fquota=${encodeURIComponent(`${dateStr}|${count}`)}; expires=${exp.toUTCString()}; path=/; SameSite=Lax`;
-      } catch {}
-    }
-
-    function syncReportLinkButton() {
-      const btn = document.getElementById("view-report-btn");
-      if (!btn) return;
-      const { count } = getReportLinkQuota();
-      const remaining = Math.max(0, REPORT_LINK_DAILY_LIMIT - count);
-      const locked = remaining === 0;
-
-      if (locked) {
-        btn.textContent = "今日已達 3 次回報上限";
-        btn.setAttribute("aria-disabled", "true");
-        btn.dataset.locked = "1";
-        btn.className = "inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/60 text-slate-500 border border-slate-800 cursor-not-allowed opacity-70 transition";
-      } else {
-        btn.textContent = `回報活動問題 / 網頁問題 (剩餘 ${remaining}/${REPORT_LINK_DAILY_LIMIT}) ↗`;
-        btn.removeAttribute("aria-disabled");
-        btn.dataset.locked = "0";
-        btn.className = "inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
-      }
-    }
-
-    const reportLinkBtn = document.getElementById("view-report-btn");
-    if (reportLinkBtn) {
-      reportLinkBtn.addEventListener("click", (e) => {
-        const quota = getReportLinkQuota();
-        if (quota.count >= REPORT_LINK_DAILY_LIMIT) {
-          e.preventDefault();
-          syncReportLinkButton();
-          return;
-        }
-        saveReportLinkQuota(quota.date, quota.count + 1);
-        setTimeout(syncReportLinkButton, 0);
-      });
-    }
-
-    syncRegionButtons();
-    syncReportLinkButton();
-    loadEvents();
-
   </script>
 </body>
 </html>
