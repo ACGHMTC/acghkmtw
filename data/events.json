@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-22 08:26 HKT",
+  "last_updated": "2026-12-23 08:23 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -245,10 +245,10 @@
       "verified_sources": [
         "動漫領域 AniTerritory官網"
       ],
-      "official_url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
+      "official_url": "https://aniterritory.weebly.com/tygfdffft.html",
       "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-12 08:56 HKT"
+      "updated_at": "2026-12-23 08:23 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -333,8 +333,8 @@
       "category": "大型漫展",
       "title": "第15屆台北國際動漫節",
       "start_date": "2027-01-28",
-      "end_date": "2027-01-28",
-      "venue": "台北市松江路131號5樓502A室",
+      "end_date": "2027-02-01",
+      "venue": "台北世貿一館",
       "deadline_note": "本屆動漫盛會，將為粉絲們帶來最精采的活動、最多元豐富的展出內容，不僅有國內外名師簽名會與偶像見面會，各式周邊…",
       "tags": [
         "台北國際動漫節",
@@ -348,10 +348,10 @@
         "台北國際動漫節 TICA官網",
         "每日回查"
       ],
-      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=2403656&tpl=11",
+      "official_url": "https://www.ccpa.org.tw/tica/data.php?id=429759&tpl=11",
       "url": "https://www.ccpa.org.tw/tica/data.php?id=332588&tpl=11",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-19 08:22 HKT"
+      "updated_at": "2026-12-23 08:23 HKT"
     },
     {
       "id": "auto-1795879346-0",
@@ -852,7 +852,7 @@
       "start_date": "近期公布",
       "end_date": "近期公布",
       "venue": "香港會議展覽中心",
-      "deadline_note": "ACGHK 2027 將邀請多位知名漫畫家、聲優和演員出席，包括但不限於動漫界的巨星！",
+      "deadline_note": "ACGHK 2027 將邀請多位知名漫畫家、聲優和演員出席，包括但不限於動漫界的巨星！；ACGHK 2027…",
       "tags": [
         "香港動漫電玩節",
         "ACGHK",
@@ -867,7 +867,7 @@
       "official_url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
       "url": "https://ani-com.hk/2022ver/acghk入場資訊/#s1",
       "created_at": "2026-12-10 09:01 HKT",
-      "updated_at": "2026-12-10 09:01 HKT"
+      "updated_at": "2026-12-23 08:23 HKT"
     },
     {
       "id": "auto-1796950735-0",
@@ -900,7 +900,7 @@
       "title": "CWT 台灣同人誌販售會 - CWT-74",
       "start_date": "近期公布",
       "end_date": "近期公布",
-      "venue": "300 新竹郵政95號信箱",
+      "venue": "未知",
       "deadline_note": "CWT-74 台北雙日VIP早鳥票，享 10:00優先入場，專屬入口免排長隊。持票券QRcode至入口處供工…",
       "tags": [
         "CWT",
@@ -915,7 +915,7 @@
       "official_url": "https://www.comicworld.com.tw/HotNews/1013",
       "url": "https://www.comicworld.com.tw/HotNews/1030",
       "created_at": "2026-12-13 09:06 HKT",
-      "updated_at": "2026-12-16 08:48 HKT"
+      "updated_at": "2026-12-23 08:23 HKT"
     },
     {
       "id": "auto-1797640133-0",
@@ -960,6 +960,31 @@
       "url": "https://gnn.gamer.com.tw/detail.php?sn=317229",
       "created_at": "2026-12-22 08:26 HKT",
       "updated_at": "2026-12-22 08:26 HKT"
+    },
+    {
+      "id": "auto-1797985760-0",
+      "region": "澳門",
+      "category": "主題快閃",
+      "title": "歡樂佳音平安夜綜藝晚會",
+      "start_date": "2026-12-24",
+      "end_date": "2026-12-24",
+      "venue": "大三巴牌坊耶穌會廣場",
+      "deadline_note": "澳門多個基督教教會及機構聯合籌辦，連續四個小時的豐富綜藝節目，包括青年／成人聖詩合唱團獻唱、現場樂隊演奏、兒…",
+      "tags": [
+        "綜藝晚會",
+        "平安夜",
+        "音樂",
+        "舞蹈",
+        "劇場",
+        "基督教"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=89&id=22007",
+      "created_at": "2026-12-23 08:23 HKT",
+      "updated_at": "2026-12-23 08:23 HKT"
     }
   ]
 }
