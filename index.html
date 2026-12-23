@@ -1159,7 +1159,7 @@
     syncReportLinkButton();
     loadEvents();
     // 每日點擊上限（HKT）：滿 3 次鎖定回報按鈕
-    const REPORT_LINK_DAILY_LIMIT = 3;
+const REPORT_LINK_DAILY_LIMIT = 3;
     const REPORT_LINK_STORAGE_KEY = "acghmt_form_click_quota_v1";
 
     function getReportLinkQuota() {
@@ -1189,9 +1189,7 @@
 
     function saveReportLinkQuota(dateStr, count) {
       const payload = JSON.stringify({ date: dateStr, count });
-      try {
-        localStorage.setItem(REPORT_LINK_STORAGE_KEY, payload);
-      } catch {}
+      try { localStorage.setItem(REPORT_LINK_STORAGE_KEY, payload); } catch {}
       try {
         const exp = new Date(Date.now() + 36 * 60 * 60 * 1000);
         document.cookie = `acghmt_fquota=${encodeURIComponent(`${dateStr}|${count}`)}; expires=${exp.toUTCString()}; path=/; SameSite=Lax`;
@@ -1227,13 +1225,14 @@
           syncReportLinkButton();
           return;
         }
-        const nextCount = quota.count + 1;
-        saveReportLinkQuota(quota.date, nextCount);
+        saveReportLinkQuota(quota.date, quota.count + 1);
         setTimeout(syncReportLinkButton, 0);
       });
     }
 
+    syncRegionButtons();
     syncReportLinkButton();
+    loadEvents();
 
   </script>
 </body>
