@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-24 08:26 HKT",
+  "last_updated": "2026-12-25 08:26 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -940,6 +940,54 @@
       "url": "https://gnn.gamer.com.tw/detail.php?sn=317229",
       "created_at": "2026-12-22 08:26 HKT",
       "updated_at": "2026-12-22 08:26 HKT"
+    },
+    {
+      "id": "auto-1798158665-0",
+      "region": "香港",
+      "category": "同人即賣會",
+      "title": "🌟PolarisJourney04 同人誌即賣會🌟",
+      "start_date": "2027-01-31",
+      "end_date": "2027-01-31",
+      "venue": "荃灣楊屋道88號Plaza 88地下（荃灣西站D出口）",
+      "deadline_note": "同人誌即賣會，商業攤位，入場費未知，相關資訊可參考主辦單位官方網站https://polarisjourne…",
+      "tags": [
+        "PolarisJourney04",
+        "同人誌即賣會",
+        "荃灣",
+        "Cosplay"
+      ],
+      "verified_sources": [
+        "DoujinArk"
+      ],
+      "official_url": "",
+      "url": "https://doujinark.hk/event/info/466",
+      "created_at": "2026-12-25 08:26 HKT",
+      "updated_at": "2026-12-25 08:26 HKT"
+    },
+    {
+      "id": "auto-1798158811-1",
+      "region": "澳門",
+      "category": "動漫快閃／合作店",
+      "title": "色彩瘋堂・繽紛聖誕 Christmas Party",
+      "start_date": "2026-12-24",
+      "end_date": "2026-12-25",
+      "venue": "瘋堂10號創意園花園、瘋堂斜巷8號前地",
+      "deadline_note": "聖誕藝文市集、音樂表演、聖誕打卡 DIY創意手作區；歡迎9歲以上有興趣人士參加，現場即報即玩，名額有限，先到…",
+      "tags": [
+        "聖誕節",
+        "藝文活動",
+        "音樂表演",
+        "DIY手作",
+        "繽紛聖誕",
+        "工作坊"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=89&id=22054",
+      "created_at": "2026-12-25 08:26 HKT",
+      "updated_at": "2026-12-25 08:26 HKT"
     }
   ]
 }
