@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25 08:26 HKT",
+  "last_updated": "2026-12-26 08:25 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -232,7 +232,7 @@
       "title": "動漫領域 AniTerritory",
       "start_date": "2026-11-28",
       "end_date": "2026-11-28",
-      "venue": "未知",
+      "venue": "香港會議展覽中心",
       "deadline_note": "參展組織的報到和準備時間是 10:00am-12:00nn。 只需其中一名成員報到即可，報到時 必須 出示附…",
       "tags": [
         "動漫領域 AniTerritory",
@@ -245,10 +245,10 @@
       "verified_sources": [
         "動漫領域 AniTerritory官網"
       ],
-      "official_url": "https://aniterritory.weebly.com/tygfdffft.html",
+      "official_url": "https://aniterritory.weebly.com/at02-21443236373206832340day-1.html",
       "url": "https://aniterritory.weebly.com/at05-21443236372343221063.html",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-23 08:23 HKT"
+      "updated_at": "2026-12-26 08:25 HKT"
     },
     {
       "id": "auto-1795802462-1",
@@ -271,10 +271,10 @@
         "開拓動漫祭 Fancy Frontier官網",
         "每日回查"
       ],
-      "official_url": "https://www.f-2.com.tw/%e6%b4%bb%e5%8b%95%e4%b8%80%e8%a6%bd/",
+      "official_url": "https://www.f-2.com.tw/fancy-frontier-%e6%ad%b7%e5%b1%86%e6%b4%bb%e5%8b%95%e5%9b%9e%e9%a1%a7/",
       "url": "",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-17 08:24 HKT"
+      "updated_at": "2026-12-26 08:25 HKT"
     },
     {
       "id": "auto-1795802511-2",
@@ -374,10 +374,10 @@
         "香港動漫電玩節 ACGHK官網",
         "每日回查"
       ],
-      "official_url": "https://ani-com.hk/2022ver/activities/#S6",
+      "official_url": "https://ani-com.hk/2022ver/activities/#S1",
       "url": "https://ani-com.hk/activities/",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-24 08:26 HKT"
+      "updated_at": "2026-12-26 08:25 HKT"
     },
     {
       "id": "auto-1795879369-1",
@@ -914,10 +914,10 @@
       "verified_sources": [
         "CWT 台灣同人誌販售會官網"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1013",
+      "official_url": "https://www.comicworld.com.tw/HotNews/1036",
       "url": "https://www.comicworld.com.tw/HotNews/1030",
       "created_at": "2026-12-13 09:06 HKT",
-      "updated_at": "2026-12-23 08:23 HKT"
+      "updated_at": "2026-12-26 08:25 HKT"
     },
     {
       "id": "auto-1797899570-0",
@@ -988,6 +988,28 @@
       "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=89&id=22054",
       "created_at": "2026-12-25 08:26 HKT",
       "updated_at": "2026-12-25 08:26 HKT"
+    },
+    {
+      "id": "auto-1798245110-0",
+      "region": "澳門",
+      "category": "動漫快閃／合作店",
+      "title": "2026澳門除夕倒數演唱會",
+      "start_date": "2026-12-31",
+      "end_date": "2026-12-31",
+      "venue": "澳門西灣湖廣場",
+      "deadline_note": "內地及香港著名歌手、本澳歌手及樂隊，以及多個本澳藝團與居澳社群輪番獻藝，以精彩歌舞及舞台表演與居民共同迎接新…",
+      "tags": [
+        "演唱會",
+        "倒數",
+        "跨年"
+      ],
+      "verified_sources": [
+        "HappyMacao"
+      ],
+      "official_url": "",
+      "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=77&id=22044",
+      "created_at": "2026-12-26 08:25 HKT",
+      "updated_at": "2026-12-26 08:25 HKT"
     }
   ]
 }
