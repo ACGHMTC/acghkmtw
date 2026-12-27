@@ -948,6 +948,7 @@ def main():
     review_seen_urls = {item.get("url", "") for item in review_queue if isinstance(item, dict)}
     rejected_count = 0
     review_count = 0
+    approved_count = 0
 
     for ev in existing_events:
         if not ev.get("created_at"):
@@ -999,6 +1000,59 @@ def main():
         else:
             kept_events.append(ev)
     existing_events = kept_events
+
+    # 人手審核：喺 data/review_queue.json 將 status 改做 approved / rejected，
+    # 下次運行會自動刊登批准嘅、移除拒絕嘅並記錄，pending 嘅保留。
+    remaining_queue = []
+    for item in review_queue:
+        if not isinstance(item, dict):
+            continue
+        status = to_clean_str(item.get("status") or "pending").lower()
+        if status == "approved":
+            region = to_clean_str(item.get("region")) or "香港"
+            title = to_clean_str(item.get("title"))
+            start_date, end_date = normalize_event_dates(item.get("start_date"), item.get("end_date"))
+            if title and not find_matching_event(existing_events, region, title, start_date):
+                category = normalize_category(item.get("category"))
+                tags = [to_clean_str(t) for t in item.get("tags", []) if to_clean_str(t)] if isinstance(item.get("tags"), list) else []
+                existing_events.append({
+                    "id": f"auto-review-{int(time.time())}-{approved_count}",
+                    "region": region,
+                    "category": category,
+                    "title": title,
+                    "start_date": start_date,
+                    "end_date": end_date,
+                    "venue": to_clean_str(item.get("venue")) or region,
+                    "deadline_note": clean_deadline_note(item.get("deadline_note"), max_len=55),
+                    "tags": ensure_cosplay_tag(tags or [region], category, title, item.get("deadline_note", ""))[:6],
+                    "verified_sources": [item.get("source", "Web"), "人手審核批准"],
+                    "official_url": to_clean_str(item.get("official_url")),
+                    "url": to_clean_str(item.get("url")),
+                    "created_at": run_ts,
+                    "updated_at": run_ts,
+                })
+                approved_count += 1
+                print(f"[Approved] [{region}] {title} ← 人手審核批准刊登")
+            # 已批准嘅唔再留喺待審清單
+        elif status == "rejected":
+            rejected_count += 1
+            rejected_log.append({
+                "title": item.get("title", ""),
+                "region": item.get("region", ""),
+                "url": item.get("url", ""),
+                "source": item.get("source", ""),
+                "score": item.get("score", 0),
+                "reasons": item.get("reasons", []) + ["人手審核拒絕"],
+                "stage": "review_rejected",
+                "rejected_at": run_ts,
+            })
+            print(f"[Review-Rejected] [{item.get('region')}] {item.get('title')} ← 人手審核拒絕")
+        else:
+            item["status"] = "pending"
+            remaining_queue.append(item)
+    review_queue = remaining_queue
+    review_seen_urls = {item.get("url", "") for item in review_queue}
+    rejected_seen_urls = {item.get("url", "") for item in rejected_log if isinstance(item, dict) and item.get("url")}
 
     seen_urls = {e.get("url", "") for e in existing_events}
 
@@ -1102,6 +1156,10 @@ def main():
         matched_ev = find_matching_event(existing_events, region, clean_title, start_date)
 
         if decision == "reject":
+            if item["link"] in rejected_seen_urls:
+                seen_urls.add(item["link"])
+                continue
+            rejected_seen_urls.add(item["link"])
             rejected_count += 1
             rejected_log.append({
                 "title": clean_title,
@@ -1120,7 +1178,7 @@ def main():
 
         if decision == "review" and not matched_ev:
             # 待審：唔刊登，寫入 review_queue.json 等人手確認
-            if item["link"] not in review_seen_urls:
+            if item["link"] not in review_seen_urls and item["link"] not in rejected_seen_urls:
                 review_queue.append({
                     "title": clean_title,
                     "region": region,
@@ -1135,6 +1193,7 @@ def main():
                     "source": item.get("source", ""),
                     "score": score,
                     "reasons": reasons,
+                    "status": "pending",
                     "queued_at": run_ts,
                 })
                 review_seen_urls.add(item["link"])
@@ -1206,7 +1265,7 @@ def main():
     print(
         f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
         f"回查更新 {refreshed_count} 筆既有活動，略過非四地/非一年內/已結束/雜訊項目 {skipped_out_of_range} 筆，"
-        f"相關性閘門拒絕 {rejected_count} 筆，待審 {review_count} 筆（清單見 {REVIEW_QUEUE_PATH}，拒絕紀錄見 {REJECTED_LOG_PATH}）。"
+        f"相關性閘門拒絕 {rejected_count} 筆，待審新增 {review_count} 筆，人手批准刊登 {approved_count} 筆（清單見 {REVIEW_QUEUE_PATH}，拒絕紀錄見 {REJECTED_LOG_PATH}）。"
     )
 
 
