@@ -76,6 +76,41 @@ OVERSEAS_NOISE = (
     "印尼", "雅加達", "jakarta", "菲律賓", "馬尼拉", "manila",
 )
 
+# --- 相關性閘門 + 評分 ---
+# 閘門只睇標題同標籤，唔計自己 assign 嘅 category（否則誤分類會循環放行），
+# 亦唔計 deadline_note / venue（周邊文字容易有鄰近活動嘅詞）。
+STRONG_ACG_KEYWORDS = (
+    "動漫", "漫展", "同人誌", "同人即賣會", "同人展", "cosplay", "coser",
+    "電玩", "遊戲展", "聲優", "vtuber", "角色扮演", "模型展",
+    "動漫節", "遊戲節", "comic con", "anime", "doujin",
+)
+
+# 已知主辦方：標題冇強詞都可以過閘門（例如 Palette Ring、CWT）
+KNOWN_ORGANIZER_KEYWORDS = (
+    "rainbow gala", "aniterritory", "動漫領域", "acghk", "palette ring",
+    "創繪祭", "comic con", "con-con", "lvup", "澳門同人節", "tica",
+    "台北國際動漫節", "fancy frontier", "開拓動漫祭", "cwt",
+    "台灣同人誌販售會", "復古遊戲",
+)
+
+# 冇強詞但可能係 IP 特展／快閃：唔直接拒絕，入待審清單
+REVIEW_SIGNAL_KEYWORDS = (
+    "特展", "快閃", "期間限定", "合作店", "主題展", "only場", "only 場",
+)
+
+NEGATIVE_KEYWORDS = (
+    "社區", "長者", "復康", "社福", "環保", "減碳", "手工市集",
+    "親子嘉年華", "美食節", "聖誕市集", "倒數演唱會", "年宵", "燈會",
+)
+
+# 一般旅遊／活動日曆：來源本身可信，但收錄範圍太闊，相關性要扣分
+GENERAL_CALENDAR_SOURCES = ("HappyMacao", "澳門旅遊局", "timable")
+# 媒體 RSS：多數係新聞而唔係活動公告，扣少少分
+MEDIA_RSS_SOURCES = ("巴哈姆特GNN", "4Gamers", "HK01 動漫/遊戲", "Unwire.hk", "驚青網", "GoogleNews")
+
+REVIEW_QUEUE_PATH = "data/review_queue.json"
+REJECTED_LOG_PATH = "data/rejected_log.json"
+
 
 def now_hkt_str() -> str:
     return datetime.now(HKT).strftime("%Y-%m-%d %H:%M HKT")
@@ -157,6 +192,86 @@ def is_noise_or_non_event(title: str, deadline_note: str = "", tags: list | None
         return True
 
     return False
+
+
+def assess_relevance(
+    title: str,
+    tags: list | None = None,
+    deadline_note: str = "",
+    venue: str = "",
+    source_name: str = "",
+    is_official: bool = False,
+    official_url: str = "",
+    start_date: str = "",
+    region: str = "",
+) -> tuple[str, int, list]:
+    """
+    先強詞閘門、再評分。
+    回傳 (decision, score, reasons)，decision 為 "publish" / "review" / "reject"。
+    - 閘門：標題或標籤有強 ACG 詞，或已知主辦方，或官方來源，先入評分；
+      冇強詞但有特展／快閃等訊號入待審；兩樣都冇直接拒絕。
+    - 評分：決定自動刊登定待審，唔再決定「係唔係 ACG 活動」。
+    """
+    t = to_clean_str(title).lower()
+    tag_str = " ".join(to_clean_str(x) for x in (tags or [])).lower()
+    note = to_clean_str(deadline_note).lower()
+    reasons = []
+    score = 0
+
+    strong_in_title = [k for k in STRONG_ACG_KEYWORDS if k in t]
+    strong_in_tags = [k for k in STRONG_ACG_KEYWORDS if k in tag_str]
+    known_organizer = [k for k in KNOWN_ORGANIZER_KEYWORDS if k in t]
+    review_signals = [k for k in REVIEW_SIGNAL_KEYWORDS if k in t or k in tag_str]
+
+    gate_pass = bool(strong_in_title or strong_in_tags or known_organizer or is_official)
+    if not gate_pass:
+        if review_signals:
+            return "review", 20, [f"無強ACG詞，但有待審訊號：{','.join(review_signals)}"]
+        return "reject", 0, ["標題與標籤均無強ACG詞，亦非已知主辦方／官方來源"]
+
+    if strong_in_title:
+        score += 40
+        reasons.append(f"標題強詞：{','.join(strong_in_title)}")
+    elif strong_in_tags:
+        score += 30
+        reasons.append(f"標籤強詞：{','.join(strong_in_tags)}")
+    if known_organizer:
+        score += 30
+        reasons.append(f"已知主辦方：{','.join(known_organizer)}")
+    if is_official:
+        score += 30
+        reasons.append("官方來源")
+    if official_url:
+        score += 10
+        reasons.append("有官方連結")
+    if is_valid_iso_date(to_clean_str(start_date)):
+        score += 10
+        reasons.append("有明確日期")
+    venue_clean = to_clean_str(venue)
+    if venue_clean and venue_clean != to_clean_str(region):
+        score += 5
+        reasons.append("有具體場地")
+
+    negative_hits = [k for k in NEGATIVE_KEYWORDS if k in t or k in tag_str or k in note]
+    if negative_hits:
+        penalty = min(50, 25 * len(negative_hits))
+        score -= penalty
+        reasons.append(f"負面詞 -{penalty}：{','.join(negative_hits)}")
+    if source_name in GENERAL_CALENDAR_SOURCES:
+        score -= 20
+        reasons.append("一般活動日曆來源 -20")
+    elif source_name in MEDIA_RSS_SOURCES:
+        score -= 10
+        reasons.append("媒體RSS來源 -10")
+    if not official_url and not is_official:
+        score -= 5
+        reasons.append("無官方連結 -5")
+
+    if score >= 40:
+        return "publish", score, reasons
+    if score >= 20:
+        return "review", score, reasons
+    return "reject", score, reasons
 
 
 def is_eligible_future_event(start_date: str, end_date: str) -> bool:
@@ -794,6 +909,25 @@ def refresh_existing_events(existing_events: list, timestamp_str: str, max_refre
     return refreshed_count
 
 
+def _load_json_list(path: str) -> list:
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            return data if isinstance(data, list) else []
+        except (json.JSONDecodeError, OSError):
+            return []
+    return []
+
+
+def _save_json_list(path: str, items: list):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+
+
 def main():
     run_ts = now_hkt_str()
 
@@ -809,6 +943,12 @@ def main():
         data = {"last_updated": "", "events": []}
 
     existing_events = data.get("events", [])
+    review_queue = _load_json_list(REVIEW_QUEUE_PATH)
+    rejected_log = _load_json_list(REJECTED_LOG_PATH)
+    review_seen_urls = {item.get("url", "") for item in review_queue if isinstance(item, dict)}
+    rejected_count = 0
+    review_count = 0
+
     for ev in existing_events:
         if not ev.get("created_at"):
             ev["created_at"] = data.get("last_updated") or run_ts
@@ -826,6 +966,39 @@ def main():
             ev.get("title", ""),
             ev.get("deadline_note", ""),
         )
+
+    # 清理既有活動：只有閘門判定 reject 先移除並記錄，review 保留原刊登狀態
+    kept_events = []
+    for ev in existing_events:
+        ev_sources = ev.get("verified_sources") or []
+        ev_source = ev_sources[0] if ev_sources else ""
+        decision, score, reasons = assess_relevance(
+            ev.get("title", ""),
+            ev.get("tags", []),
+            ev.get("deadline_note", ""),
+            venue=ev.get("venue", ""),
+            source_name=ev_source,
+            is_official=bool(ev.get("official_url")) or ev_source.endswith("官網"),
+            official_url=ev.get("official_url", ""),
+            start_date=ev.get("start_date", ""),
+            region=ev.get("region", ""),
+        )
+        if decision == "reject":
+            rejected_count += 1
+            rejected_log.append({
+                "title": ev.get("title", ""),
+                "region": ev.get("region", ""),
+                "url": ev.get("url", ""),
+                "source": ev_source,
+                "score": score,
+                "reasons": reasons,
+                "stage": "existing_prune",
+                "rejected_at": run_ts,
+            })
+            print(f"[Rejected-Existing] [{ev.get('region')}] {ev.get('title')}（{score}分：{'; '.join(reasons)}）")
+        else:
+            kept_events.append(ev)
+    existing_events = kept_events
 
     seen_urls = {e.get("url", "") for e in existing_events}
 
@@ -914,11 +1087,66 @@ def main():
         raw_official = forced_official or to_clean_str(parsed.get("official_url")) or infer_official_from_known_sites(region, clean_title)
         official_url = raw_official if (forced_official or is_valid_official_url(raw_official, item["link"])) else ""
 
+        # 相關性閘門 + 評分（用 AI 原始 tags，唔好用 ensure_cosplay_tag 加完嘅 tag）
+        decision, score, reasons = assess_relevance(
+            clean_title,
+            tags,
+            deadline_note,
+            venue=venue,
+            source_name=item.get("source", ""),
+            is_official=is_official,
+            official_url=official_url,
+            start_date=start_date,
+            region=region,
+        )
+        matched_ev = find_matching_event(existing_events, region, clean_title, start_date)
+
+        if decision == "reject":
+            rejected_count += 1
+            rejected_log.append({
+                "title": clean_title,
+                "region": region,
+                "url": item["link"],
+                "source": item.get("source", ""),
+                "score": score,
+                "reasons": reasons,
+                "stage": "candidate",
+                "rejected_at": run_ts,
+            })
+            print(f"[Rejected] [{region}] {clean_title}（{score}分：{'; '.join(reasons)}）")
+            seen_urls.add(item["link"])
+            time.sleep(0.8)
+            continue
+
+        if decision == "review" and not matched_ev:
+            # 待審：唔刊登，寫入 review_queue.json 等人手確認
+            if item["link"] not in review_seen_urls:
+                review_queue.append({
+                    "title": clean_title,
+                    "region": region,
+                    "category": category,
+                    "start_date": start_date,
+                    "end_date": end_date,
+                    "venue": venue,
+                    "deadline_note": deadline_note,
+                    "tags": tags[:6],
+                    "url": item["link"],
+                    "official_url": official_url,
+                    "source": item.get("source", ""),
+                    "score": score,
+                    "reasons": reasons,
+                    "queued_at": run_ts,
+                })
+                review_seen_urls.add(item["link"])
+                review_count += 1
+            print(f"[Review] [{region}] {clean_title}（{score}分：{'; '.join(reasons)}）")
+            seen_urls.add(item["link"])
+            time.sleep(0.8)
+            continue
+
         if not tags:
             tags = [region]
         tags = ensure_cosplay_tag(tags, category, clean_title, deadline_note)
-
-        matched_ev = find_matching_event(existing_events, region, clean_title, start_date)
         if matched_ev:
             if merge_event_details(
                 matched_ev,
@@ -972,9 +1200,13 @@ def main():
     with open(DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
+    _save_json_list(REVIEW_QUEUE_PATH, review_queue)
+    _save_json_list(REJECTED_LOG_PATH, rejected_log[-200:])
+
     print(
         f"完成更新：新增 {added_count} 筆活動，交叉比對合併 {merged_count} 筆資料，"
-        f"回查更新 {refreshed_count} 筆既有活動，略過非四地/非一年內/已結束/雜訊項目 {skipped_out_of_range} 筆（既有已完結活動全數保留）。"
+        f"回查更新 {refreshed_count} 筆既有活動，略過非四地/非一年內/已結束/雜訊項目 {skipped_out_of_range} 筆，"
+        f"相關性閘門拒絕 {rejected_count} 筆，待審 {review_count} 筆（清單見 {REVIEW_QUEUE_PATH}，拒絕紀錄見 {REJECTED_LOG_PATH}）。"
     )
 
 
