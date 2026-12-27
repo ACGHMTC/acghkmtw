@@ -30,9 +30,9 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add data/events.json
+          git add data/events.json data/review_queue.json data/rejected_log.json
           if git diff --staged --quiet; then
-            echo "No changes to data/events.json"
+            echo "No changes to event data"
           else
             git commit -m "chore: daily update events.json [skip ci]"
             git push
