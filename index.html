@@ -680,38 +680,11 @@
       `;
     }
 
-              <div class="pt-1">
-                <button type="submit" ${isLimitReached ? "disabled" : ""}
-                  class="w-full py-2.5 px-4 rounded-lg text-sm font-semibold transition ${
-                    isLimitReached
-                      ? "bg-slate-800 text-slate-500 cursor-not-allowed"
-                      : "bg-indigo-600 hover:bg-indigo-500 text-white"
-                  }">
-                  ${isLimitReached ? "今日已達 3 個回報上限" : "送出回報通知"}
-                </button>
-              </div>
-            </form>
-
-            ${historyHtml}
-
-            <p class="text-[11px] text-slate-400 leading-relaxed border-t border-slate-800 pt-3">
-              說明：同一人每日最多可回報 ${REPORT_DAILY_LIMIT} 個問題（依香港時間 HKT 每日計算）。
-            </p>
-          </div>
-        </div>
-      `;
-    }
-
     function renderEvents() {
       const keyword = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
       const grid = document.getElementById("events-grid");
       const endedBtn = document.getElementById("view-ended-btn");
       const todayBtn = document.getElementById("view-today-btn");
-      const isReportView = currentView === "report";
-      ["filter-row-region", "filter-row-category", "filter-row-search"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle("hidden", isReportView);
-      });
       if (!grid) return;
 
       const NON_ACG_NOISE_RE = /(暖冬樂悠遊|國際復康日|社服機構|減碳|環保手工|短片大賽|社區市集)/;
@@ -735,12 +708,6 @@
       }
       if (endedBtn) {
         endedBtn.textContent = endedEvents.length ? `已完結 (${endedEvents.length})` : "已完結";
-      }
-
-      if (currentView === "report") {
-        grid.className = "mt-6";
-        grid.innerHTML = renderReportView();
-        return;
       }
 
       if (currentView === "today") {
@@ -776,10 +743,16 @@
     async function loadEvents() {
       const lastUpdatedEl = document.getElementById("last-updated");
       const gridEl = document.getElementById("events-grid");
+      if (lastUpdatedEl) lastUpdatedEl.textContent = "資料載入中...";
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
       try {
-        const res = await fetch("./data/events.json?t=" + Date.now());
+        const res = await fetch("./data/events.json?t=" + Date.now(), {
+          signal: controller.signal,
+          cache: "no-store"
+        });
         if (!res.ok) {
-          throw new Error("HTTP " + res.status);
+          throw new Error("HTTP " + res.status + "（找不到或無法讀取 data/events.json）");
         }
         const data = await res.json();
         if (lastUpdatedEl) {
@@ -793,13 +766,23 @@
         renderEvents();
       } catch (e) {
         console.error("loadEvents 失敗：", e);
+        const detail = e && e.name === "AbortError"
+          ? "載入逾時（10 秒）：data/events.json 沒有回應，請檢查伺服器或檔案路徑。"
+          : (e && e.message ? e.message : String(e));
         if (lastUpdatedEl) {
           lastUpdatedEl.textContent = "載入失敗";
         }
         if (gridEl) {
-          gridEl.className = "mt-6 text-center text-rose-400 py-12";
-          gridEl.innerHTML = `<p class="text-sm">活動資料載入失敗：${escapeHtml(e.message)}</p>`;
+          gridEl.className = "mt-6 text-center py-12";
+          gridEl.innerHTML = `
+            <p class="text-sm text-rose-400">活動資料載入失敗：${escapeHtml(detail)}</p>
+            <button type="button" onclick="loadEvents()"
+              class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium transition">
+              重新載入
+            </button>`;
         }
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 
@@ -825,15 +808,9 @@
     function syncViewButtons() {
       document.querySelectorAll(".view-btn").forEach(b => {
         const active = b.dataset.view === currentView;
-        if (b.id === "view-report-btn") {
-          b.className = active
-            ? "view-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white border border-indigo-500 transition"
-            : "view-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
-        } else {
-          b.className = active
-            ? "view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition"
-            : "view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition";
-        }
+        b.className = active
+          ? "view-btn px-3 py-1.5 rounded-md text-xs font-medium bg-indigo-600 text-white transition"
+          : "view-btn px-3 py-1.5 rounded-md text-xs font-medium text-slate-300 hover:text-white transition";
       });
     }
 
