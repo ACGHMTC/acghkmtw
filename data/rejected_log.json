@@ -46,5 +46,17 @@
     ],
     "stage": "candidate",
     "rejected_at": "2026-12-29 13:06 HKT"
+  },
+  {
+    "title": "更好2027江蘇衛視跨年演唱會",
+    "region": "澳門",
+    "url": "https://event.happymacao.com/cms62/e/action/ShowInfo.php?classid=84&id=22039",
+    "source": "HappyMacao",
+    "score": 0,
+    "reasons": [
+      "標題與標籤均無強ACG詞，亦非已知主辦方／官方來源"
+    ],
+    "stage": "candidate",
+    "rejected_at": "2026-12-30 11:56 HKT"
   }
 ]
