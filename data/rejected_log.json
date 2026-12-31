@@ -58,5 +58,17 @@
     ],
     "stage": "candidate",
     "rejected_at": "2026-12-30 11:56 HKT"
+  },
+  {
+    "title": "2026-27 FGO跨年討伐戰 (FGO主題跨年活動)",
+    "region": "香港",
+    "url": "https://anihk.com/events",
+    "source": "AniHK",
+    "score": 0,
+    "reasons": [
+      "標題與標籤均無強ACG詞，亦非已知主辦方／官方來源"
+    ],
+    "stage": "candidate",
+    "rejected_at": "2026-12-31 12:04 HKT"
   }
 ]

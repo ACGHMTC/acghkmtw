@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-30 11:56 HKT",
+  "last_updated": "2026-12-31 12:04 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -571,10 +571,10 @@
         "每日回查",
         "CWT 台灣同人誌販售會官網"
       ],
-      "official_url": "https://www.comicworld.com.tw/HotNews/1033",
+      "official_url": "https://cwtaiwan.blogspot.tw/",
       "url": "https://anihk.com/events/cwt-75",
       "created_at": "2026-12-03 09:46 HKT",
-      "updated_at": "2026-12-30 11:56 HKT"
+      "updated_at": "2026-12-31 12:04 HKT"
     },
     {
       "id": "auto-1796262663-3",
@@ -596,10 +596,10 @@
         "AniHK",
         "每日回查"
       ],
-      "official_url": "https://www.comicworld.com.tw/",
+      "official_url": "https://www.facebook.com/cwtaiwan, https://twitter.com/CW_TAIWAN, https://cwtaiwan.blogspot.tw/, https://www.plurk.com/CWT_comic",
       "url": "https://anihk.com/events/cwt-76",
       "created_at": "2026-12-03 09:46 HKT",
-      "updated_at": "2026-12-29 13:06 HKT"
+      "updated_at": "2026-12-31 12:04 HKT"
     },
     {
       "id": "auto-1796276965-0",
@@ -758,7 +758,7 @@
       "title": "AFA香港2026（已延期）",
       "start_date": "近期公布",
       "end_date": "近期公布",
-      "venue": "香港會議展覽中心（原定）",
+      "venue": "香港會議展覽中心（待確認）",
       "deadline_note": "AFA香港2026已延期，新日期待公佈，集合流行文化內容及參展商，門票資訊待公佈；由 SOZO Pte Lt…",
       "tags": [
         "AFA",
@@ -775,7 +775,7 @@
       "official_url": "https://animefestival.asia/afahk26/",
       "url": "https://anihk.com/events/afa-hong-kong-2026-postponed",
       "created_at": "2026-12-07 03:08 HKT",
-      "updated_at": "2026-12-29 13:06 HKT"
+      "updated_at": "2026-12-31 12:04 HKT"
     },
     {
       "id": "auto-1796777485-0",
@@ -923,6 +923,31 @@
       "url": "https://doujinark.hk/event/info/466",
       "created_at": "2026-12-25 08:26 HKT",
       "updated_at": "2026-12-25 08:26 HKT"
+    },
+    {
+      "id": "auto-1798690037-0",
+      "region": "台灣",
+      "category": "同人即賣會",
+      "title": "CWT 台灣同人誌販售會 CWT-75 (台北場)",
+      "start_date": "2027-02-13",
+      "end_date": "2027-02-14",
+      "venue": "台北場地資訊未明確填入",
+      "deadline_note": "CWT-75 台北場，2027年2月13日至14日，參與CWT 台灣同人誌販售會的社團、廠商、一般參加者注意…",
+      "tags": [
+        "CWT",
+        "同人誌販售會",
+        "台北場",
+        "社團",
+        "廠商",
+        "一般參加者"
+      ],
+      "verified_sources": [
+        "CWT 台灣同人誌販售會官網"
+      ],
+      "official_url": "https://www.comicworld.com.tw/Act1/174",
+      "url": "https://www.comicworld.com.tw/Act1/174",
+      "created_at": "2026-12-31 12:04 HKT",
+      "updated_at": "2026-12-31 12:04 HKT"
     }
   ]
 }
