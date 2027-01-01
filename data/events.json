@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-31 12:04 HKT",
+  "last_updated": "2027-01-01 12:22 HKT",
   "events": [
     {
       "id": "hk-rg-2026",
@@ -157,7 +157,7 @@
       "title": "Palette Ring 12",
       "start_date": "2027-03-06",
       "end_date": "2027-03-07",
-      "venue": "啟德雙子匯一期 TT SITE",
+      "venue": "啟德雙子匯 The Twins",
       "deadline_note": "尚餘 93 日 可先查看同人誌／周邊與攤號，收藏後匯出清單；尚餘 91 日 可先查看同人誌／周邊與攤號，收藏…",
       "tags": [
         "Palette Ring",
@@ -170,12 +170,13 @@
       "verified_sources": [
         "DoujinArk",
         "每日回查",
-        "AniHK"
+        "AniHK",
+        "Palette Ring 創繪祭官網"
       ],
       "official_url": "https://palette-ring.com/",
       "url": "https://doujinark.hk/event/info/462",
       "created_at": "2026-12-02 09:29 HKT",
-      "updated_at": "2026-12-06 02:28 HKT"
+      "updated_at": "2027-01-01 12:22 HKT"
     },
     {
       "id": "auto-1795791600-2",
@@ -719,10 +720,10 @@
         "AniHK",
         "每日回查"
       ],
-      "official_url": "https://www.comicworld.com.tw/",
+      "official_url": "https://www.facebook.com/cwtaiwan, https://twitter.com/CW_TAIWAN, https://cwtaiwan.blogspot.tw/, https://www.plurk.com/CWT_comic",
       "url": "https://anihk.com/events/cwt-t37",
       "created_at": "2026-12-06 02:28 HKT",
-      "updated_at": "2026-12-28 11:41 HKT"
+      "updated_at": "2027-01-01 12:22 HKT"
     },
     {
       "id": "auto-1796517537-0",
